@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="sq" data-lang="sq">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>DITI Barbershop | Gjilan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{background:var(--bg);color:var(--ink);font-family:var(--body),system-ui,sans-serif;font-size:1.0625rem;line-height:1.65;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}.form input:focus-visible,.form select:focus-visible,.form textarea:focus-visible,.dbar input:focus-visible,.dbar select:focus-visible,.qbar input:focus-visible,.qbar select:focus-visible{outline-offset:-2px}.dbar input:focus-visible,.dbar select:focus-visible{outline:none}.dbar label:focus-within{outline:2px solid var(--accent);outline-offset:-2px}
+.wrap{width:min(var(--max,1200px),100% - 3rem);margin-inline:auto}
+html:not([data-lang=en]) .l-en{display:none!important}html[data-lang=en] .l-sq{display:none!important}
+.mock{text-decoration:underline dotted;text-decoration-color:var(--accent);text-decoration-thickness:1.5px;text-underline-offset:4px;cursor:help}
+.demo{background:var(--demo-bg,#000);color:#fff;font-size:.8rem;text-align:center;padding:.5rem 1rem;position:relative;z-index:20}
+.nav{position:absolute;inset:auto 0 auto 0;z-index:10;padding:1.4rem 0}
+.nav .row{display:flex;align-items:center;justify-content:space-between;gap:1.5rem}
+.nav .brand{font-family:var(--display);font-weight:var(--dw,700);font-size:1.25rem;text-decoration:none;letter-spacing:var(--brand-ls,0)}
+.nav .links{display:flex;gap:1.6rem;align-items:center;flex:none}.nav .brand{min-width:0}.nav .links .btn{white-space:nowrap}.lang{flex:none}.lang button{white-space:nowrap;font:inherit;color:inherit;line-height:1.4}
+.nav .links a{text-decoration:none;opacity:.82;font-size:.95rem}.nav .links a:hover{opacity:1}
+.lang{display:inline-flex;border:1px solid currentColor;border-radius:999px;overflow:hidden;font-size:.8rem;opacity:.9}
+.lang button{background:none;border:0;padding:.25rem .65rem;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--accent);color:var(--on-accent)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;padding:.9rem 1.45rem;border-radius:var(--radius,4px);text-decoration:none;font-weight:600;font-size:.97rem;border:1px solid transparent;cursor:pointer;transition:background .2s,color .2s,border-color .2s;line-height:1.2}
+.btn-primary{background:var(--accent);color:var(--on-accent)}
+.btn-primary:hover{filter:brightness(1.08)}
+.btn-line{border-color:currentColor;background:transparent}
+.btn-line:hover{background:color-mix(in srgb,currentColor 10%,transparent)}
+.btn-sm{padding:.6rem 1rem;font-size:.88rem}
+section{padding:clamp(4.5rem,9vw,7.5rem) 0}
+.eyebrow{font-size:.92rem;color:var(--accent);margin-bottom:.9rem;font-weight:600}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw,700);line-height:1.04;letter-spacing:var(--h-ls,-.01em)}
+h2{font-size:clamp(2.2rem,4.6vw,3.6rem)}
+h3{font-size:1.35rem;line-height:1.2}
+.sub{color:var(--muted);max-width:38rem;margin-top:1rem;font-size:1.08rem}
+.head{margin-bottom:clamp(2rem,4vw,3.25rem)}
+.grid{display:grid;gap:var(--gap,1.25rem)}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius,4px);padding:1.75rem}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.75rem}
+.chip{border:1px solid var(--line-strong,var(--line));background:transparent;border-radius:999px;padding:.5rem 1rem;cursor:pointer;font-size:.9rem}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+[data-cat].hide{display:none}
+.plist{list-style:none}
+.plist li{display:flex;align-items:baseline;gap:.75rem;padding:1rem 0;border-bottom:1px solid var(--line)}
+.plist li .d{flex:1;border-bottom:1px dotted var(--line-strong,var(--line));transform:translateY(-.3em)}
+.plist li .p{white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:600}
+.plist small{display:block;color:var(--muted);font-size:.88rem}
+.steps{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:2rem;counter-reset:s}
+.steps li{counter-increment:s;border-top:1px solid var(--line-strong,var(--line));padding-top:1.25rem}
+.steps li::before{content:counter(s);display:block;font-family:var(--display);font-size:2.2rem;line-height:1;color:var(--accent);margin-bottom:.75rem}
+.steps b{display:block;margin-bottom:.25rem}
+.form{display:grid;gap:1rem}
+.form label{display:grid;gap:.35rem;font-size:.9rem;color:var(--muted)}
+.form input,.form select,.form textarea{width:100%;min-width:0;padding:.85rem 1rem;border:1px solid var(--line-strong,var(--line));background-color:var(--field,transparent);border-radius:var(--radius,4px);color:var(--ink)}
+.form textarea{min-height:6rem;resize:vertical}
+.form label,.form .two>*{min-width:0}
+.form input[type=radio],.form input[type=checkbox]{width:auto;padding:0;flex:none}
+html,body{overflow-x:clip}
+select{-webkit-appearance:none;appearance:none;min-width:0;max-width:100%;text-overflow:ellipsis;
+  background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%)!important;
+  background-position:calc(100% - 15px) 52%,calc(100% - 10px) 52%!important;background-size:5px 5px,5px 5px!important;background-repeat:no-repeat!important;padding-right:1.9rem!important}
+select::-ms-expand{display:none}
+input[type=date],input[type=time]{min-width:0;max-width:100%;-webkit-appearance:none;appearance:none;position:relative;display:block;min-height:1.5em;text-align:left;
+  background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%)!important;
+  background-position:calc(100% - 15px) 52%,calc(100% - 10px) 52%!important;background-size:5px 5px,5px 5px!important;background-repeat:no-repeat!important;padding-right:1.9rem!important}
+input[type=date]::-webkit-date-and-time-value,input[type=time]::-webkit-date-and-time-value{text-align:left}
+input[type=date]::-webkit-calendar-picker-indicator,input[type=time]::-webkit-calendar-picker-indicator{position:absolute;inset:0;width:auto;height:auto;margin:0;padding:0;opacity:0;cursor:pointer}
+.form .two{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.form .note{font-size:.82rem;color:var(--muted)}
+.faq details{border-bottom:1px solid var(--line);padding:1.1rem 0}
+.faq summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:1rem}
+.faq summary::after{content:"+";font-size:1.3rem;line-height:1;color:var(--accent)}
+.faq details[open] summary::after{content:"–"}
+.faq details p{color:var(--muted);margin-top:.6rem;max-width:44rem}
+.ph{position:relative;overflow:hidden;border-radius:var(--radius,4px);background:var(--line)}
+.ph img{width:100%;height:100%;object-fit:cover}
+.ph .tag{position:absolute;left:.6rem;bottom:.6rem;background:rgba(0,0,0,.55);color:#fff;font-size:.7rem;padding:.15rem .5rem;border-radius:999px}
+.map{width:100%;aspect-ratio:4/3;border:0;border-radius:var(--radius,4px);filter:grayscale(.3)}
+.contact-list{list-style:none}
+.contact-list li{display:grid;grid-template-columns:8rem 1fr;gap:1rem;padding:.95rem 0;border-bottom:1px solid var(--line)}
+.contact-list li>span:first-child{color:var(--muted)}
+footer.foot{padding:2rem 0 2.5rem;border-top:1px solid var(--line);color:var(--muted);font-size:.85rem}
+footer.foot .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.callbar{display:none}
+@media (max-width:860px){
+  .nav .links a{display:none}.nav .links{gap:.6rem}.nav .row{gap:.75rem}
+  .nav .brand{font-size:1.05rem;line-height:1.15}
+  .g2,.g3,.g4{grid-template-columns:1fr}
+  .form .two{grid-template-columns:1fr}
+  .callbar{display:flex;position:fixed;inset:auto 0 0 0;gap:.5rem;padding:.65rem;background:var(--bg);border-top:1px solid var(--line);z-index:30}
+  .callbar .btn{flex:1}
+  body{padding-bottom:4.5rem}
+  .contact-list li{grid-template-columns:6rem 1fr}
+}
+
+:root{--bg:#F7F6F3;--surface:#FFFFFF;--ink:#141414;--muted:#5E5B56;--accent:#141414;--on-accent:#fff;--red:#C8262E;--blue:#1F4EA8;--brass:#B08A4A;--line:#E2DFD9;--line-strong:#B4AFA6;
+--display:'Libre Caslon Display';--body:'Instrument Sans';--dw:400;--radius:2px;--h-ls:-.01em;--demo-bg:#141414}
+.hero{padding:7.5rem 0 3.5rem}
+.hero .g{display:grid;grid-template-columns:auto 1fr;gap:clamp(1.5rem,5vw,4rem);align-items:center}
+.pole{width:clamp(46px,8vw,70px);height:clamp(260px,46vw,420px);border-radius:999px;position:relative;overflow:hidden;box-shadow:inset 0 0 0 3px var(--ink),0 20px 40px -24px rgba(0,0,0,.5);
+background:repeating-linear-gradient(-45deg,var(--red) 0 16px,#fff 16px 32px,var(--blue) 32px 48px,#fff 48px 64px);background-size:100% 181px}
+.pole::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.25),transparent 30%,rgba(255,255,255,.35) 45%,transparent 60%,rgba(0,0,0,.2))}
+@media (prefers-reduced-motion:no-preference){.pole{animation:spinpole 2.6s linear infinite}}
+@keyframes spinpole{to{background-position:0 181px}}
+.small{font-size:.8rem;letter-spacing:.32em;color:var(--muted)}
+.hero h1{font-size:clamp(4.2rem,15vw,10rem);line-height:.85;letter-spacing:.02em}
+.stache{width:clamp(70px,12vw,110px);height:auto;display:block;margin:.6rem 0 0;color:var(--brass)}
+.hero .lead{max-width:30rem;margin-top:1rem;color:var(--muted);font-size:1.1rem}
+.status{display:inline-flex;align-items:center;gap:.6rem;margin-top:1.1rem;font-weight:600;font-size:.95rem}
+.status::before{content:"";width:.6rem;height:.6rem;border-radius:50%;background:#A9A49B}.status[data-open="1"]::before{background:#1E9E57}
+.hero .cta{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1.5rem}
+.gal{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:.6rem}.gal .ph{border-radius:2px}
+.list{max-width:44rem}
+.row{display:grid;grid-template-columns:1fr auto;gap:.2rem 1rem;align-items:baseline;padding:1.05rem 0;border-bottom:1px solid var(--line)}
+.row b{font-family:var(--display);font-size:1.45rem;font-weight:400}.row small{color:var(--muted)}.row .p{font-weight:600}
+.book{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.5rem,4vw,3rem);align-items:start}.book>*{min-width:0}
+.days{display:flex;gap:.4rem;overflow-x:auto;padding-bottom:.25rem;margin-bottom:.9rem}
+.days button,.slots button{border:1px solid var(--line-strong);background:var(--surface);cursor:pointer;font:inherit;color:var(--ink)}
+.days button{flex:none;border-radius:10px;padding:.5rem .8rem;text-align:center;line-height:1.2}.days button small{display:block;color:var(--muted);font-size:.75rem}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(4.4rem,1fr));gap:.4rem}
+.slots button{border-radius:8px;padding:.6rem 0;font-weight:600}
+.slots button:disabled{opacity:.35;text-decoration:line-through;cursor:not-allowed}
+.days button[aria-pressed=true],.slots button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.picked{margin-top:1rem;color:var(--muted);min-height:1.5em}
+.card{border-radius:4px}
+@media(max-width:860px){.hero .g{grid-template-columns:auto 1fr}.gal{grid-template-columns:1fr 1fr}.gal .ph:first-child{grid-column:1/-1}.book{grid-template-columns:1fr}}
+[hidden]{display:none!important}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0ms)}
+.reveal.shown{opacity:1;transform:none}
+.ph img{transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.ph:hover img{transform:scale(1.045)}
+.btn{position:relative;overflow:hidden}
+.btn-primary::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.35) 50%,transparent 70%);transform:translateX(-120%);transition:transform .7s}
+.btn-primary:hover::after{transform:translateX(120%)}
+.hero>img{animation:kb 18s ease-out both}
+@keyframes kb{from{transform:scale(1.12)}to{transform:scale(1)}}
+.bump{animation:bump .45s cubic-bezier(.3,1.6,.5,1)}
+@keyframes bump{0%{transform:scale(1)}40%{transform:scale(1.12)}100%{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}.hero>img{animation:none}.ph:hover img{transform:none}}
+.plan,.inq,dialog{color-scheme:dark}.qbar label,.dbar label{min-width:0}</style>
+</head>
+<body>
+<div class="demo"><span class="l-sq">Demo falas nga Olt Bajrami për DITI Barbershop. Çmimet, ofertat dhe fotot me nënvizim me pika janë shembuj.</span><span class="l-en" lang="en">Free demo by Olt Bajrami for DITI Barbershop. Prices, offers and photos underlined with dots are examples.</span></div>
+<header class="nav"><div class="wrap row"><a class="brand" href="#">DITI Barbershop</a><nav class="links"><a href="#cmimet"><span class="l-sq">Çmimet</span><span class="l-en" lang="en">Prices</span></a><a href="#termin"><span class="l-sq">Termin</span><span class="l-en" lang="en">Book</span></a><div class="lang" role="group" aria-label="Gjuha / Language"><button data-l="sq" aria-pressed="true">SQ</button><button data-l="en" aria-pressed="false">EN</button></div></nav></div></header>
+<section class="hero"><div class="wrap g"><div class="pole" aria-hidden="true"></div><div>
+<p class="small">BARBERSHOP</p><h1>DITI</h1><svg class="stache" viewBox="0 0 120 30" aria-hidden="true"><path fill="currentColor" d="M60 12c-4-7-13-10-22-6-7 3-12 9-22 8-6 0-11-4-13-8 1 9 9 18 21 18 13 0 22-8 30-8h12c8 0 17 8 30 8 12 0 20-9 21-18-2 4-7 8-13 8-10 1-15-5-22-8-9-4-18-1-22 6z"/></svg>
+<p class="lead"><span class="l-sq">Qethje klasike dhe fade të pastra në Rr. Mulla Idrizi, Gjilan. Rezervoni orarin, pa pritje.</span><span class="l-en" lang="en">Classic cuts and clean fades on Mulla Idrizi St, Gjilan. Book your time, skip the wait.</span></p>
+<p class="status" aria-live="polite"></p>
+<div class="cta"><a class="btn btn-primary" href="#termin"><span class="l-sq">Rezervo termin</span><span class="l-en" lang="en">Book a time</span></a><a class="btn btn-line" href="tel:+38345372182">045 372 182</a></div></div></div></section>
+<div class="wrap gal"><figure class="ph " style="aspect-ratio:4/3"><img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=900&q=75" alt="Klient në karrige" loading="eager" fetchpriority="high"><span class="tag">Foto ilustruese</span></figure><figure class="ph " style="aspect-ratio:3/4"><img src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?auto=format&fit=crop&w=600&q=75" alt="Fade me brisk" loading="lazy"><span class="tag">Foto ilustruese</span></figure><figure class="ph " style="aspect-ratio:3/4"><img src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&w=600&q=75" alt="Veglat e berberit" loading="lazy"><span class="tag">Foto ilustruese</span></figure></div>
+<section id="cmimet"><div class="wrap"><div class="head"><h2><span class="l-sq">Çmimet</span><span class="l-en" lang="en">Prices</span></h2><p class="sub"><span class="l-sq">Shërbimet dhe çmimet janë shembuj derisa t&#x27;i konfirmojë DITI.</span><span class="l-en" lang="en">Services and prices are examples until DITI confirms them.</span></p></div><div class="list"><div class="row"><b><span class="l-sq">Qethje</span><span class="l-en" lang="en">Haircut</span></b><span class="p"><span class="mock" title="Shembull / Example">5 €</span></span><small>30 min</small></div><div class="row"><b><span class="l-sq">Qethje + mjekër</span><span class="l-en" lang="en">Haircut + beard</span></b><span class="p"><span class="mock" title="Shembull / Example">7 €</span></span><small>45 min</small></div><div class="row"><b><span class="l-sq">Fade me brisk</span><span class="l-en" lang="en">Razor fade</span></b><span class="p"><span class="mock" title="Shembull / Example">6 €</span></span><small>40 min</small></div><div class="row"><b><span class="l-sq">Rregullim mjekre</span><span class="l-en" lang="en">Beard trim</span></b><span class="p"><span class="mock" title="Shembull / Example">3 €</span></span><small>15 min</small></div><div class="row"><b><span class="l-sq">Rroje me peshqir të nxehtë</span><span class="l-en" lang="en">Hot-towel shave</span></b><span class="p"><span class="mock" title="Shembull / Example">5 €</span></span><small>25 min</small></div><div class="row"><b><span class="l-sq">Qethje për fëmijë</span><span class="l-en" lang="en">Kids&#x27; cut</span></b><span class="p"><span class="mock" title="Shembull / Example">4 €</span></span><small>20 min</small></div></div></div></section>
+<section id="termin" style="padding-top:0"><div class="wrap book"><div class="picker"><h2><span class="l-sq">Zgjidhni orarin</span><span class="l-en" lang="en">Pick a time</span></h2><p class="sub" style="margin-bottom:1.25rem"><span class="l-sq">Orari 09:00–20:00. Oraret e zëna janë shembull.</span><span class="l-en" lang="en">Open 09:00–20:00. The booked times are an example.</span></p>
+<div class="days"></div><div class="slots"></div><p class="picked" aria-live="polite"></p></div>
+<div class="card"><form class="form" data-wa="38345372182" data-title="Termin – DITI Barbershop"><input type="hidden" name="Termini" data-label="Termini"><label><span class="l-sq">Shërbimi</span><span class="l-en" lang="en">Service</span><select name="Shërbimi" data-label="Shërbimi"><option value="Qethje" data-sq="Qethje" data-en="Haircut" selected>Qethje</option><option value="Qethje + mjekër" data-sq="Qethje + mjekër" data-en="Haircut + beard">Qethje + mjekër</option><option value="Fade me brisk" data-sq="Fade me brisk" data-en="Razor fade">Fade me brisk</option><option value="Rregullim mjekre" data-sq="Rregullim mjekre" data-en="Beard trim">Rregullim mjekre</option><option value="Rroje me peshqir të nxehtë" data-sq="Rroje me peshqir të nxehtë" data-en="Hot-towel shave">Rroje me peshqir të nxehtë</option><option value="Qethje për fëmijë" data-sq="Qethje për fëmijë" data-en="Kids&#x27; cut">Qethje për fëmijë</option></select></label><label><span class="l-sq">Emri</span><span class="l-en" lang="en">Name</span><input type="text" name="Emri" data-label="Emri" required ></label><button class="btn btn-primary" type="submit"><span class="l-sq">Konfirmo në WhatsApp</span><span class="l-en" lang="en">Confirm on WhatsApp</span></button><p class="note"><span class="l-sq">Mesazhi hapet në WhatsApp, gati për ta dërguar.</span><span class="l-en" lang="en">The message opens in WhatsApp, ready to send.</span></p></form>
+<div style="margin-top:1.25rem"><ul class="contact-list"><li><span><span class="l-sq">Adresa</span><span class="l-en" lang="en">Address</span></span><span><span class="l-sq">Rr. Mulla Idrizi, Gjilan</span><span class="l-en" lang="en">Mulla Idrizi St, Gjilan</span></span></li><li><span><span class="l-sq">Orari</span><span class="l-en" lang="en">Hours</span></span><span><span class="l-sq">09:00–20:00</span><span class="l-en" lang="en">09:00–20:00</span></span></li><li><span><span class="l-sq">Telefon</span><span class="l-en" lang="en">Phone</span></span><span><a href="tel:+38345372182">045 372 182</a></span></li><li><span>Instagram</span><span><a href="https://www.instagram.com/ditii_barbershop/">@ditii_barbershop</a></span></li><li><span>TikTok</span><span><a href="https://www.tiktok.com/@diti_barbershop">@diti_barbershop</a></span></li></ul></div></div></div></section>
+<footer class="foot"><div class="wrap"><span>© 2026 DITI Barbershop, Gjilan</span><span><span class="l-sq">Demo nga Olt Bajrami. Fotot: Unsplash.</span><span class="l-en" lang="en">Demo by Olt Bajrami. Photos: Unsplash.</span></span></div></footer><div class="callbar"><a class="btn btn-primary" href="tel:+38345372182"><span class="l-sq">Telefononi</span><span class="l-en" lang="en">Call</span></a><a class="btn btn-line" href="https://wa.me/38345372182">WhatsApp</a></div>
+<script>
+(function(){function fix(el,sel){var mn=el.min!==''?+el.min:1;if(el.value===''||isNaN(+el.value)||+el.value<mn){el.value=mn;if(sel)try{el.select()}catch(e){}return true}}
+document.addEventListener('input',function(e){var t=e.target;if(t.matches&&t.matches('input[type=number]'))fix(t,true)},true);
+document.addEventListener('blur',function(e){var t=e.target;if(t.matches&&t.matches('input[type=number]')&&fix(t)){t.dispatchEvent(new Event('input',{bubbles:true}));t.dispatchEvent(new Event('change',{bubbles:true}))}},true)})();
+
+(function(){
+  var root=document.documentElement;
+  function setLang(l){root.setAttribute('data-lang',l);root.lang=l;
+    document.querySelectorAll('.lang button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.l===l)});
+    document.querySelectorAll('[data-sq][data-en]').forEach(function(o){o.textContent=o.dataset[l]});
+    document.querySelectorAll('[data-ph-en]').forEach(function(o){o.placeholder=o.dataset[l==='en'?'phEn':'phSq']});
+    try{localStorage.setItem('lang',l)}catch(e){}}
+  document.querySelectorAll('.lang button').forEach(function(b){b.addEventListener('click',function(){setLang(b.dataset.l)})});
+  if(document.querySelector('.lang')){var s=null;try{s=localStorage.getItem('lang')}catch(e){}setLang(s||'sq')}
+  // filter chips
+  document.querySelectorAll('[data-filter-group]').forEach(function(g){
+    var items=document.querySelectorAll(g.dataset.filterGroup+' [data-cat]');
+    g.querySelectorAll('.chip').forEach(function(c){c.addEventListener('click',function(){
+      g.querySelectorAll('.chip').forEach(function(x){x.setAttribute('aria-pressed',x===c)});
+      items.forEach(function(it){it.classList.toggle('hide',c.dataset.f!=='all'&&it.dataset.cat.split(' ').indexOf(c.dataset.f)<0)});
+    })});
+  });
+  // forms that compose a WhatsApp message
+  document.querySelectorAll('form[data-wa]').forEach(function(f){f.addEventListener('submit',function(e){
+    e.preventDefault();
+    if(!f.dataset.wa){var n=f.querySelector('.note');if(n){n.textContent='Demo: këtu lidhet numri i WhatsApp-it të klinikës.';n.style.color='var(--accent)'}return}
+    var lines=[f.dataset.title||''];
+    f.querySelectorAll('[name]').forEach(function(el){if(el.type==='radio'&&!el.checked)return;
+      var v=el.value;if(el.tagName==='SELECT'){var o=el.options[el.selectedIndex];if(o&&o.dataset.sq)v=o.dataset.sq}
+      if(v){var lab=el.dataset.label||el.name;lines.push(lab+': '+v)}});
+    window.open('https://wa.me/'+f.dataset.wa+'?text='+encodeURIComponent(lines.join('\n')),'_blank','noopener');
+  })});
+})();
+window.tn=function(el,v,s,d){if(window.tweenNum)tweenNum(el,v,s,d);else el.textContent=v+(s||'')};
+
+window.openStatus=function(el,sched){function now(){var d=new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/Belgrade'}));return d}
+ function paint(){var d=now(),w=d.getDay(),h=d.getHours()+d.getMinutes()/60,s=sched[w],en=document.documentElement.dataset.lang==='en',t;
+  if(s&&h>=s[0]&&h<s[1]){var left=s[1]-h,hh=Math.floor(left),mm=Math.round((left-hh)*60);el.dataset.open='1';
+   t=en?('Open now · closes in '+(hh?hh+' h ':'')+mm+' min'):('Hapur tani · mbyllet pas '+(hh?hh+' orë ':'')+mm+' min')}
+  else{var k,nx;if(s&&h<s[0]){k=0;nx=s}else{for(k=1;k<8;k++){if(sched[(w+k)%7]){nx=sched[(w+k)%7];break}}}
+   el.dataset.open='0';var day=k===0?(en?'today':'sot'):k===1?(en?'tomorrow':'nesër'):(en?'in '+k+' days':'pas '+k+' ditësh');
+   t=en?('Closed now · opens '+day+' at '+String(nx[0]).padStart(2,'0')+':00'):('Mbyllur tani · hapet '+day+' në '+String(nx[0]).padStart(2,'0')+':00')}
+  el.textContent=t}
+ paint();setInterval(paint,30000);document.querySelectorAll('.lang button').forEach(function(b){b.addEventListener('click',function(){setTimeout(paint,0)})})};
+
+openStatus(document.querySelector('.status'),{0:[9,20],1:[9,20],2:[9,20],3:[9,20],4:[9,20],5:[9,20],6:[9,20]});
+(function(){var w=document.querySelector('.picker');if(!w)return;var dz=w.querySelector('.days'),sl=w.querySelector('.slots'),out=w.querySelector('.picked'),hid=document.querySelector('input[name=Termini]');
+var en=function(){return document.documentElement.dataset.lang==='en'},DS=['Die','Hën','Mar','Mër','Enj','Pre','Sht'],DE=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+var base=new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/Belgrade'})),days=[],sel={};
+for(var i=0;i<6;i++){var d=new Date(base);d.setDate(base.getDate()+i);days.push(d)}
+if(base.getHours()+base.getMinutes()/60>=19.25)sel.k=1;
+function seed(n){var x=Math.sin(n)*10000;return x-Math.floor(x)}
+function drawDays(){dz.innerHTML='';days.forEach(function(d,k){var b=document.createElement('button');b.type='button';b.setAttribute('aria-pressed',k===(sel.k||0));
+ b.innerHTML=(k===0?(en()?'Today':'Sot'):(en()?DE:DS)[d.getDay()])+'<small>'+d.getDate()+'.'+(d.getMonth()+1)+'</small>';b.onclick=function(){sel.k=k;sel.t=null;drawDays();drawSlots()};dz.appendChild(b)})}
+function drawSlots(){sl.innerHTML='';var d=days[sel.k||0],today=(sel.k||0)===0,nowH=base.getHours()+base.getMinutes()/60;
+ for(var h=9;h<20;h+=.5){var b=document.createElement('button'),lab=String(Math.floor(h)).padStart(2,'0')+':'+(h%1?'30':'00');b.type='button';b.textContent=lab;
+  var busy=seed(d.getDate()*97+h*13)<.35||(today&&h<=nowH+.25);b.disabled=busy;b.setAttribute('aria-pressed',sel.t===lab);
+  b.onclick=(function(l){return function(){sel.t=l;drawSlots()}})(lab);sl.appendChild(b)}
+ var dd=days[sel.k||0],txt=sel.t?((sel.k?((en()?DE:DS)[dd.getDay()]+' '+dd.getDate()+'.'+(dd.getMonth()+1)):(en()?'Today':'Sot'))+', '+sel.t):'';
+ out.textContent=sel.t?((en()?'Chosen: ':'Zgjodhët: ')+txt):(en()?'Pick a free time.':'Zgjidhni një orar të lirë.');if(hid)hid.value=txt}
+drawDays();drawSlots();document.querySelectorAll('.lang button').forEach(function(b){b.addEventListener('click',function(){setTimeout(function(){drawDays();drawSlots()},0)})})})();
+
+(function(){
+  var RM=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  window.__rm=RM;
+  // tween a number inside an element, keeping any suffix text
+  window.tweenNum=function(el,to,suffix,dur){suffix=suffix||'';if(RM){el.textContent=to+suffix;return}
+    var src=el.dataset.prev!=null?el.dataset.prev:el.textContent;var from=parseFloat((src||'0').replace(/[^0-9.]/g,''))||0,t0=null;dur=dur||700;
+    function f(t){if(!t0)t0=t;var k=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-k,3);el.textContent=Math.round(from+(to-from)*e)+suffix;if(k<1)requestAnimationFrame(f)}
+    requestAnimationFrame(f);el.classList.remove('bump');void el.offsetWidth;el.classList.add('bump')};
+  if(RM||!('IntersectionObserver' in window))return;
+  // scroll reveals with a small stagger inside each group
+  var sel='section .head, section h2, .card, .car, .vcard, .fc, .pl, .svc, .job, .room, .dish, .offer, .pk, .mcat, .steps li, .plist li, .contact-list, .map, figure.ph, .tt, .sales, .dispatch, .airport, .std, .calc, .plan, .resv, .iftar, .why>div, .flow, table';
+  var els=[].slice.call(document.querySelectorAll(sel)).filter(function(e){return !e.closest('.hero')&&!e.closest('dialog')&&!e.classList.contains('rv')&&!e.closest('.reveal')});
+  els.forEach(function(e){var sib=e.parentElement?[].indexOf.call(e.parentElement.children,e):0;e.style.setProperty('--d',Math.min(sib,6)*70+'ms');e.classList.add('reveal')});
+  var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){var t=x.target;t.classList.add('shown');io.unobserve(t);setTimeout(function(){t.classList.remove('reveal','shown');t.style.removeProperty('--d')},1400)}})},{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+  els.forEach(function(e){io.observe(e)});
+  // count-ups: <b data-count="19.9" data-suffix="K">
+  var co=new IntersectionObserver(function(es){es.forEach(function(x){if(!x.isIntersecting)return;var el=x.target,to=parseFloat(el.dataset.count),dec=(el.dataset.count.split('.')[1]||'').length,suf=el.dataset.suffix||'',t0=null;
+    function f(t){if(!t0)t0=t;var k=Math.min(1,(t-t0)/1400),e=1-Math.pow(1-k,4);el.textContent=(to*e).toFixed(dec)+suf;if(k<1)requestAnimationFrame(f)}
+    el.textContent='0'+suf;requestAnimationFrame(f);co.unobserve(el)})},{threshold:.6});
+  document.querySelectorAll('[data-count]').forEach(function(e){co.observe(e)});
+})();
+</script>
+</body>
+</html>
