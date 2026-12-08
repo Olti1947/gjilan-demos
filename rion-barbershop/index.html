@@ -126,7 +126,7 @@ section{padding:clamp(4.5rem,10vw,7.5rem) 0}
 .open{display:inline-flex;align-items:center;gap:.4rem;font-size:.62rem;font-weight:700;letter-spacing:.14em;color:var(--gold2);border:1px solid rgba(198,161,91,.45);padding:.25rem .5rem;border-radius:99px}
 .open i{width:6px;height:6px;border-radius:50%;background:var(--gold);animation:ping 2s infinite}
 @keyframes ping{0%{box-shadow:0 0 0 0 rgba(198,161,91,.7)}70%{box-shadow:0 0 0 7px rgba(198,161,91,0)}100%{box-shadow:0 0 0 0 rgba(198,161,91,0)}}
-.hl{display:flex;gap:1.5rem;font-size:.9rem}
+.hl{display:flex;gap:1.4rem;font-size:.9rem}.hl a,.hact .btn{white-space:nowrap}
 .hl a{color:var(--ink);text-decoration:none;background:linear-gradient(var(--gold),var(--gold)) no-repeat right bottom/0 1px;padding-bottom:3px;transition:background-size .5s var(--e),color .3s}
 .hl a:hover{background-size:100% 1px;background-position:left bottom;color:var(--gold2)}
 .hact{display:flex;align-items:center;gap:.6rem}.hact .btn{padding:.65rem 1rem;font-size:.86rem}
@@ -293,7 +293,7 @@ section{padding:clamp(4.5rem,10vw,7.5rem) 0}
 @keyframes draw{to{stroke-dashoffset:0}}
 
 .mbar{display:none}
-@media(max-width:1000px){.hl{display:none}.burger{display:grid}}
+@media(max-width:1180px){.hl{display:none}.burger{display:grid}}
 @media(max-width:860px){
  .proof ul{grid-template-columns:1fr 1fr}.proof li:nth-child(2){border-right:0}.proof li:nth-child(-n+2){border-bottom:1px solid var(--line)}
  .apart,.faqw,.fgrid{grid-template-columns:1fr}.revs{grid-template-columns:1fr}
