@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="sq" data-lang="sq">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Gjiovani Eyewear | Gjilan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{background:var(--bg);color:var(--ink);font-family:var(--body),system-ui,sans-serif;font-size:1.0625rem;line-height:1.65;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}.form input:focus-visible,.form select:focus-visible,.form textarea:focus-visible,.dbar input:focus-visible,.dbar select:focus-visible,.qbar input:focus-visible,.qbar select:focus-visible{outline-offset:-2px}.dbar input:focus-visible,.dbar select:focus-visible{outline:none}.dbar label:focus-within{outline:2px solid var(--accent);outline-offset:-2px}
+.wrap{width:min(var(--max,1200px),100% - 3rem);margin-inline:auto}
+html:not([data-lang=en]) .l-en{display:none!important}html[data-lang=en] .l-sq{display:none!important}
+.mock{text-decoration:underline dotted;text-decoration-color:var(--accent);text-decoration-thickness:1.5px;text-underline-offset:4px;cursor:help}
+.demo{background:var(--demo-bg,#000);color:#fff;font-size:.8rem;text-align:center;padding:.5rem 1rem;position:relative;z-index:20}
+.nav{position:absolute;inset:auto 0 auto 0;z-index:10;padding:1.4rem 0}
+.nav .row{display:flex;align-items:center;justify-content:space-between;gap:1.5rem}
+.nav .brand{font-family:var(--display);font-weight:var(--dw,700);font-size:1.25rem;text-decoration:none;letter-spacing:var(--brand-ls,0)}
+.nav .links{display:flex;gap:1.6rem;align-items:center;flex:none}.nav .brand{min-width:0}.nav .links .btn{white-space:nowrap}.lang{flex:none}.lang button{white-space:nowrap;font:inherit;color:inherit;line-height:1.4}
+.nav .links a{text-decoration:none;opacity:.82;font-size:.95rem}.nav .links a:hover{opacity:1}
+.lang{display:inline-flex;border:1px solid currentColor;border-radius:999px;overflow:hidden;font-size:.8rem;opacity:.9}
+.lang button{background:none;border:0;padding:.25rem .65rem;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--accent);color:var(--on-accent)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;padding:.9rem 1.45rem;border-radius:var(--radius,4px);text-decoration:none;font-weight:600;font-size:.97rem;border:1px solid transparent;cursor:pointer;transition:background .2s,color .2s,border-color .2s;line-height:1.2}
+.btn-primary{background:var(--accent);color:var(--on-accent)}
+.btn-primary:hover{filter:brightness(1.08)}
+.btn-line{border-color:currentColor;background:transparent}
+.btn-line:hover{background:color-mix(in srgb,currentColor 10%,transparent)}
+.btn-sm{padding:.6rem 1rem;font-size:.88rem}
+section{padding:clamp(4.5rem,9vw,7.5rem) 0}
+.eyebrow{font-size:.92rem;color:var(--accent);margin-bottom:.9rem;font-weight:600}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw,700);line-height:1.04;letter-spacing:var(--h-ls,-.01em)}
+h2{font-size:clamp(2.2rem,4.6vw,3.6rem)}
+h3{font-size:1.35rem;line-height:1.2}
+.sub{color:var(--muted);max-width:38rem;margin-top:1rem;font-size:1.08rem}
+.head{margin-bottom:clamp(2rem,4vw,3.25rem)}
+.grid{display:grid;gap:var(--gap,1.25rem)}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius,4px);padding:1.75rem}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.75rem}
+.chip{border:1px solid var(--line-strong,var(--line));background:transparent;border-radius:999px;padding:.5rem 1rem;cursor:pointer;font-size:.9rem}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+[data-cat].hide{display:none}
+.plist{list-style:none}
+.plist li{display:flex;align-items:baseline;gap:.75rem;padding:1rem 0;border-bottom:1px solid var(--line)}
+.plist li .d{flex:1;border-bottom:1px dotted var(--line-strong,var(--line));transform:translateY(-.3em)}
+.plist li .p{white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:600}
+.plist small{display:block;color:var(--muted);font-size:.88rem}
+.steps{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:2rem;counter-reset:s}
+.steps li{counter-increment:s;border-top:1px solid var(--line-strong,var(--line));padding-top:1.25rem}
+.steps li::before{content:counter(s);display:block;font-family:var(--display);font-size:2.2rem;line-height:1;color:var(--accent);margin-bottom:.75rem}
+.steps b{display:block;margin-bottom:.25rem}
+.form{display:grid;gap:1rem}
+.form label{display:grid;gap:.35rem;font-size:.9rem;color:var(--muted)}
+.form input,.form select,.form textarea{width:100%;min-width:0;padding:.85rem 1rem;border:1px solid var(--line-strong,var(--line));background-color:var(--field,transparent);border-radius:var(--radius,4px);color:var(--ink)}
+.form textarea{min-height:6rem;resize:vertical}
+.form label,.form .two>*{min-width:0}
+.form input[type=radio],.form input[type=checkbox]{width:auto;padding:0;flex:none}
+html,body{overflow-x:clip}
+select{-webkit-appearance:none;appearance:none;min-width:0;max-width:100%;text-overflow:ellipsis;
+  background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%)!important;
+  background-position:calc(100% - 15px) 52%,calc(100% - 10px) 52%!important;background-size:5px 5px,5px 5px!important;background-repeat:no-repeat!important;padding-right:1.9rem!important}
+select::-ms-expand{display:none}
+input[type=date],input[type=time]{min-width:0;max-width:100%;-webkit-appearance:none;appearance:none;position:relative;display:block;min-height:1.5em;text-align:left;
+  background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%)!important;
+  background-position:calc(100% - 15px) 52%,calc(100% - 10px) 52%!important;background-size:5px 5px,5px 5px!important;background-repeat:no-repeat!important;padding-right:1.9rem!important}
+input[type=date]::-webkit-date-and-time-value,input[type=time]::-webkit-date-and-time-value{text-align:left}
+input[type=date]::-webkit-calendar-picker-indicator,input[type=time]::-webkit-calendar-picker-indicator{position:absolute;inset:0;width:auto;height:auto;margin:0;padding:0;opacity:0;cursor:pointer}
+.form .two{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.form .note{font-size:.82rem;color:var(--muted)}
+.faq details{border-bottom:1px solid var(--line);padding:1.1rem 0}
+.faq summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:1rem}
+.faq summary::after{content:"+";font-size:1.3rem;line-height:1;color:var(--accent)}
+.faq details[open] summary::after{content:"–"}
+.faq details p{color:var(--muted);margin-top:.6rem;max-width:44rem}
+.ph{position:relative;overflow:hidden;border-radius:var(--radius,4px);background:var(--line)}
+.ph img{width:100%;height:100%;object-fit:cover}
+.ph .tag{position:absolute;left:.6rem;bottom:.6rem;background:rgba(0,0,0,.55);color:#fff;font-size:.7rem;padding:.15rem .5rem;border-radius:999px}
+.map{width:100%;aspect-ratio:4/3;border:0;border-radius:var(--radius,4px);filter:grayscale(.3)}
+.contact-list{list-style:none}
+.contact-list li{display:grid;grid-template-columns:8rem 1fr;gap:1rem;padding:.95rem 0;border-bottom:1px solid var(--line)}
+.contact-list li>span:first-child{color:var(--muted)}
+footer.foot{padding:2rem 0 2.5rem;border-top:1px solid var(--line);color:var(--muted);font-size:.85rem}
+footer.foot .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.callbar{display:none}
+@media (max-width:860px){
+  .nav .links a{display:none}.nav .links{gap:.6rem}.nav .row{gap:.75rem}
+  .nav .brand{font-size:1.05rem;line-height:1.15}
+  .g2,.g3,.g4{grid-template-columns:1fr}
+  .form .two{grid-template-columns:1fr}
+  .callbar{display:flex;position:fixed;inset:auto 0 0 0;gap:.5rem;padding:.65rem;background:var(--bg);border-top:1px solid var(--line);z-index:30}
+  .callbar .btn{flex:1}
+  body{padding-bottom:4.5rem}
+  .contact-list li{grid-template-columns:6rem 1fr}
+}
+
+:root{--bg:#FFFFFF;--surface:#FFFFFF;--ink:#1E3550;--muted:#5F6B7A;--accent:#1E3550;--on-accent:#fff;--red:#B01F26;--blush:#FBF3F0;--line:#E5E8EC;--line-strong:#B9C0C9;
+--display:'Bodoni Moda';--body:'Jost';--dw:500;--radius:0px;--h-ls:.01em;--demo-bg:#1E3550}
+body{font-weight:400}
+.nav .brand{display:flex;align-items:center;gap:.6rem;text-decoration:none}
+.nav .brand img{width:30px;height:auto}
+.nav .brand>span{display:grid;line-height:1}.nav .brand b{font-family:var(--body);font-weight:500;font-size:1.15rem;letter-spacing:.08em}
+.nav .brand small{font-size:.55rem;letter-spacing:.42em;color:var(--red);margin-top:.25rem}
+.hero{padding:7rem 0 3rem;overflow:hidden}
+.hg{display:grid;grid-template-columns:5fr 7fr;align-items:center;gap:0}
+.htext{position:relative;z-index:2}
+.hg>*{min-width:0}
+.script{display:block;width:150%;height:auto;margin:0 0 .5rem -.4rem;overflow:visible;fill:var(--red)}
+.script text{font-family:'Bodoni Moda',serif;font-style:italic;font-weight:400;font-size:100px}
+.hero h1{font-size:clamp(2.1rem,4.2vw,3.4rem);line-height:1.1;max-width:15ch;font-weight:500;letter-spacing:-.01em}
+.hero .lead{color:var(--muted);font-size:1.1rem;max-width:30rem;margin-top:1.1rem}
+.hero .cta{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1.75rem}
+.statement{background:var(--ink);color:#fff;padding:clamp(4.5rem,10vw,8rem) 0;text-align:center}
+.statement blockquote{margin:0 auto;max-width:22ch;font-family:var(--display);font-style:italic;font-weight:400;font-size:clamp(2rem,5.4vw,4rem);line-height:1.12}
+.statement p{margin-top:1.5rem;color:#E9A3A6;font-size:.95rem;letter-spacing:.04em}
+.statement img{width:44px;height:auto;margin:0 auto 1.75rem;display:block;filter:brightness(0) invert(1);opacity:.9}
+.btn{font-weight:500;letter-spacing:.03em}
+.nav .links a:not(.btn){letter-spacing:.04em}
+.hfig{margin:0 -6vw 0 0}.hfig img{width:100%;height:auto;display:block}
+h2{font-size:clamp(2.1rem,4.4vw,3.2rem);line-height:1.08;font-weight:500;letter-spacing:-.01em}
+.finder{background:var(--blush);padding:clamp(1.25rem,3vw,2rem);margin-bottom:clamp(2rem,4vw,3rem)}
+.finder .fq{font-size:1.15rem;font-weight:500}
+.faces{display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem;margin-top:1rem;max-width:34rem}
+.faces button{font:inherit;font-size:.82rem!important;line-height:1.25;color:var(--ink);background:#fff;border:1px solid var(--line);padding:.7rem .3rem .6rem;cursor:pointer;display:grid;justify-items:center;gap:.35rem;font-size:.85rem;transition:border-color .2s,background .2s}
+.faces svg{width:34px;height:42px;fill:none;stroke:currentColor;stroke-width:1.6}
+.faces button[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:#fff}
+.fhint{margin-top:.9rem;color:var(--muted);min-height:1.6em;max-width:40rem}
+.frames{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,4vw,3rem) clamp(1.5rem,3vw,2.5rem)}
+.frame{display:flex;flex-direction:column;transition:opacity .35s}
+.frame figure{margin:0 0 1rem;aspect-ratio:16/9;background:#F3F4F6;display:grid;place-items:center;overflow:hidden}.frame img{width:92%;height:auto;display:block;mix-blend-mode:multiply;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+@media(hover:hover){.frame:hover img{transform:scale(1.04)}}
+.frame .t{display:flex;justify-content:space-between;align-items:baseline;gap:1rem}
+.frame h3{font-family:var(--display);font-size:1.6rem;font-weight:400}
+.frame p{color:var(--muted);margin-top:.2rem}
+.frame .fit{color:var(--red);font-size:.88rem;white-space:nowrap}
+.frame .ask{margin-top:.7rem;align-self:flex-start;color:var(--ink);text-underline-offset:.25em}
+.frames[data-face] .frame:not(.ok){opacity:.38}
+.frames[data-face] .frame.ok{order:-1}
+.size{display:grid;grid-template-columns:7fr 5fr;gap:clamp(2rem,5vw,4rem);align-items:center}
+.size svg{width:100%;height:auto;color:var(--ink)}
+.size .dim{stroke:var(--line-strong);transition:stroke .25s}.size .dim text{fill:var(--muted);stroke:none;font:500 19px Jost,sans-serif;transition:fill .25s}
+.size .dim.on{stroke:var(--red)}.size .dim.on text{fill:var(--red)}
+.code{font-size:clamp(1.8rem,5vw,2.6rem);font-family:var(--display);display:flex;gap:.2rem;align-items:center;margin:1.2rem 0 .8rem;flex-wrap:wrap}
+.code button{font:inherit;color:var(--ink);background:none;border:0;border-bottom:2px solid var(--line);padding:.1rem .35rem;cursor:pointer}
+.code button[aria-pressed=true]{border-color:var(--red);color:var(--red)}
+.code>span{color:var(--muted)}
+.dtext{color:var(--muted);min-height:4.5em}
+.two-ways{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,5vw,4rem)}
+.two-ways h3{font-family:var(--display);font-size:1.9rem;font-weight:400;margin-bottom:.6rem}
+.two-ways p{color:var(--muted)}.two-ways ul{margin:.9rem 0 0;padding-left:1.1rem;color:var(--muted)}.two-ways li{margin:.3rem 0}
+.contact{display:grid;grid-template-columns:7fr 5fr;gap:clamp(2rem,5vw,4rem);align-items:start}
+.form input,.form select,.form textarea{border-width:0 0 1px;padding-left:0;padding-right:1.9rem}
+.form textarea{border-width:1px;padding:.8rem}
+@media(max-width:860px){
+ .hero{padding-top:5.5rem}
+ .hg{grid-template-columns:1fr}.hfig{order:-1;margin:0 -1.5rem}
+ .script{width:100%;margin:-2.2rem 0 .75rem -.2rem}
+ .frames,.size,.two-ways,.contact{grid-template-columns:1fr}
+ .faces{grid-template-columns:repeat(4,1fr)}
+}
+
+:root{--bg:#0D1828;--surface:#13223A;--ink:#F2EEE7;--muted:#A9B3C1;--accent:#F2EEE7;--on-accent:#0D1828;--red:#E57980;--blush:rgba(242,238,231,.045);--line:rgba(242,238,231,.14);--line-strong:rgba(242,238,231,.34);
+--display:'Marcellus';--body:'Manrope';--dw:400;--demo-bg:#08111D;--glass:radial-gradient(ellipse 75% 85% at 50% 32%,#FFFFFF 0%,#F2EFEA 55%,#D8D2C9 100%)}
+body{background:var(--bg);color:var(--ink)}
+h1,h2,h3,.frame h3,.two-ways h3{font-weight:400;letter-spacing:.02em}
+.nav .brand img{filter:brightness(0) invert(.95)}
+.hero2{padding:8rem 0 clamp(3rem,7vw,5rem);text-align:center;overflow:hidden}
+.hero2 h1{font-size:clamp(2.6rem,8.5vw,6.2rem);line-height:1;letter-spacing:.04em}
+.hero2 .lead{color:var(--muted);max-width:34rem;margin:1.2rem auto 0;font-size:1.08rem}
+.hero2 .cta{display:flex;gap:.6rem;flex-wrap:wrap;justify-content:center;margin-top:2.25rem}
+.vit{position:relative;overflow:hidden;background:var(--glass)!important;box-shadow:0 50px 90px -45px rgba(0,0,0,.85),inset 0 0 0 1px rgba(255,255,255,.55)}
+.vit img{mix-blend-mode:multiply}
+.vit::after{content:"";position:absolute;top:-15%;bottom:-15%;left:0;width:40%;pointer-events:none;
+ background:linear-gradient(100deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.55) 50%,rgba(255,255,255,0) 100%);transform:translateX(-130%) skewX(-14deg)}
+.hero2 .vit{margin:clamp(2.25rem,5vw,3.5rem) auto 0;max-width:1000px;padding:clamp(1.25rem,5vw,4rem) clamp(.75rem,4vw,3rem)}
+.hero2 .vit img{width:100%;height:auto;display:block}
+.finder{border:1px solid var(--line)}
+.faces button{background:transparent;color:var(--ink);border-color:var(--line-strong)}
+.faces button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.frame .ask{color:var(--ink)}
+.statement2{background:transparent;border-block:1px solid var(--line)}
+.statement2 blockquote{font-style:normal;font-size:clamp(1.9rem,5vw,3.6rem);line-height:1.15;max-width:20ch}
+.statement2 p{color:var(--red)}
+.form select option{background:#0D1828;color:#F2EEE7}
+@media (prefers-reduced-motion:no-preference){
+ .hero2 h1{animation:settle 2s cubic-bezier(.2,.7,.2,1) both}
+ .hero2 .lead,.hero2 .cta{animation:rise 1.2s 1s cubic-bezier(.2,.7,.2,1) both}
+ .hero2 .vit{animation:rise 1.4s .25s cubic-bezier(.2,.7,.2,1) both}
+ .hero2 .vit img{animation:focus 2.8s .45s cubic-bezier(.2,.7,.2,1) both}
+ .hero2 .vit::after{animation:sheen 1.9s 2.5s cubic-bezier(.45,0,.2,1) both}
+ .vit.pre img{filter:blur(12px);transform:scale(1.05);opacity:.45;transition:filter 1.7s cubic-bezier(.2,.7,.2,1),transform 2.1s cubic-bezier(.2,.7,.2,1),opacity 1.2s}
+ .vit.pre.in img{filter:blur(0);transform:none;opacity:1}
+ .vit.pre.in::after{animation:sheen 1.6s 1s cubic-bezier(.45,0,.2,1) both}
+}
+@keyframes settle{from{letter-spacing:.34em;opacity:0}to{letter-spacing:.04em;opacity:1}}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes focus{from{filter:blur(18px);transform:scale(1.08);opacity:.35}to{filter:blur(0);transform:none;opacity:1}}
+@keyframes sheen{from{transform:translateX(-130%) skewX(-14deg)}to{transform:translateX(330%) skewX(-14deg)}}
+@media(max-width:860px){.hero2{padding-top:6rem}}
+[hidden]{display:none!important}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0ms)}
+.reveal.shown{opacity:1;transform:none}
+.ph img{transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.ph:hover img{transform:scale(1.045)}
+.btn{position:relative;overflow:hidden}
+.btn-primary::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.35) 50%,transparent 70%);transform:translateX(-120%);transition:transform .7s}
+.btn-primary:hover::after{transform:translateX(120%)}
+.hero>img{animation:kb 18s ease-out both}
+@keyframes kb{from{transform:scale(1.12)}to{transform:scale(1)}}
+.bump{animation:bump .45s cubic-bezier(.3,1.6,.5,1)}
+@keyframes bump{0%{transform:scale(1)}40%{transform:scale(1.12)}100%{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}.hero>img{animation:none}.ph:hover img{transform:none}}
+:root{color-scheme:dark}.plan,.inq,dialog{color-scheme:dark}.qbar label,.dbar label{min-width:0}</style>
+</head>
+<body>
+<div class="demo"><span class="l-sq">Demo falas nga Olt Bajrami për Gjiovani Eyewear. Çmimet, ofertat dhe fotot me nënvizim me pika janë shembuj.</span><span class="l-en" lang="en">Free demo by Olt Bajrami for Gjiovani Eyewear. Prices, offers and photos underlined with dots are examples.</span></div>
+<header class="nav"><div class="wrap row"><a class="brand" href="#"><img src="../gjiovani-eyewear/img/mark.png" alt="" width="30" height="27"><span><b>GJiOVANi</b><small>EYEWEAR</small></span></a><nav class="links"><a href="#koleksioni"><span class="l-sq">Koleksioni</span><span class="l-en" lang="en">Collection</span></a><a href="#madhesia"><span class="l-sq">Madhësia</span><span class="l-en" lang="en">Sizing</span></a><a href="#kontakt"><span class="l-sq">Kontakt</span><span class="l-en" lang="en">Contact</span></a><div class="lang" role="group" aria-label="Gjuha / Language"><button data-l="sq" aria-pressed="true">SQ</button><button data-l="en" aria-pressed="false">EN</button></div></nav></div></header>
+<section class="hero2"><div class="wrap"><h1><span class="l-sq">Koleksioni i ri</span><span class="l-en" lang="en">The new collection</span></h1><p class="lead"><span class="l-sq">Korniza me linjë italiane: metal i hollë, acetat i lëmuar dhe ngjyra të buta.</span><span class="l-en" lang="en">Frames with an Italian line: fine metal, polished acetate and soft colours.</span></p><figure class="vit"><img src="../gjiovani-eyewear/img/roze.jpg" alt="Gjiovani, korniza roze nga koleksioni i ri" loading="eager" fetchpriority="high" width="1400" height="615"></figure><div class="cta"><a class="btn btn-primary" href="#koleksioni"><span class="l-sq">Shiko koleksionin</span><span class="l-en" lang="en">See the collection</span></a><a class="btn btn-line" href="#forma"><span class="l-sq">Gjej formën tënde</span><span class="l-en" lang="en">Find your shape</span></a></div></div></section>
+<section id="koleksioni" style="padding-top:clamp(2rem,5vw,4rem)"><div class="wrap">
+<div class="head"><h2><span class="l-sq">Koleksioni</span><span class="l-en" lang="en">The collection</span></h2><p class="sub"><span class="l-sq">Katër modele nga postimet tuaja të fundit. Kodet e modeleve janë shembuj.</span><span class="l-en" lang="en">Four frames from your latest posts. The model codes are examples.</span></p></div>
+<div class="finder" id="forma"><p class="fq"><span class="l-sq">Cila formë ka fytyra juaj?</span><span class="l-en" lang="en">What shape is your face?</span></p><div class="faces" role="group"><button type="button" data-face="oval" aria-pressed="false"><svg viewBox="0 0 34 42" aria-hidden="true"><ellipse cx="17" cy="21" rx="12" ry="17"/></svg><span class="l-sq">Ovale</span><span class="l-en" lang="en">Oval</span></button><button type="button" data-face="round" aria-pressed="false"><svg viewBox="0 0 34 42" aria-hidden="true"><circle cx="17" cy="21" r="14.5"/></svg><span class="l-sq">E rrumbullakët</span><span class="l-en" lang="en">Round</span></button><button type="button" data-face="square" aria-pressed="false"><svg viewBox="0 0 34 42" aria-hidden="true"><path d="M5 8q0-4 4-4h16q4 0 4 4v20q0 10-12 10T5 28z"/></svg><span class="l-sq">Katrore</span><span class="l-en" lang="en">Square</span></button><button type="button" data-face="heart" aria-pressed="false"><svg viewBox="0 0 34 42" aria-hidden="true"><path d="M4 10q0-6 7-6 4 0 6 3 2-3 6-3 7 0 7 6 0 14-13 28C4 24 4 18 4 10z"/></svg><span class="l-sq">Zemër</span><span class="l-en" lang="en">Heart</span></button></div><p class="fhint" aria-live="polite"><span data-h=""><span class="l-sq">Zgjidhni një formë dhe modelet që i shkojnë dalin të parat.</span><span class="l-en" lang="en">Pick a shape and the frames that suit it move to the top.</span></span><span data-h="oval" hidden><span class="l-sq">Fytyra ovale mban pothuajse çdo formë. Provoni diçka më të guximshme.</span><span class="l-en" lang="en">An oval face carries almost any shape. Try something bolder.</span></span><span data-h="round" hidden><span class="l-sq">Për fytyrë të rrumbullakët, linjat këndore japin strukturë.</span><span class="l-en" lang="en">For a round face, angular lines add structure.</span></span><span data-h="square" hidden><span class="l-sq">Për fytyrë katrore, linjat e buta e zbusin nofullën.</span><span class="l-en" lang="en">For a square face, soft lines ease a strong jaw.</span></span><span data-h="heart" hidden><span class="l-sq">Për fytyrë në formë zemre, korniza të lehta mbajnë balancën.</span><span class="l-en" lang="en">For a heart-shaped face, light frames keep the balance.</span></span></p></div>
+<div class="frames"><article class="frame" data-fit="oval square"><figure class="vit"><img src="../gjiovani-eyewear/img/roze.jpg" alt="Gjiovani GJ 2118, Fine metal, powder pink" loading="lazy" width="1400" height="615"></figure><div class="t"><h3><span class="mock" title="Shembull / Example">GJ 2118</span></h3><span class="fit"><span class="l-sq">Koleksioni i ri</span><span class="l-en" lang="en">New collection</span></span></div><p><span class="l-sq">Metal i hollë, roze pudër</span><span class="l-en" lang="en">Fine metal, powder pink</span></p><a class="ask" href="#kontakt" data-model="GJ 2118"><span class="l-sq">Pyetni për këtë model</span><span class="l-en" lang="en">Ask about this frame</span></a></article><article class="frame" data-fit="oval round"><figure class="vit"><img src="../gjiovani-eyewear/img/acetat-zi.jpg" alt="Gjiovani GJ 1406, Black acetate, geometric line" loading="lazy" width="1400" height="615"></figure><div class="t"><h3><span class="mock" title="Shembull / Example">GJ 1406</span></h3></div><p><span class="l-sq">Acetat i zi me linjë gjeometrike</span><span class="l-en" lang="en">Black acetate, geometric line</span></p><a class="ask" href="#kontakt" data-model="GJ 1406"><span class="l-sq">Pyetni për këtë model</span><span class="l-en" lang="en">Ask about this frame</span></a></article><article class="frame" data-fit="oval round heart"><figure class="vit"><img src="../gjiovani-eyewear/img/metal-gri.jpg" alt="Gjiovani GJ 3021, Matte grey and silver metal" loading="lazy" width="1400" height="615"></figure><div class="t"><h3><span class="mock" title="Shembull / Example">GJ 3021</span></h3></div><p><span class="l-sq">Metal gri mat dhe argjend</span><span class="l-en" lang="en">Matte grey and silver metal</span></p><a class="ask" href="#kontakt" data-model="GJ 3021"><span class="l-sq">Pyetni për këtë model</span><span class="l-en" lang="en">Ask about this frame</span></a></article><article class="frame" data-fit="square heart"><figure class="vit"><img src="../gjiovani-eyewear/img/zi-ar.jpg" alt="Gjiovani GJ 2210, Black brow, gold rim" loading="lazy" width="1400" height="615"></figure><div class="t"><h3><span class="mock" title="Shembull / Example">GJ 2210</span></h3></div><p><span class="l-sq">E zezë sipër, e artë poshtë</span><span class="l-en" lang="en">Black brow, gold rim</span></p><a class="ask" href="#kontakt" data-model="GJ 2210"><span class="l-sq">Pyetni për këtë model</span><span class="l-en" lang="en">Ask about this frame</span></a></article></div></div></section>
+<section id="madhesia" style="padding-top:0"><div class="wrap size"><div><svg viewBox="0 0 520 300" aria-hidden="true">
+<g fill="none" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round">
+<path d="M40 70q0-14 16-14h158q16 0 16 16v54q0 52-56 52h-74q-60 0-60-60z"/><path d="M290 72q0-16 16-16h158q16 0 16 14v48q0 60-60 60h-74q-56 0-56-52z"/>
+<path d="M230 80q30-18 60 0"/><path d="M40 72H22M480 72h18"/><path d="M60 248h360q30 0 46 22"/></g>
+<g class="dim on" data-g="lens" stroke-width="1.5"><path d="M40 205h190M40 198v14M230 198v14"/><text x="135" y="228" text-anchor="middle">54 mm</text></g>
+<g class="dim" data-g="bridge" stroke-width="1.5"><path d="M230 42h60M230 35v14M290 35v14"/><text x="260" y="28" text-anchor="middle">17 mm</text></g>
+<g class="dim" data-g="temple" stroke-width="1.5"><path d="M60 282h360M60 275v14M420 275v14"/><text x="240" y="273" text-anchor="middle">145 mm</text></g>
+</svg></div><div>
+<h2><span class="l-sq">Si lexohet madhësia</span><span class="l-en" lang="en">How to read the size</span></h2>
+<p class="sub"><span class="l-sq">Në anën e brendshme të shufrës shkruhen tre numra. Prekni secilin.</span><span class="l-en" lang="en">Three numbers are printed inside the temple. Tap each one.</span></p>
+<div class="code" role="group"><button type="button" data-d="lens" aria-pressed="true">54</button><span>□</span><button type="button" data-d="bridge" aria-pressed="false">17</button><span>–</span><button type="button" data-d="temple" aria-pressed="false">145</button></div><div class="dtext" aria-live="polite"><p data-t="lens"><span class="l-sq">Gjerësia e lentes, në milimetra. Për shumicën e fytyrave mesatare bie diku mes 50 dhe 56.</span><span class="l-en" lang="en">Lens width in millimetres. For most average faces it sits somewhere between 50 and 56.</span></p><p data-t="bridge" hidden><span class="l-sq">Ura mes dy lenteve. Ajo vendos si rri korniza mbi hundë.</span><span class="l-en" lang="en">The bridge between the lenses. It decides how the frame sits on your nose.</span></p><p data-t="temple" hidden><span class="l-sq">Gjatësia e shufrës deri pas veshit. 140 dhe 145 janë më të zakonshmet.</span><span class="l-en" lang="en">Temple length to behind the ear. 140 and 145 are the most common.</span></p></div></div></div></section>
+<section class="statement statement2"><div class="wrap"><img src="../gjiovani-eyewear/img/mark.png" alt="" width="44" height="40"><blockquote><span class="l-sq">Të jesh origjinal të jep fuqi.</span><span class="l-en" lang="en">It feels powerful to be original.</span></blockquote><p lang="en">#ItFeelsPowerfulToBeOriginal</p></div></section>
+<section><div class="wrap two-ways">
+<div><h3><span class="l-sq">Për ju</span><span class="l-en" lang="en">For you</span></h3><p><span class="l-sq">Provojini kornizat nga afër në Gjilan. Optikani ju ndihmon me madhësinë dhe lentet.</span><span class="l-en" lang="en">Try the frames on in Gjilan. The optician helps with size and lenses.</span></p>
+<ul><li><span class="l-sq">Lente me dioptri, kundër dritës së kaltër ose me ngjyrë</span><span class="l-en" lang="en">Prescription, blue-light or tinted lenses</span></li><li><span class="l-sq">Rregullim falas i kornizës</span><span class="l-en" lang="en">Free frame adjustment</span></li></ul></div>
+<div><h3><span class="l-sq">Për optikat</span><span class="l-en" lang="en">For opticians</span></h3><p><span class="l-sq">Doni Gjiovani në vitrinën tuaj? Kërkoni katalogun dhe kushtet për shitje me shumicë.</span><span class="l-en" lang="en">Want Gjiovani in your window? Ask for the catalogue and wholesale terms.</span></p>
+<ul><li><span class="l-sq">Katalogu i plotë me ngjyra dhe madhësi</span><span class="l-en" lang="en">Full catalogue with colours and sizes</span></li><li><span class="l-sq">Porosi e vogël për fillim</span><span class="l-en" lang="en">Small first order</span></li></ul></div></div></section>
+<section id="kontakt" style="padding-top:0"><div class="wrap contact"><div>
+<h2 style="margin-bottom:1.5rem"><span class="l-sq">Na shkruani</span><span class="l-en" lang="en">Write to us</span></h2><form class="form" data-wa="" data-title="Gjiovani Eyewear – pyetje"><input type="hidden" name="Forma" data-label="Forma e fytyrës"><label><span class="l-sq">Emri</span><span class="l-en" lang="en">Name</span><input type="text" name="Emri" data-label="Emri" required ></label><div class="two"><label><span class="l-sq">Ju jeni</span><span class="l-en" lang="en">You are</span><select name="Ju jeni" data-label="Ju jeni"><option value="Klient" data-sq="Klient" data-en="A customer" selected>Klient</option><option value="Optikë / dyqan" data-sq="Optikë / dyqan" data-en="An optician or shop">Optikë / dyqan</option></select></label><label><span class="l-sq">Modeli</span><span class="l-en" lang="en">Frame</span><select name="Modeli" data-label="Modeli"><option value="GJ 2118" data-sq="GJ 2118" data-en="GJ 2118" selected>GJ 2118</option><option value="GJ 1406" data-sq="GJ 1406" data-en="GJ 1406">GJ 1406</option><option value="GJ 3021" data-sq="GJ 3021" data-en="GJ 3021">GJ 3021</option><option value="GJ 2210" data-sq="GJ 2210" data-en="GJ 2210">GJ 2210</option><option value="Ende s&#x27;e di" data-sq="Ende s&#x27;e di" data-en="Not sure yet">Ende s&#x27;e di</option></select></label></div><label><span class="l-sq">Mesazhi</span><span class="l-en" lang="en">Message</span><textarea name="Mesazhi" data-label="Mesazhi"></textarea></label><button class="btn btn-primary" type="submit"><span class="l-sq">Dërgo në WhatsApp</span><span class="l-en" lang="en">Send on WhatsApp</span></button><p class="note"><span class="l-sq">Mesazhi hapet në WhatsApp, gati për ta dërguar.</span><span class="l-en" lang="en">The message opens in WhatsApp, ready to send.</span></p></form></div>
+<div><ul class="contact-list"><li><span><span class="l-sq">Qyteti</span><span class="l-en" lang="en">City</span></span><span>Gjilan</span></li><li><span><span class="l-sq">Adresa</span><span class="l-en" lang="en">Address</span></span><span><span class="mock" title="Shembull / Example">Rr. Adem Jashari, Gjilan</span></span></li><li><span><span class="l-sq">Orari</span><span class="l-en" lang="en">Hours</span></span><span><span class="mock" title="Shembull / Example">09:00–19:00</span></span></li><li><span>Instagram</span><span><a href="https://www.instagram.com/gjiovani_eyewear/">@gjiovani_eyewear</a></span></li><li><span>Facebook</span><span><a href="https://www.facebook.com/gjiovanicollection/">Gjiovani Collection Italy</a></span></li></ul></div></div></section>
+<footer class="foot"><div class="wrap"><span>© 2026 Gjiovani Eyewear, Gjilan</span><span><span class="l-sq">Demo nga Olt Bajrami. Fotot: Gjiovani Eyewear.</span><span class="l-en" lang="en">Demo by Olt Bajrami. Photos: Gjiovani Eyewear.</span></span></div></footer>
+<div class="callbar"><a class="btn btn-primary" href="#kontakt"><span class="l-sq">Na shkruani</span><span class="l-en" lang="en">Write to us</span></a><a class="btn btn-line" href="https://www.instagram.com/gjiovani_eyewear/">Instagram</a></div>
+<script>
+(function(){function fix(el,sel){var mn=el.min!==''?+el.min:1;if(el.value===''||isNaN(+el.value)||+el.value<mn){el.value=mn;if(sel)try{el.select()}catch(e){}return true}}
+document.addEventListener('input',function(e){var t=e.target;if(t.matches&&t.matches('input[type=number]'))fix(t,true)},true);
+document.addEventListener('blur',function(e){var t=e.target;if(t.matches&&t.matches('input[type=number]')&&fix(t)){t.dispatchEvent(new Event('input',{bubbles:true}));t.dispatchEvent(new Event('change',{bubbles:true}))}},true)})();
+
+(function(){
+  var root=document.documentElement;
+  function setLang(l){root.setAttribute('data-lang',l);root.lang=l;
+    document.querySelectorAll('.lang button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.l===l)});
+    document.querySelectorAll('[data-sq][data-en]').forEach(function(o){o.textContent=o.dataset[l]});
+    document.querySelectorAll('[data-ph-en]').forEach(function(o){o.placeholder=o.dataset[l==='en'?'phEn':'phSq']});
+    try{localStorage.setItem('lang',l)}catch(e){}}
+  document.querySelectorAll('.lang button').forEach(function(b){b.addEventListener('click',function(){setLang(b.dataset.l)})});
+  if(document.querySelector('.lang')){var s=null;try{s=localStorage.getItem('lang')}catch(e){}setLang(s||'sq')}
+  // filter chips
+  document.querySelectorAll('[data-filter-group]').forEach(function(g){
+    var items=document.querySelectorAll(g.dataset.filterGroup+' [data-cat]');
+    g.querySelectorAll('.chip').forEach(function(c){c.addEventListener('click',function(){
+      g.querySelectorAll('.chip').forEach(function(x){x.setAttribute('aria-pressed',x===c)});
+      items.forEach(function(it){it.classList.toggle('hide',c.dataset.f!=='all'&&it.dataset.cat.split(' ').indexOf(c.dataset.f)<0)});
+    })});
+  });
+  // forms that compose a WhatsApp message
+  document.querySelectorAll('form[data-wa]').forEach(function(f){f.addEventListener('submit',function(e){
+    e.preventDefault();
+    if(!f.dataset.wa){var n=f.querySelector('.note');if(n){n.textContent='Demo: këtu lidhet numri i WhatsApp-it të klinikës.';n.style.color='var(--accent)'}return}
+    var lines=[f.dataset.title||''];
+    f.querySelectorAll('[name]').forEach(function(el){if(el.type==='radio'&&!el.checked)return;
+      var v=el.value;if(el.tagName==='SELECT'){var o=el.options[el.selectedIndex];if(o&&o.dataset.sq)v=o.dataset.sq}
+      if(v){var lab=el.dataset.label||el.name;lines.push(lab+': '+v)}});
+    window.open('https://wa.me/'+f.dataset.wa+'?text='+encodeURIComponent(lines.join('\n')),'_blank','noopener');
+  })});
+})();
+window.tn=function(el,v,s,d){if(window.tweenNum)tweenNum(el,v,s,d);else el.textContent=v+(s||'')};
+
+(function(){var g=document.querySelector('.frames'),hid=document.querySelector('input[name=Forma]');
+document.querySelectorAll('.faces button').forEach(function(b){b.addEventListener('click',function(){var on=b.getAttribute('aria-pressed')!=='true',k=on?b.dataset.face:'';
+ document.querySelectorAll('.faces button').forEach(function(x){x.setAttribute('aria-pressed',x===b&&on)});
+ if(k)g.dataset.face=k;else delete g.dataset.face;
+ g.querySelectorAll('.frame').forEach(function(f){f.classList.toggle('ok',!!k&&f.dataset.fit.split(' ').indexOf(k)>-1)});
+ document.querySelectorAll('[data-h]').forEach(function(h){h.hidden=h.dataset.h!==k});
+ if(hid)hid.value=k?b.querySelector('.l-sq').textContent:''})});
+document.querySelectorAll('[data-model]').forEach(function(a){a.addEventListener('click',function(){var s=document.querySelector('select[name=Modeli]');if(!s)return;
+ for(var i=0;i<s.options.length;i++)if(s.options[i].value===a.dataset.model)s.selectedIndex=i})});
+document.querySelectorAll('.code button').forEach(function(b){b.addEventListener('click',function(){var d=b.dataset.d;
+ document.querySelectorAll('.code button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});
+ document.querySelectorAll('.size .dim').forEach(function(x){x.classList.toggle('on',x.dataset.g===d)});
+ document.querySelectorAll('[data-t]').forEach(function(p){p.hidden=p.dataset.t!==d})})});
+})();
+
+(function(){if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;var v=e.target;v.classList.add('in');io.unobserve(v);setTimeout(function(){v.classList.remove('pre')},2800)})},{threshold:.35});
+document.querySelectorAll('.frames .vit').forEach(function(v){v.classList.add('pre');io.observe(v)})})();
+
+(function(){
+  var RM=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  window.__rm=RM;
+  // tween a number inside an element, keeping any suffix text
+  window.tweenNum=function(el,to,suffix,dur){suffix=suffix||'';if(RM){el.textContent=to+suffix;return}
+    var src=el.dataset.prev!=null?el.dataset.prev:el.textContent;var from=parseFloat((src||'0').replace(/[^0-9.]/g,''))||0,t0=null;dur=dur||700;
+    function f(t){if(!t0)t0=t;var k=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-k,3);el.textContent=Math.round(from+(to-from)*e)+suffix;if(k<1)requestAnimationFrame(f)}
+    requestAnimationFrame(f);el.classList.remove('bump');void el.offsetWidth;el.classList.add('bump')};
+  if(RM||!('IntersectionObserver' in window))return;
+  // scroll reveals with a small stagger inside each group
+  var sel='section .head, section h2, .card, .car, .vcard, .fc, .pl, .svc, .job, .room, .dish, .offer, .pk, .mcat, .steps li, .plist li, .contact-list, .map, figure.ph, .tt, .sales, .dispatch, .airport, .std, .calc, .plan, .resv, .iftar, .why>div, .flow, table';
+  var els=[].slice.call(document.querySelectorAll(sel)).filter(function(e){return !e.closest('.hero')&&!e.closest('dialog')&&!e.classList.contains('rv')&&!e.closest('.reveal')});
+  els.forEach(function(e){var sib=e.parentElement?[].indexOf.call(e.parentElement.children,e):0;e.style.setProperty('--d',Math.min(sib,6)*70+'ms');e.classList.add('reveal')});
+  var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){var t=x.target;t.classList.add('shown');io.unobserve(t);setTimeout(function(){t.classList.remove('reveal','shown');t.style.removeProperty('--d')},1400)}})},{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+  els.forEach(function(e){io.observe(e)});
+  // count-ups: <b data-count="19.9" data-suffix="K">
+  var co=new IntersectionObserver(function(es){es.forEach(function(x){if(!x.isIntersecting)return;var el=x.target,to=parseFloat(el.dataset.count),dec=(el.dataset.count.split('.')[1]||'').length,suf=el.dataset.suffix||'',t0=null;
+    function f(t){if(!t0)t0=t;var k=Math.min(1,(t-t0)/1400),e=1-Math.pow(1-k,4);el.textContent=(to*e).toFixed(dec)+suf;if(k<1)requestAnimationFrame(f)}
+    el.textContent='0'+suf;requestAnimationFrame(f);co.unobserve(el)})},{threshold:.6});
+  document.querySelectorAll('[data-count]').forEach(function(e){co.observe(e)});
+})();
+</script>
+</body>
+</html>
