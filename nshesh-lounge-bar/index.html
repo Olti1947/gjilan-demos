@@ -286,7 +286,7 @@ if(renderer&&R){
 renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
 renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.1;
 host.appendChild(renderer.domElement);
-const scene=new THREE.Scene();scene.background=new THREE.Color(0x16191C);scene.fog=new THREE.FogExp2(0x16191C,.05);
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x16191C);scene.fog=new THREE.FogExp2(0x16191C,.036);
 const pmrem=new THREE.PMREMGenerator(renderer);scene.environment=pmrem.fromScene(new RoomEnvironment(renderer),.04).texture;
 const cam=new THREE.PerspectiveCamera(55,1,.05,90);
 try{await Promise.race([D.fonts.load('800 80px Outfit'),new Promise(r=>setTimeout(r,1500))])}catch(e){}
@@ -346,7 +346,7 @@ function pendant(x,y,z,r=.22){const g=new THREE.Group();g.position.set(x,HT,z);c
 [[-1.75,2.35,ENT+.6],[-1.05,2.05,ENT+.9],[1.05,2.15,ENT+.8],[1.8,2.4,ENT+.55]].forEach(a=>pendant(...a));
 [[-2,2.5,-18.5],[-.6,2.8,-20],[.9,2.4,-19.2],[2.2,2.7,-21],[-1.6,2.6,-23.5],[1.5,2.9,-24.2],[0,3,-22]].forEach(a=>pendant(...a,.2));
 [[0.6,2.4,-33.6],[1.6,2.6,-34.4],[2.4,2.3,-33.2]].forEach(a=>pendant(...a,.17));
-const entLight=new THREE.PointLight(0xffc77a,9,9,2);entLight.position.set(0,2.5,ENT+.6);scene.add(entLight);
+const entLight=new THREE.PointLight(0xffc77a,18,11,2);entLight.position.set(0,2.5,ENT+.6);scene.add(entLight);
 
 // ---------- station 2: the bar ----------
 const BX=2.95,BZ0=-2.4,BL=14;
@@ -448,7 +448,7 @@ const sky=new THREE.Mesh(new THREE.PlaneGeometry(W*2,HT),new THREE.MeshBasicMate
 sky.position.set(0,HT/2,WZ-1.5);scene.add(sky);
 const archGlow=new THREE.Mesh(new THREE.PlaneGeometry(W*2,1.2),new THREE.MeshBasicMaterial({map:radial,transparent:true,opacity:.5,blending:THREE.AdditiveBlending,depthWrite:false}));archGlow.position.set(0,.6,WZ+.35);scene.add(archGlow);
 for(let k=0;k<9;k++){const x=-4.4+k*1.1,b=new THREE.Mesh(new THREE.SphereGeometry(.05,12,8),globeMat);b.position.set(x,3.55-Math.sin(k/8*Math.PI)*.35,WZ+.5);scene.add(b)}
-scene.add(new THREE.HemisphereLight(0xffe2b8,0x1a1410,.55));
+scene.add(new THREE.HemisphereLight(0xffe2b8,0x1a1410,.75));
 const dl=new THREE.DirectionalLight(0xffe0b0,.7);dl.position.set(-3,6,8);scene.add(dl);
 
 // warm motes
