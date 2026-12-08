@@ -179,7 +179,7 @@ h1,h2,h3{font-family:'Outfit',sans-serif;font-weight:700;letter-spacing:-.01em;l
 .s3 .igp{margin-top:.9rem}
 .note{font-size:.72rem;color:var(--muted);margin-top:.6rem}
 
-.s4{left:.6rem;right:.6rem;bottom:calc(var(--pills) + .5rem);max-height:calc(100dvh - var(--dbh) - var(--pills) - 4.5rem);overflow:auto;overscroll-behavior:contain;padding:1.1rem}
+.s4{left:.6rem;right:.6rem;bottom:calc(var(--pills) + .5rem);max-height:min(62dvh,calc(100dvh - var(--dbh) - var(--pills) - 4.5rem));overflow:auto;overscroll-behavior:contain;padding:1.1rem}
 .s4 .scr{font-size:1.4rem}
 .bk{display:grid;gap:.9rem;margin-top:.8rem}.bk>*{min-width:0}
 .lab{display:block;font-size:.74rem;font-weight:600;letter-spacing:.06em;color:var(--muted);margin-bottom:.4rem}
@@ -390,7 +390,7 @@ DR.forEach((d,i)=>{const G=GLASS[d.g],g=new THREE.Group(),z=BZ0-.8-i*1.22;g.posi
  if(d.x.includes('can')){const c=new THREE.Group();const b=new THREE.Mesh(new THREE.CylinderGeometry(.033,.033,.12,24),canM);c.add(b);const t=new THREE.Mesh(new THREE.CylinderGeometry(.031,.033,.008,24),canS);t.position.y=.064;c.add(t);c.position.set(.005,top+.03,0);c.rotation.z=.5;g.add(c)}
  const hit=new THREE.Mesh(new THREE.CylinderGeometry(.11,.11,.5,8),new THREE.MeshBasicMaterial({visible:false}));hit.position.y=.22;hit.userData={type:'drink',i};g.add(hit);
  scene.add(g);glasses.push({g,lm,hit,glow:0,col:new THREE.Color(d.c[1])});
- views.push({pos:new THREE.Vector3(BX-1.6,1.62,z+.95),look:new THREE.Vector3(BX-.32,1.42,z-.05)})});
+ views.push({pos:new THREE.Vector3(BX-1.85,1.66,z+1.1),look:new THREE.Vector3(BX-.32,1.42,z-.05)})});
 // coffee corner: machine and cups
 const CZ=BZ0-BL+1.3;
 const mach=new THREE.Mesh(new THREE.BoxGeometry(.5,.45,.75),new THREE.MeshStandardMaterial({color:0xcfd3d8,metalness:1,roughness:.22}));mach.position.set(BX+.1,1.39,CZ-.3);scene.add(mach);
@@ -478,6 +478,7 @@ addEventListener('pointerup',e=>{if(!downAt||isUI(e)){downAt=null;return}const m
  if(u.type==='drink')R.pickDrink(u.i);else if(u.type==='coffee')R.pickDrink(100);else if(u.type==='frame'){if(R.station!==2){R.go(R.STARTS[2]);setTimeout(()=>R.focusFrame(u.i),800)}else R.focusFrame(u.i)}});
 function size(){const w=innerWidth,h=innerHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.fov=w/h<.8?70:55;cam.updateProjectionMatrix()}
 new ResizeObserver(size).observe(host);size();
+let offX=0,offY=0;const OFFY=[.1,.2,.2,.3],OFFX=[0,-.15,-.15,.15];
 const clock=new THREE.Clock();let running=true,first=true;const tmpC=new THREE.Color(),amber=new THREE.Color(0xF4B860);
 D.addEventListener('visibilitychange',()=>{running=!D.hidden;if(running){clock.getDelta();loop()}});
 const K=(dt,s)=>RM?1:1-Math.pow(s,dt);
@@ -497,6 +498,8 @@ function loop(){if(!running)return;requestAnimationFrame(loop);
  drag*=1-K(dt,.1);const tiltX=mx*2+R.tilt.x,tiltY=my*2+R.tilt.y;
  yaw+=((tiltX*.09+drag)-yaw)*K(dt,.01);pitch+=((-tiltY*.05)-pitch)*K(dt,.01);
  cam.position.copy(cPos);cam.lookAt(cLook);cam.rotateOnWorldAxis(UP,-yaw);cam.rotateX(pitch);
+ const narrow=innerWidth<900,st=R.station;offY+=((narrow?OFFY[st]:0)-offY)*K(dt,.02);offX+=((narrow?0:OFFX[st])-offX)*K(dt,.02);
+ const vw=innerWidth,vh=innerHeight;cam.setViewOffset(vw,vh,offX*vw,offY*vh,vw,vh);
  // pendants sway with tilt
  pendants.forEach(g=>{g.rotation.z=(RM?0:Math.sin(t*.8+g.userData.ph)*.025)+tiltX*.05;g.rotation.x=(RM?0:Math.cos(t*.6+g.userData.ph)*.02)-tiltY*.03});
  // bar: chosen drink glows, rim light takes its colour
