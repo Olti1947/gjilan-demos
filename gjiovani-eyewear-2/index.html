@@ -237,12 +237,13 @@ section{padding:clamp(4.5rem,10vw,8rem) 0}
 /* campaign */
 .camp{background:var(--crimson);color:#fff;overflow:hidden}
 .cg{display:grid;grid-template-columns:4fr 7fr;gap:clamp(2rem,5vw,4rem);align-items:center}.cg>*{min-width:0}
-.camp .k{font-family:var(--body);font-weight:700;letter-spacing:.18em;font-size:1.6rem}
-.camp h2{margin-top:1rem}.camp p{color:rgba(255,255,255,.82);margin-top:1rem;max-width:26rem}
+.camp h2{margin-top:0}
+.soc{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:1.8rem}.soc .btn{background:#fff;color:var(--crimson)}.soc .btn span{font-weight:400;opacity:.75}
+.posts>a{display:block}.posts figure{transition:box-shadow .6s var(--e)}.posts>a:hover figure{box-shadow:0 40px 70px -30px rgba(0,0,0,.6)}.camp p{color:rgba(255,255,255,.82);margin-top:1rem;max-width:26rem}
 .camp .mock{text-decoration-color:#fff}
 .posts{display:grid;grid-template-columns:1fr 1fr;gap:clamp(.8rem,2vw,1.5rem);align-items:start}
 .posts figure{margin:0;box-shadow:0 30px 60px -30px rgba(0,0,0,.45);transform:translateY(var(--py,0px))}
-.posts figure:nth-child(2){margin-top:clamp(2rem,6vw,4.5rem)}
+.posts>a:nth-child(2){margin-top:clamp(2rem,6vw,4.5rem)}
 .posts img{width:100%;height:auto}
 
 /* booking + footer */
@@ -310,7 +311,7 @@ dialog.bk::backdrop{background:rgba(43,34,32,.4);-webkit-backdrop-filter:blur(4p
  .tri{flex-direction:column;height:auto}
  .tp{flex:none;height:150px;transition:height 1s var(--e)}.tp.on{height:400px;flex:none}
  .lb{grid-template-columns:1fr}.lb .lk:nth-child(n){grid-column:1;grid-row:auto;margin-top:0}
- .posts figure:nth-child(2){margin-top:2.5rem}
+ .posts>a:nth-child(2){margin-top:2.5rem}
  .ft{padding-bottom:6rem}
 }
 [hidden]{display:none!important}
@@ -371,9 +372,10 @@ dialog.bk::backdrop{background:rgba(43,34,32,.4);-webkit-backdrop-filter:blur(4p
 <section class="mani"><div class="wrap"><p class="mq"><span class="l-sq">Të jesh origjinal të jep fuqi. Çdo kornizë fillon si një vijë e hollë në letër dhe mbaron aty ku duhet: në fytyrën tënde.</span><span class="l-en" lang="en">It feels powerful to be original. Every frame begins as a fine line on paper and ends where it belongs: on your face.</span></p>
 <p class="tag" lang="en">#ItFeelsPowerfulToBeOriginal</p></div></section>
 
-<section class="camp"><div class="wrap cg"><div class="rv"><p class="k">RARI</p><h2><span class="l-sq">Fushata e koleksionit të ri</span><span class="l-en" lang="en">The new collection campaign</span></h2>
-<p><span class="l-sq">E fotografuar në dritë të butë pranvere, në të bardhë galerie dhe roze. Dizajni i fushatës: <span class="mock" title="Shembull / Example">studio RARI</span>.</span><span class="l-en" lang="en">Shot in soft spring light, in gallery white and blush. Campaign design: <span class="mock" title="Shembull / Example">RARI studio</span>.</span></p></div>
-<div class="posts"><figure><img src="../gjiovani-eyewear/img/fushata-2.jpg" alt="Postim i fushatës: new Collection" loading="lazy" width="900" height="1125"></figure><figure><img src="../gjiovani-eyewear/img/fushata-1.jpg" alt="Postim i fushatës: korniza roze nga afër" loading="lazy" width="900" height="1125"></figure></div></div></section>
+<section class="camp" id="social"><div class="wrap cg"><div class="rv"><h2><span class="l-sq">Na ndiqni në rrjete sociale</span><span class="l-en" lang="en">Check us out on social media</span></h2>
+<p><span class="l-sq">Koleksionet e reja, modelet dhe fushatat i ndajmë së pari në Instagram dhe Facebook.</span><span class="l-en" lang="en">New collections, frames and campaigns appear there first, on Instagram and Facebook.</span></p>
+<div class="soc"><a class="btn mag" href="https://www.instagram.com/gjiovani_eyewear/" target="_blank" rel="noopener">Instagram <span>@gjiovani_eyewear</span></a><a class="btn mag" href="https://www.facebook.com/gjiovanicollection/" target="_blank" rel="noopener">Facebook</a></div></div>
+<div class="posts"><a href="https://www.instagram.com/gjiovani_eyewear/" target="_blank" rel="noopener" aria-label="Shikoni postimin në Instagram"><figure><img src="../gjiovani-eyewear/img/fushata-2.jpg" alt="Postim në Instagram: new Collection" loading="lazy" width="900" height="1125"></figure></a><a href="https://www.instagram.com/gjiovani_eyewear/" target="_blank" rel="noopener" aria-label="Shikoni postimin në Instagram"><figure><img src="../gjiovani-eyewear/img/fushata-1.jpg" alt="Postim në Instagram: korniza roze nga afër" loading="lazy" width="900" height="1125"></figure></a></div></div></section>
 
 <section id="takim"><div class="wrap bk2"><div class="rv"><h2><span class="l-sq">Provë private</span><span class="l-en" lang="en">A private fitting</span></h2>
 <p><span class="l-sq">Në butik në Gjilan ose me video-thirrje. Optikani ju ndihmon me formën, ngjyrën dhe lentet, pa nxitim.</span><span class="l-en" lang="en">In the Gjilan boutique or by video call. The optician helps with shape, colour and lenses, at your pace.</span></p>
