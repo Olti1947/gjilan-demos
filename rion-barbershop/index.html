@@ -146,8 +146,8 @@ section{padding:clamp(4.5rem,10vw,7.5rem) 0}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(13,14,17,.96) 0%,rgba(13,14,17,.55) 40%,rgba(13,14,17,.15) 75%)}
 .hero .wrap{position:relative;z-index:1}
 .walk{display:inline-flex;align-items:center;gap:.5rem;font-size:.8rem;font-weight:700;letter-spacing:.04em;color:var(--gold2);border:1px solid rgba(198,161,91,.5);padding:.4rem .8rem;border-radius:99px;background:rgba(13,14,17,.5)}
-.hero h1{font-size:clamp(2.7rem,8.4vw,6.6rem);max-width:12ch;margin-top:1.1rem}
-.hero h1 span{display:block;color:var(--gold)}
+.hero h1{font-size:clamp(2.7rem,8.4vw,6.6rem);max-width:12ch;margin-top:1.1rem;color:var(--ink)}
+.hero h1 .g{display:block;color:var(--gold)}
 .hero .lead{color:#D8D4CB;max-width:34rem;margin-top:1.2rem;font-size:1.06rem}
 .hero .cta{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1.8rem}
 .proof{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:#0B0C0F}
@@ -236,6 +236,7 @@ section{padding:clamp(4.5rem,10vw,7.5rem) 0}
 .faq details{border-bottom:1px solid var(--line2)}
 .faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:1rem;align-items:center;padding:1.2rem 0;font-weight:700;font-size:1.05rem}
 .faq summary::-webkit-details-marker{display:none}
+.faq summary::after,.faq summary::before{content:none!important;display:none!important}
 .faq summary i{width:28px;height:28px;flex:none;border-radius:50%;border:1px solid #BDB7AA;position:relative;transition:transform .45s var(--e),background .3s}
 .faq summary i::before,.faq summary i::after{content:"";position:absolute;left:50%;top:50%;width:10px;height:1.5px;background:currentColor;transform:translate(-50%,-50%)}
 .faq summary i::after{transform:translate(-50%,-50%) rotate(90deg);transition:transform .45s var(--e)}
@@ -328,7 +329,7 @@ section{padding:clamp(4.5rem,10vw,7.5rem) 0}
 
 <section class="hero" id="top"><img src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?auto=format&fit=crop&w=2200&q=75" alt="Karrige berberi në studio">
 <div class="wrap"><span class="walk"><span class="l-sq">Pranojmë pa termin • Rezervo online</span><span class="l-en" lang="en">Walk-ins welcome • Book online</span></span>
-<h1><span class="l-sq">Fade të pastra. Vija të mprehta.</span><span class="l-en" lang="en">Clean fades. Sharp lineups.</span><span><span class="l-sq">Pa shkurtesa.</span><span class="l-en" lang="en">No shortcuts.</span></span></h1>
+<h1><span class="l-sq">Fade të pastra. Vija të mprehta.</span><span class="l-en" lang="en">Clean fades. Sharp lineups.</span><span class="g"><span class="l-sq">Pa shkurtesa.</span><span class="l-en" lang="en">No shortcuts.</span></span></h1>
 <p class="lead"><span class="l-sq">Rion Barbershop sapo hapi dyert tek Bonamia, në Gjilan. Prerje precize, mjekër e skalitur dhe rroje me brisk, pa nxitim.</span><span class="l-en" lang="en">Rion Barbershop has just opened by Bonamia in Gjilan. Precision cuts, sculpted beards and straight-razor shaves, never rushed.</span></p>
 <div class="cta"><a class="btn btn-primary" href="#" data-book=""><span class="l-sq">Rezervo karrigen</span><span class="l-en" lang="en">Book your chair</span></a><a class="btn btn-line" href="https://instagram.com/rion.korqa" target="_blank" rel="noopener"><span class="l-sq">Ndiq @rion.korqa</span><span class="l-en" lang="en">Follow @rion.korqa</span></a></div></div></section>
 <div class="proof"><div class="wrap"><ul>
