@@ -190,7 +190,7 @@ h1,h2,h3{font-family:'Cinzel',serif;font-weight:600;letter-spacing:.02em;line-he
 .ph-note{font-size:.72rem;color:var(--muted);margin-top:.8rem}
 
 .s4{right:clamp(4.5rem,9vw,8rem);top:calc(var(--dbh) + 4.8rem);width:min(430px,calc(100vw - 2rem));max-height:calc(100svh - var(--dbh) - 6rem);overflow:auto;padding:1.4rem;overscroll-behavior:contain}
-.bf{display:grid;gap:1rem;margin-top:1rem}
+.bf{display:grid;gap:1rem;margin-top:1rem}.bf>*,.bf label,.bf>div{min-width:0}
 .lab{display:block;font-size:.74rem;letter-spacing:.08em;color:var(--muted);margin-bottom:.45rem}
 .bf select,.bf input{width:100%;min-width:0;background:#141417;border:1px solid var(--line-strong);color:var(--ink);padding:.75rem .85rem;border-radius:2px;font:inherit;color-scheme:dark}
 .bf select:focus-visible,.bf input:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
@@ -279,7 +279,7 @@ h1,h2,h3{font-family:'Cinzel',serif;font-weight:600;letter-spacing:.02em;line-he
 
 <section class="ui ov s3 panel"><p class="kick">03 · LOOKBOOK</p><h2>@rion.korqa</h2>
 <p class="sub"><span class="l-sq">Punët e para dhe studioja e re. Klikoni një kornizë për ta parë nga afër.</span><span class="l-en" lang="en">The first cuts and the new studio. Click a frame to look closer.</span></p>
-<div class="dots" role="group"><button type="button" aria-pressed="false" data-sq="Skin fade, nga afër" data-en="Skin fade, up close" aria-label="Skin fade, nga afër">1</button><button type="button" aria-pressed="false" data-sq="Në karrigen e parë" data-en="First in the chair" aria-label="Në karrigen e parë">2</button><button type="button" aria-pressed="false" data-sq="Veglat e zanatit" data-en="Tools of the craft" aria-label="Veglat e zanatit">3</button><button type="button" aria-pressed="false" data-sq="Prerje me gërshërë" data-en="Scissor work" aria-label="Prerje me gërshërë">4</button><button type="button" aria-pressed="false" data-sq="Studioja e re" data-en="The new studio" aria-label="Studioja e re">5</button></div>
+<div class="dots" role="group"><button type="button" aria-pressed="false" data-csq="Skin fade, nga afër" data-cen="Skin fade, up close" aria-label="Skin fade, nga afër">1</button><button type="button" aria-pressed="false" data-csq="Në karrigen e parë" data-cen="First in the chair" aria-label="Në karrigen e parë">2</button><button type="button" aria-pressed="false" data-csq="Veglat e zanatit" data-cen="Tools of the craft" aria-label="Veglat e zanatit">3</button><button type="button" aria-pressed="false" data-csq="Prerje me gërshërë" data-cen="Scissor work" aria-label="Prerje me gërshërë">4</button><button type="button" aria-pressed="false" data-csq="Studioja e re" data-cen="The new studio" aria-label="Studioja e re">5</button></div>
 <div class="cap" aria-live="polite"><b></b><div class="row"><a class="btn btn-primary" href="https://instagram.com/rion.korqa" target="_blank" rel="noopener"><span class="l-sq">Shiko në Instagram</span><span class="l-en" lang="en">View on Instagram</span></a><button type="button" class="btn btn-line" data-close><span class="l-sq">Mbyll</span><span class="l-en" lang="en">Close</span></button></div></div>
 <a class="iglink" href="https://instagram.com/rion.korqa" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor"/></svg><span><span class="l-sq">Ndiq @rion.korqa</span><span class="l-en" lang="en">Follow @rion.korqa</span></span></a>
 <p class="ph-note"><span class="l-sq">Fotot janë ilustruese.</span><span class="l-en" lang="en">Photos are illustrative.</span></p></section>
@@ -360,7 +360,7 @@ const portal=new THREE.Group();scene.add(portal);
  const t=new THREE.Mesh(new THREE.BoxGeometry(.06,5.55,.06),brassPol);t.position.set(s*2.22,2.78,.56);portal.add(t)});
 const lintel=new THREE.Mesh(new THREE.BoxGeometry(6.7,1,1.1),obsGloss);lintel.position.set(0,6.1,0);portal.add(lintel);
 const lb=new THREE.Mesh(new THREE.BoxGeometry(4.5,.06,.06),brassPol);lb.position.set(0,5.58,.56);portal.add(lb);
-const nameTex=ctex(1024,128,(g,w,h)=>{g.fillStyle='#000';g.fillRect(0,0,w,h);g.fillStyle='#fff';g.font='600 78px Cinzel, Georgia, serif';g.textAlign='center';g.textBaseline='middle';g.letterSpacing='22px';g.fillText('RION BARBERSHOP',w/2,h/2+4)});
+const nameTex=ctex(1024,128,(g,w,h)=>{g.fillStyle='#000';g.fillRect(0,0,w,h);g.fillStyle='#fff';g.font='600 64px Cinzel, Georgia, serif';g.textAlign='center';g.textBaseline='middle';g.letterSpacing='14px';g.fillText('RION BARBERSHOP',w/2,h/2+4)});
 nameTex.wrapS=nameTex.wrapT=THREE.ClampToEdgeWrapping;
 const namePlate=new THREE.Mesh(new THREE.PlaneGeometry(5.6,.7),new THREE.MeshStandardMaterial({color:0xD8B67C,metalness:1,roughness:.22,alphaMap:nameTex,transparent:true,envMapIntensity:1.4}));
 namePlate.position.set(0,6.1,.56);portal.add(namePlate);
@@ -369,18 +369,18 @@ const portalHit=new THREE.Mesh(new THREE.PlaneGeometry(4.4,5.5),new THREE.MeshBa
 // sweeping spotlight with a visible beam
 const spot=new THREE.SpotLight(0xffd29a,520,34,.3,.22,2);spot.position.set(-1.8,HGT-.1,6.5);scene.add(spot,spot.target);spot.target.position.set(0,0,2.5);
 const beamH=9;const beamGeo=new THREE.ConeGeometry(Math.tan(.3)*beamH,beamH,48,1,true);beamGeo.translate(0,-beamH/2,0);
-const beam=new THREE.Mesh(beamGeo,new THREE.MeshBasicMaterial({color:0xffd9a8,alphaMap:vgrad,transparent:true,opacity:.11,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide,fog:false}));
+const beam=new THREE.Mesh(beamGeo,new THREE.MeshBasicMaterial({color:0xffd9a8,alphaMap:vgrad,transparent:true,opacity:.045,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide,fog:false}));
 scene.add(beam);const DOWN=new THREE.Vector3(0,-1,0),tmp=new THREE.Vector3();
 
 // ---------- light shafts from the ceiling ----------
-const shaftMat=new THREE.MeshBasicMaterial({color:0xffd6a0,alphaMap:vgrad,transparent:true,opacity:.07,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide});
-[[-1.6,-9.5],[1.4,-16],[-1.1,-22.5],[1.2,-43],[0,-50]].forEach(([x,z])=>{for(let k=0;k<2;k++){const s=new THREE.Mesh(new THREE.PlaneGeometry(1.3,HGT),shaftMat);s.position.set(x,HGT/2,z);s.rotation.set(0,k*Math.PI/2,.16);scene.add(s)}});
+const shaftMat=new THREE.MeshBasicMaterial({color:0xffd6a0,alphaMap:vgrad,transparent:true,opacity:.035,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide});
+[[-1.6,-9.5],[1.4,-16],[-1.1,-22.5],[1.2,-43],[0,-50]].forEach(([x,z])=>{const s=new THREE.Mesh(new THREE.PlaneGeometry(1.1,HGT),shaftMat);s.position.set(x,HGT/2,z);s.rotation.set(0,0,.12);scene.add(s)});
 const ceilLights=[];[-9.5,-16,-22.5,-36,-43,-50].forEach((z,i)=>{if(LITE&&i%2)return;const l=new THREE.PointLight(0xffc98a,14,12,2);l.position.set(0,HGT-.6,z);scene.add(l);ceilLights.push(l)});
 
 // ---------- station 2: five service monoliths ----------
 const NAMES=["The Rion Signature Cut", "Skin Fade & Razor Line-Up", "Cut & Sculpted Beard", "Royal Hot Towel Shave", "Beard Trim & Edge"];
 const monos=[],views=[];
-NAMES.forEach((nm,i)=>{const side=i%2?1:-1,x=side*2.45,z=-7.5-i*4.4,g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=side<0?.82:-.82;
+NAMES.forEach((nm,i)=>{const side=i%2?1:-1,x=side*2.85,z=-7.5-i*4.4,g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=side<0?.82:-.82;
  const plinth=new THREE.Mesh(new THREE.BoxGeometry(1.7,.5,.5),obsGloss);plinth.position.y=.25;g.add(plinth);
  const glass=new THREE.Mesh(new THREE.BoxGeometry(1.45,2.9,.09),new THREE.MeshPhysicalMaterial({color:0x14141a,roughness:.12,metalness:.1,transparent:true,opacity:.62,clearcoat:1,clearcoatRoughness:.05,envMapIntensity:.7}));glass.position.y=1.98;g.add(glass);
  const back=new THREE.Mesh(new THREE.PlaneGeometry(1.4,2.85),new THREE.MeshBasicMaterial({map:radial,transparent:true,opacity:.3,blending:THREE.AdditiveBlending,depthWrite:false}));back.position.set(0,1.98,-.07);g.add(back);
@@ -394,7 +394,8 @@ NAMES.forEach((nm,i)=>{const side=i%2?1:-1,x=side*2.45,z=-7.5-i*4.4,g=new THREE.
  const hit=new THREE.Mesh(new THREE.BoxGeometry(1.7,3.6,.4),new THREE.MeshBasicMaterial({visible:false}));hit.position.y=1.8;hit.userData={type:'svc',i};g.add(hit);
  scene.add(g);g.updateMatrixWorld();
  const n=new THREE.Vector3(0,0,1).applyQuaternion(g.quaternion);
- views.push({pos:new THREE.Vector3(x,1.7,z).addScaledVector(n,3.1).setY(1.75),look:new THREE.Vector3(x,1.95,z)});
+ const vp=new THREE.Vector3(x,1.75,z).addScaledVector(n,4.8);vp.x=Math.max(-3.6,Math.min(3.6,vp.x));const dv=new THREE.Vector3(x,1.95,z).sub(vp).normalize(),rv=new THREE.Vector3().crossVectors(dv,new THREE.Vector3(0,1,0)).normalize();
+ views.push({pos:vp,look:new THREE.Vector3(x,1.95,z).addScaledVector(rv,-1.15)});
  monos.push({g,fm,back,hit,glow:0})});
 const svcLight=new THREE.PointLight(0xffcf8f,0,6,2);scene.add(svcLight);
 
@@ -416,7 +417,8 @@ LOOK.forEach((url,k)=>{const a=angles[k]*Math.PI/180,rad=5.4,outer=new THREE.Gro
  const hit=new THREE.Mesh(new THREE.PlaneGeometry(1.8,2.4),new THREE.MeshBasicMaterial({visible:false}));hit.userData={type:'frame',i:k};inner.add(hit);
  scene.add(outer);outer.updateMatrixWorld();
  const n=new THREE.Vector3(0,0,1).applyQuaternion(outer.quaternion);
- fviews.push({pos:outer.position.clone().addScaledVector(n,2.5).setY(1.85),look:outer.position.clone()});
+ const fp=outer.position.clone().addScaledVector(n,3.9).setY(1.85);fp.x=Math.max(-3.6,Math.min(3.6,fp.x));const fd=outer.position.clone().sub(fp).normalize(),fr=new THREE.Vector3().crossVectors(fd,new THREE.Vector3(0,1,0)).normalize();
+ fviews.push({pos:fp,look:outer.position.clone().addScaledVector(fr,-1.0)});
  frames.push({outer,inner,sh,hit,tx:0,ty:0})});
 const galleryLight=new THREE.PointLight(0xffd3a0,10,14,2);galleryLight.position.set(0,4.5,-39);scene.add(galleryLight);
 
@@ -580,13 +582,13 @@ function frame(){var raw=Math.min(1,Math.max(0,scrollY/maxS()));R.raw=raw;R.p+=R
 var items=[].slice.call(D.querySelectorAll('.svl li')),sel=D.querySelector('select[name=Sherbimi]');
 function selSvc(i,quiet){R.svc=i;R.svcAt=R.raw;items.forEach(function(li,j){li.classList.toggle('sel',j===i);li.querySelector('.sh').setAttribute('aria-expanded',j===i)});if(i>=0&&!quiet)tick()}
 R.selSvc=function(i){if(R.station!==1)go(.41);setTimeout(function(){selSvc(i)},R.station!==1?700:0)};
-items.forEach(function(li,i){var h=li.querySelector('.sh');h.addEventListener('click',function(){selSvc(R.svc===i?-1:i)});
+items.forEach(function(li,i){var h=li.querySelector('.sh');h.addEventListener('click',function(){selSvc(i)});
  if(FINE)h.addEventListener('mouseenter',function(){if(R.svc!==i)selSvc(i)});
  li.querySelector('[data-pick]').addEventListener('click',function(){sel.selectedIndex=i;go(STARTS[3])})});
 // ---- lookbook ----
 var dots=[].slice.call(D.querySelectorAll('.dots button')),cap=D.querySelector('.cap'),capT=cap.querySelector('b');
 function focusFrame(k){R.frame=k;R.frameAt=R.raw;dots.forEach(function(d,j){d.setAttribute('aria-pressed',j===k)});cap.classList.toggle('on',k>=0);
- if(k>=0){var d=dots[k];capT.textContent=en()?d.dataset.en:d.dataset.sq;tick()}}
+ if(k>=0){var d=dots[k];capT.textContent=en()?d.dataset.cen:d.dataset.csq;tick()}}
 R.focusFrame=function(k){if(R.frame===k){window.open(cap.querySelector('a').href,'_blank','noopener');return}focusFrame(k)};
 dots.forEach(function(d,k){d.addEventListener('click',function(){focusFrame(R.frame===k?-1:k)})});
 cap.querySelector('[data-close]').addEventListener('click',function(){focusFrame(-1)});
