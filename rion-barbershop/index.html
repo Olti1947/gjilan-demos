@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="sq" data-lang="sq">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Rion Barbershop | Gjilan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{background:var(--bg);color:var(--ink);font-family:var(--body),system-ui,sans-serif;font-size:1.0625rem;line-height:1.65;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}.form input:focus-visible,.form select:focus-visible,.form textarea:focus-visible,.dbar input:focus-visible,.dbar select:focus-visible,.qbar input:focus-visible,.qbar select:focus-visible{outline-offset:-2px}.dbar input:focus-visible,.dbar select:focus-visible{outline:none}.dbar label:focus-within{outline:2px solid var(--accent);outline-offset:-2px}
+.wrap{width:min(var(--max,1200px),100% - 3rem);margin-inline:auto}
+html:not([data-lang=en]) .l-en{display:none!important}html[data-lang=en] .l-sq{display:none!important}
+.mock{text-decoration:underline dotted;text-decoration-color:var(--accent);text-decoration-thickness:1.5px;text-underline-offset:4px;cursor:help}
+.demo{background:var(--demo-bg,#000);color:#fff;font-size:.8rem;text-align:center;padding:.5rem 1rem;position:relative;z-index:20}
+.nav{position:absolute;inset:auto 0 auto 0;z-index:10;padding:1.4rem 0}
+.nav .row{display:flex;align-items:center;justify-content:space-between;gap:1.5rem}
+.nav .brand{font-family:var(--display);font-weight:var(--dw,700);font-size:1.25rem;text-decoration:none;letter-spacing:var(--brand-ls,0)}
+.nav .links{display:flex;gap:1.6rem;align-items:center;flex:none}.nav .brand{min-width:0}.nav .links .btn{white-space:nowrap}.lang{flex:none}.lang button{white-space:nowrap;font:inherit;color:inherit;line-height:1.4}
+.nav .links a{text-decoration:none;opacity:.82;font-size:.95rem}.nav .links a:hover{opacity:1}
+.lang{display:inline-flex;border:1px solid currentColor;border-radius:999px;overflow:hidden;font-size:.8rem;opacity:.9}
+.lang button{background:none;border:0;padding:.25rem .65rem;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--accent);color:var(--on-accent)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;padding:.9rem 1.45rem;border-radius:var(--radius,4px);text-decoration:none;font-weight:600;font-size:.97rem;border:1px solid transparent;cursor:pointer;transition:background .2s,color .2s,border-color .2s;line-height:1.2}
+.btn-primary{background:var(--accent);color:var(--on-accent)}
+.btn-primary:hover{filter:brightness(1.08)}
+.btn-line{border-color:currentColor;background:transparent}
+.btn-line:hover{background:color-mix(in srgb,currentColor 10%,transparent)}
+.btn-sm{padding:.6rem 1rem;font-size:.88rem}
+section{padding:clamp(4.5rem,9vw,7.5rem) 0}
+.eyebrow{font-size:.92rem;color:var(--accent);margin-bottom:.9rem;font-weight:600}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw,700);line-height:1.04;letter-spacing:var(--h-ls,-.01em)}
+h2{font-size:clamp(2.2rem,4.6vw,3.6rem)}
+h3{font-size:1.35rem;line-height:1.2}
+.sub{color:var(--muted);max-width:38rem;margin-top:1rem;font-size:1.08rem}
+.head{margin-bottom:clamp(2rem,4vw,3.25rem)}
+.grid{display:grid;gap:var(--gap,1.25rem)}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius,4px);padding:1.75rem}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.75rem}
+.chip{border:1px solid var(--line-strong,var(--line));background:transparent;border-radius:999px;padding:.5rem 1rem;cursor:pointer;font-size:.9rem}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+[data-cat].hide{display:none}
+.plist{list-style:none}
+.plist li{display:flex;align-items:baseline;gap:.75rem;padding:1rem 0;border-bottom:1px solid var(--line)}
+.plist li .d{flex:1;border-bottom:1px dotted var(--line-strong,var(--line));transform:translateY(-.3em)}
+.plist li .p{white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:600}
+.plist small{display:block;color:var(--muted);font-size:.88rem}
+.steps{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:2rem;counter-reset:s}
+.steps li{counter-increment:s;border-top:1px solid var(--line-strong,var(--line));padding-top:1.25rem}
+.steps li::before{content:counter(s);display:block;font-family:var(--display);font-size:2.2rem;line-height:1;color:var(--accent);margin-bottom:.75rem}
+.steps b{display:block;margin-bottom:.25rem}
+.form{display:grid;gap:1rem}
+.form label{display:grid;gap:.35rem;font-size:.9rem;color:var(--muted)}
+.form input,.form select,.form textarea{width:100%;min-width:0;padding:.85rem 1rem;border:1px solid var(--line-strong,var(--line));background-color:var(--field,transparent);border-radius:var(--radius,4px);color:var(--ink)}
+.form textarea{min-height:6rem;resize:vertical}
+.form label,.form .two>*{min-width:0}
+.form input[type=radio],.form input[type=checkbox]{width:auto;padding:0;flex:none}
+html,body{overflow-x:clip}
+select{-webkit-appearance:none;appearance:none;min-width:0;max-width:100%;text-overflow:ellipsis;
+  background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%)!important;
+  background-position:calc(100% - 15px) 52%,calc(100% - 10px) 52%!important;background-size:5px 5px,5px 5px!important;background-repeat:no-repeat!important;padding-right:1.9rem!important}
+select::-ms-expand{display:none}
+input[type=date],input[type=time]{min-width:0;max-width:100%;-webkit-appearance:none;appearance:none;position:relative;display:block;min-height:1.5em;text-align:left;
+  background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%)!important;
+  background-position:calc(100% - 15px) 52%,calc(100% - 10px) 52%!important;background-size:5px 5px,5px 5px!important;background-repeat:no-repeat!important;padding-right:1.9rem!important}
+input[type=date]::-webkit-date-and-time-value,input[type=time]::-webkit-date-and-time-value{text-align:left}
+input[type=date]::-webkit-calendar-picker-indicator,input[type=time]::-webkit-calendar-picker-indicator{position:absolute;inset:0;width:auto;height:auto;margin:0;padding:0;opacity:0;cursor:pointer}
+.form .two{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.form .note{font-size:.82rem;color:var(--muted)}
+.faq details{border-bottom:1px solid var(--line);padding:1.1rem 0}
+.faq summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:1rem}
+.faq summary::after{content:"+";font-size:1.3rem;line-height:1;color:var(--accent)}
+.faq details[open] summary::after{content:"–"}
+.faq details p{color:var(--muted);margin-top:.6rem;max-width:44rem}
+.ph{position:relative;overflow:hidden;border-radius:var(--radius,4px);background:var(--line)}
+.ph img{width:100%;height:100%;object-fit:cover}
+.ph .tag{position:absolute;left:.6rem;bottom:.6rem;background:rgba(0,0,0,.55);color:#fff;font-size:.7rem;padding:.15rem .5rem;border-radius:999px}
+.map{width:100%;aspect-ratio:4/3;border:0;border-radius:var(--radius,4px);filter:grayscale(.3)}
+.contact-list{list-style:none}
+.contact-list li{display:grid;grid-template-columns:8rem 1fr;gap:1rem;padding:.95rem 0;border-bottom:1px solid var(--line)}
+.contact-list li>span:first-child{color:var(--muted)}
+footer.foot{padding:2rem 0 2.5rem;border-top:1px solid var(--line);color:var(--muted);font-size:.85rem}
+footer.foot .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.callbar{display:none}
+@media (max-width:860px){
+  .nav .links a{display:none}.nav .links{gap:.6rem}.nav .row{gap:.75rem}
+  .nav .brand{font-size:1.05rem;line-height:1.15}
+  .g2,.g3,.g4{grid-template-columns:1fr}
+  .form .two{grid-template-columns:1fr}
+  .callbar{display:flex;position:fixed;inset:auto 0 0 0;gap:.5rem;padding:.65rem;background:var(--bg);border-top:1px solid var(--line);z-index:30}
+  .callbar .btn{flex:1}
+  body{padding-bottom:4.5rem}
+  .contact-list li{grid-template-columns:6rem 1fr}
+}
+
+:root{--bg:#0D0E11;--light:#F7F6F2;--ink:#F4F2EC;--ink2:#14151A;--muted:#A7A39A;--muted2:#5E5B55;--gold:#C6A15B;--gold2:#DCBC7E;--line:rgba(244,242,236,.12);--line2:#E3DFD6;
+--accent:#C6A15B;--on-accent:#0D0E11;--display:'Syne';--body:'Plus Jakarta Sans';--dw:800;--radius:4px;--demo-bg:#000;--e:cubic-bezier(.22,1,.36,1)}
+html{scroll-behavior:smooth;scroll-padding-top:80px}body{background:var(--bg);color:var(--ink)}
+h1,h2,h3{font-family:'Syne',sans-serif;font-weight:800;letter-spacing:-.02em;line-height:1}
+h2{font-size:clamp(2.2rem,5.5vw,3.8rem)}
+section{padding:clamp(4.5rem,10vw,7.5rem) 0}
+.light{background:var(--light);color:var(--ink2)}.light .sub{color:var(--muted2)}
+.sub{color:var(--muted);max-width:34rem}
+.btn{border-radius:4px;font-weight:700;letter-spacing:.01em;padding:.95rem 1.4rem}
+.btn-primary{background:var(--gold);border-color:var(--gold);color:#0D0E11}.btn-primary:hover{background:var(--gold2);border-color:var(--gold2)}
+.btn-line{border-color:rgba(244,242,236,.35);color:var(--ink);background:transparent}.btn-line:hover{border-color:var(--gold);color:var(--gold2)}
+.light .btn-line{border-color:#BDB7AA;color:var(--ink2)}
+.js .rv{opacity:0;transform:translateY(22px);transition:opacity .9s var(--e),transform .9s var(--e);transition-delay:var(--d,0ms)}
+.js .rv.in{opacity:1;transform:none}.rv .reveal{opacity:1!important;transform:none!important}
+
+/* header */
+.hdr{position:sticky;top:0;z-index:40;background:rgba(13,14,17,.82);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.hrow{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.85rem 0}
+.wm{display:flex;align-items:center;gap:.7rem;color:var(--ink);text-decoration:none;flex:none}
+.wm b{font-family:'Syne',sans-serif;font-weight:800;letter-spacing:.14em;font-size:1rem}.wm b span{color:var(--gold)}
+.open{display:inline-flex;align-items:center;gap:.4rem;font-size:.62rem;font-weight:700;letter-spacing:.14em;color:var(--gold2);border:1px solid rgba(198,161,91,.45);padding:.25rem .5rem;border-radius:99px}
+.open i{width:6px;height:6px;border-radius:50%;background:var(--gold);animation:ping 2s infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(198,161,91,.7)}70%{box-shadow:0 0 0 7px rgba(198,161,91,0)}100%{box-shadow:0 0 0 0 rgba(198,161,91,0)}}
+.hl{display:flex;gap:1.5rem;font-size:.9rem}
+.hl a{color:var(--ink);text-decoration:none;background:linear-gradient(var(--gold),var(--gold)) no-repeat right bottom/0 1px;padding-bottom:3px;transition:background-size .5s var(--e),color .3s}
+.hl a:hover{background-size:100% 1px;background-position:left bottom;color:var(--gold2)}
+.hact{display:flex;align-items:center;gap:.6rem}.hact .btn{padding:.65rem 1rem;font-size:.86rem}
+.lang button{color:var(--ink)}
+.burger{display:none;width:42px;height:42px;border:1px solid var(--line);border-radius:4px;background:none;color:var(--ink);cursor:pointer;place-items:center}
+.burger svg{width:20px;height:20px}
+.mnav{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.55);opacity:0;pointer-events:none;transition:opacity .4s}
+.mnav.on{opacity:1;pointer-events:auto}
+.mnav>div{position:absolute;top:0;right:0;bottom:0;width:min(340px,88vw);background:#121318;border-left:1px solid var(--line);padding:1.2rem 1.4rem;display:flex;flex-direction:column;gap:.3rem;transform:translateX(100%);transition:transform .55s var(--e)}
+.mnav.on>div{transform:none}
+.mnav .x{align-self:flex-end;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--ink);font-size:1.2rem;cursor:pointer}
+.mnav nav a{display:block;padding:.85rem 0;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none;font-family:'Syne',sans-serif;font-weight:700;font-size:1.25rem}
+.mnav .acts{display:grid;gap:.5rem;margin-top:auto}
+
+/* hero */
+.hero{position:relative;min-height:calc(100svh - 120px);display:flex;align-items:flex-end;padding:0 0 clamp(2.5rem,7vh,4.5rem);overflow:hidden}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(.35) contrast(1.05) brightness(.62);transform:scale(1.06);animation:heroin 2.4s var(--e) forwards}
+@keyframes heroin{to{transform:scale(1)}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(13,14,17,.96) 0%,rgba(13,14,17,.55) 40%,rgba(13,14,17,.15) 75%)}
+.hero .wrap{position:relative;z-index:1}
+.walk{display:inline-flex;align-items:center;gap:.5rem;font-size:.8rem;font-weight:700;letter-spacing:.04em;color:var(--gold2);border:1px solid rgba(198,161,91,.5);padding:.4rem .8rem;border-radius:99px;background:rgba(13,14,17,.5)}
+.hero h1{font-size:clamp(2.7rem,8.4vw,6.6rem);max-width:12ch;margin-top:1.1rem}
+.hero h1 span{display:block;color:var(--gold)}
+.hero .lead{color:#D8D4CB;max-width:34rem;margin-top:1.2rem;font-size:1.06rem}
+.hero .cta{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1.8rem}
+.proof{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:#0B0C0F}
+.proof ul{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);margin:0;padding:0}
+.proof li{padding:1.15rem 1rem;display:flex;align-items:center;gap:.7rem;font-size:.9rem;border-right:1px solid var(--line)}
+.proof li:last-child{border-right:0}
+.proof li svg{width:20px;height:20px;color:var(--gold);flex:none}
+.proof b{font-weight:700}
+
+/* reels */
+.rhead{display:flex;justify-content:space-between;align-items:end;gap:1rem 2rem;flex-wrap:wrap;margin-bottom:1.8rem}
+.rctl{display:flex;align-items:center;gap:.8rem}
+.count{font-family:'Syne',sans-serif;font-weight:700;font-variant-numeric:tabular-nums;font-size:.95rem;color:var(--muted)}.count b{color:var(--ink)}
+.arr{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--ink);cursor:pointer;font-size:1.1rem}
+.arr:hover{border-color:var(--gold);color:var(--gold2)}
+.reels{display:flex;gap:1rem;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:0 max(1.5rem,calc((100vw - 1200px)/2)) .5rem;overscroll-behavior-x:contain}
+.reels::-webkit-scrollbar{display:none}
+.reel{position:relative;flex:none;width:clamp(210px,24vw,280px);aspect-ratio:9/16;scroll-snap-align:start;overflow:hidden;border-radius:10px;background:#1a1b20;color:var(--ink);text-decoration:none}
+.reel img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--e)}
+.reel:hover img{transform:scale(1.06)}
+.reel::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.82),transparent 55%)}
+.reel .rc{position:absolute;z-index:1;left:1rem;right:1rem;bottom:1rem}
+.reel .rc b{display:block;font-weight:700}.reel .rc small{color:var(--muted);font-size:.78rem}
+.reel .pl{position:absolute;z-index:1;top:.8rem;right:.8rem;width:34px;height:34px;border-radius:50%;background:rgba(0,0,0,.45);display:grid;place-items:center}
+.reel .pl svg{width:14px;height:14px}
+.reel .tag{position:absolute;z-index:1;top:.8rem;left:.8rem;font-size:.66rem;background:rgba(0,0,0,.55);color:#cfcac0;padding:.2rem .45rem;border-radius:3px}
+.swipe{font-size:.8rem;color:var(--muted);margin-top:.8rem}
+
+/* apart */
+.apart{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.5rem,4vw,3rem);align-items:stretch}
+.apart .col h2{margin-bottom:1rem}
+.feat{list-style:none;padding:0;margin:1.6rem 0 0;display:grid;gap:1rem}
+.feat li{display:grid;grid-template-columns:2.4rem 1fr;gap:.2rem .9rem;padding-top:1rem;border-top:1px solid var(--line)}
+.feat li svg{grid-row:span 2;width:28px;height:28px;color:var(--gold)}
+.feat b{font-weight:700}.feat p{color:var(--muted);font-size:.94rem}
+.exp{position:relative;overflow:hidden;border-radius:10px;min-height:440px;display:flex;align-items:flex-end;padding:2rem}
+.exp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.55)}
+.exp>div{position:relative}
+.exp .k{font-size:.78rem;font-weight:700;letter-spacing:.14em;color:var(--gold2)}
+.exp h3{font-size:clamp(1.8rem,3.4vw,2.6rem);margin:.6rem 0}
+.exp p{color:#DAD5CC;max-width:26rem}
+
+/* services */
+.tabs{display:inline-flex;gap:.3rem;padding:.3rem;border-radius:6px;background:#ECE8DF;margin:1.6rem 0 1.4rem;flex-wrap:wrap}
+.tabs button{font:inherit;font-weight:700;font-size:.9rem;padding:.65rem 1.05rem;border:0;border-radius:4px;background:none;color:var(--muted2);cursor:pointer;transition:background .35s var(--e),color .35s}
+.tabs button[aria-selected=true]{background:var(--ink2);color:#fff}
+.list{border-top:1px solid var(--line2)}
+.srow{display:grid;grid-template-columns:1fr auto auto;gap:.3rem 1.4rem;align-items:center;padding:1.25rem 0;border-bottom:1px solid var(--line2);animation:rowin .6s var(--e) both}
+@keyframes rowin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.srow[hidden]{display:none}
+.srow h3{font-size:1.2rem;letter-spacing:-.01em}
+.srow p{color:var(--muted2);font-size:.92rem;grid-column:1}
+.srow .meta{grid-row:1/3;grid-column:2;text-align:right;font-size:.85rem;color:var(--muted2)}
+.srow .meta b{display:block;font-size:1.2rem;color:var(--ink2);font-weight:800}
+.srow .btn{grid-row:1/3;grid-column:3;padding:.65rem 1.1rem;font-size:.86rem;background:var(--ink2);color:#fff;border-color:var(--ink2)}
+.srow .btn:hover{background:var(--gold);border-color:var(--gold);color:#0D0E11}
+.pnote{font-size:.82rem;color:var(--muted2);margin-top:1rem}
+
+/* gallery */
+.chips{display:flex;gap:.4rem;flex-wrap:wrap;margin:1.4rem 0 1.6rem}
+.chips button{font:inherit;font-weight:600;font-size:.86rem;padding:.55rem 1rem;border-radius:99px;border:1px solid var(--line);background:none;color:var(--ink);cursor:pointer;transition:background .3s,color .3s,border-color .3s}
+.chips button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#0D0E11}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem}
+.grid button{position:relative;padding:0;border:0;background:#1a1b20;cursor:zoom-in;overflow:hidden;border-radius:8px;aspect-ratio:4/5;transition:opacity .4s,transform .5s var(--e)}
+.grid button:nth-child(3n+2){aspect-ratio:4/4.4;align-self:center}
+.grid button img{width:100%;height:100%;object-fit:cover;transition:transform 1s var(--e)}
+.grid button:hover img{transform:scale(1.05)}
+.grid button[hidden]{display:none}
+.grid .gt{position:absolute;left:.8rem;bottom:.7rem;font-size:.8rem;font-weight:600;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.7)}
+.lb{border:0;padding:0;background:transparent;max-width:min(92vw,900px);max-height:92dvh;color:#fff;margin:auto}
+.lb::backdrop{background:rgba(0,0,0,.88)}
+.lb figure{margin:0;position:relative}.lb img{max-width:100%;max-height:80dvh;display:block;margin:auto;border-radius:6px}
+.lb figcaption{text-align:center;margin-top:.7rem;color:#d6d1c8;font-size:.9rem}
+.lb .lbn{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;font-size:1.3rem;cursor:pointer}
+.lb .prev{left:.6rem}.lb .next{right:.6rem}
+.lb .x{position:absolute;z-index:2;top:.6rem;right:.6rem;width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:rgba(0,0,0,.55);color:#fff;font-size:1.2rem;cursor:pointer}
+.lb{position:fixed}
+
+/* reviews + faq */
+.revs{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:1.8rem}
+.rev{background:#fff;border:1px solid var(--line2);border-radius:8px;padding:1.4rem;display:flex;flex-direction:column;gap:.8rem}
+.stars{color:var(--gold);letter-spacing:.15em}
+.rev p{color:#2d2c29}.rev footer{margin-top:auto;font-size:.86rem;color:var(--muted2)}.rev footer b{color:var(--ink2)}
+.rnote{font-size:.82rem;color:var(--muted2);margin-top:1rem}
+.faqw{display:grid;grid-template-columns:5fr 7fr;gap:clamp(2rem,5vw,4rem);margin-top:clamp(4rem,9vw,6rem)}
+.faq details{border-bottom:1px solid var(--line2)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:1rem;align-items:center;padding:1.2rem 0;font-weight:700;font-size:1.05rem}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary i{width:28px;height:28px;flex:none;border-radius:50%;border:1px solid #BDB7AA;position:relative;transition:transform .45s var(--e),background .3s}
+.faq summary i::before,.faq summary i::after{content:"";position:absolute;left:50%;top:50%;width:10px;height:1.5px;background:currentColor;transform:translate(-50%,-50%)}
+.faq summary i::after{transform:translate(-50%,-50%) rotate(90deg);transition:transform .45s var(--e)}
+.faq details[open] summary i{background:var(--ink2);color:#fff;border-color:var(--ink2)}.faq details[open] summary i::after{transform:translate(-50%,-50%) rotate(0)}
+.faq .ans{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s var(--e)}
+.faq details.op .ans{grid-template-rows:1fr}
+.faq .ans>div{overflow:hidden}.faq .ans p{color:var(--muted2);padding:0 2.5rem 1.2rem 0}
+
+/* closing CTA */
+.close{position:relative;overflow:hidden;text-align:center}
+.close img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(.4) brightness(.35)}
+.close .wrap{position:relative}
+.close p{color:#D8D4CB;max-width:32rem;margin:1rem auto 0}.close .cta{display:flex;gap:.6rem;justify-content:center;flex-wrap:wrap;margin-top:1.8rem}
+
+.ft{border-top:1px solid var(--line);padding:3.5rem 0 2rem}
+.fgrid{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:2rem}
+.ft h4{font-size:.74rem;letter-spacing:.14em;color:var(--gold);font-weight:700;margin-bottom:.8rem}
+.ft p,.ft li{color:var(--muted);font-size:.92rem;list-style:none;padding:0;margin:0 0 .35rem}
+.ft ul{padding:0;margin:0}.ft a{color:var(--ink)}
+.fb{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;color:var(--muted);font-size:.8rem;margin-top:2.5rem;padding-top:1.4rem;border-top:1px solid var(--line)}
+
+/* booking dialog */
+.bk{border:0;padding:0;width:min(520px,100% - 1.5rem);max-height:calc(100dvh - 1.5rem);margin:auto;background:#121318;color:var(--ink);border-radius:10px;border:1px solid rgba(198,161,91,.25);color-scheme:dark;
+ opacity:0;transform:translateY(20px);transition:opacity .45s var(--e),transform .55s var(--e),overlay .55s allow-discrete,display .55s allow-discrete}
+.bk[open]{opacity:1;transform:none}@starting-style{.bk[open]{opacity:0;transform:translateY(20px)}}
+.bk::backdrop{background:rgba(0,0,0,.65);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.bkh{display:flex;justify-content:space-between;align-items:center;padding:1.2rem 1.4rem;border-bottom:1px solid var(--line);position:sticky;top:0;background:#121318;z-index:1}
+.bkh h3{font-size:1.4rem}
+.bk .x{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--ink);font-size:1.2rem;cursor:pointer}
+.bf{padding:1.2rem 1.4rem 1.5rem;display:grid;gap:1.1rem}.bf>*{min-width:0}
+.lab{display:block;font-size:.74rem;font-weight:700;letter-spacing:.08em;color:var(--muted);margin-bottom:.45rem}
+.bf select,.bf input{width:100%;min-width:0;background:#1A1B21;border:1px solid rgba(244,242,236,.22);color:var(--ink);padding:.8rem .9rem;border-radius:4px;font:inherit}
+.bf select:focus-visible,.bf input:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
+.days{display:flex;gap:.4rem;overflow-x:auto;scrollbar-width:none}.days::-webkit-scrollbar{display:none}
+.days button,.slots button{font:inherit;color:var(--ink);background:#1A1B21;border:1px solid var(--line);border-radius:4px;cursor:pointer;transition:background .25s,border-color .25s,color .25s}
+.days button{flex:none;min-width:3.9rem;padding:.45rem .3rem;display:grid;text-align:center;font-size:.72rem;color:var(--muted)}
+.days button b{font-size:1rem;color:var(--ink)}
+.slots{display:grid;grid-template-columns:repeat(4,1fr);gap:.35rem}
+.slots button{padding:.55rem 0;font-size:.84rem;font-variant-numeric:tabular-nums}
+.days button[aria-pressed=true],.slots button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#0D0E11}
+.days button[aria-pressed=true] b{color:#0D0E11}
+.slots button:disabled{opacity:.28;cursor:not-allowed;text-decoration:line-through}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}.two>*{min-width:0}
+.err{color:#E9A38A;font-size:.85rem;min-height:1.1em}
+.sum{display:none;padding:1.4rem}.sum.on{display:block;animation:rowin .6s var(--e)}
+.sumc{border:1px solid rgba(198,161,91,.45);border-radius:8px;padding:1.2rem;background:linear-gradient(160deg,#1b1914,#121318)}
+.sumc .th{display:flex;justify-content:space-between;align-items:center;font-family:'Syne',sans-serif;font-weight:800;letter-spacing:.12em;font-size:.85rem}.sumc .th span{color:var(--gold)}
+.sumc dl{display:grid;grid-template-columns:auto 1fr;gap:.4rem 1rem;margin:1rem 0 0;font-size:.9rem}.sumc dt{color:var(--muted)}.sumc dd{margin:0;text-align:right;font-weight:600}
+.sum .acts{display:grid;gap:.5rem;margin-top:1rem}.sum .note{font-size:.8rem;color:var(--muted);margin-top:.6rem}
+.ok{width:52px;height:52px;margin:0 auto 1rem;fill:none;stroke:var(--gold);stroke-width:2.2}
+.ok *{stroke-dasharray:1;stroke-dashoffset:1}.sum.on .ok circle{animation:draw .8s var(--e) forwards}.sum.on .ok path{animation:draw .5s .5s var(--e) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+
+.mbar{display:none}
+@media(max-width:1000px){.hl{display:none}.burger{display:grid}}
+@media(max-width:860px){
+ .proof ul{grid-template-columns:1fr 1fr}.proof li:nth-child(2){border-right:0}.proof li:nth-child(-n+2){border-bottom:1px solid var(--line)}
+ .apart,.faqw,.fgrid{grid-template-columns:1fr}.revs{grid-template-columns:1fr}
+ .grid{grid-template-columns:1fr 1fr}.grid button:nth-child(3n+2){aspect-ratio:4/5}
+ .srow{grid-template-columns:1fr auto}.srow .meta{grid-row:1;grid-column:2}.srow p{grid-column:1/-1}.srow .btn{grid-row:auto;grid-column:1/-1;justify-self:start}
+}
+@media(max-width:767px){
+ .hact .btn,.open{display:none}
+ .mbar{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;position:fixed;left:0;right:0;bottom:0;z-index:45;padding:.6rem .75rem calc(.6rem + env(safe-area-inset-bottom));background:rgba(13,14,17,.92);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-top:1px solid var(--line)}
+ .mbar .btn{padding:.85rem .5rem}
+ body{padding-bottom:4.6rem}
+}
+[hidden]{display:none!important}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0ms)}
+.reveal.shown{opacity:1;transform:none}
+.ph img{transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.ph:hover img{transform:scale(1.045)}
+.btn{position:relative;overflow:hidden}
+.btn-primary::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.35) 50%,transparent 70%);transform:translateX(-120%);transition:transform .7s}
+.btn-primary:hover::after{transform:translateX(120%)}
+.hero>img{animation:kb 18s ease-out both}
+@keyframes kb{from{transform:scale(1.12)}to{transform:scale(1)}}
+.bump{animation:bump .45s cubic-bezier(.3,1.6,.5,1)}
+@keyframes bump{0%{transform:scale(1)}40%{transform:scale(1.12)}100%{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}.hero>img{animation:none}.ph:hover img{transform:none}}
+.plan,.inq,dialog{color-scheme:dark}.qbar label,.dbar label{min-width:0}</style>
+</head>
+<body>
+<div class="demo"><span class="l-sq">Demo falas nga Olt Bajrami për Rion Barbershop. Çmimet, ofertat dhe fotot me nënvizim me pika janë shembuj.</span><span class="l-en" lang="en">Free demo by Olt Bajrami for Rion Barbershop. Prices, offers and photos underlined with dots are examples.</span></div>
+<header class="hdr"><div class="wrap hrow"><a class="wm" href="#top"><b>RION <span>BARBERSHOP</span></b><span class="open"><i></i><span class="l-sq">SAPO HAPËM</span><span class="l-en" lang="en">NOW OPEN</span></span></a>
+<nav class="hl"><a href="#rreth"><span class="l-sq">Rreth nesh</span><span class="l-en" lang="en">About</span></a><a href="#sherbimet"><span class="l-sq">Shërbimet dhe çmimet</span><span class="l-en" lang="en">Services &amp; pricing</span></a><a href="#jeta"><span class="l-sq">Jeta te Rion</span><span class="l-en" lang="en">Life at Rion</span></a><a href="#vleresimet"><span class="l-sq">Vlerësimet</span><span class="l-en" lang="en">Reviews</span></a><a href="#pyetje"><span class="l-sq">Pyetje</span><span class="l-en" lang="en">FAQ</span></a></nav><div class="hact"><div class="lang" role="group" aria-label="Gjuha / Language"><button data-l="sq" aria-pressed="true">SQ</button><button data-l="en" aria-pressed="false">EN</button></div><a class="btn btn-primary" href="#" data-book=""><span class="l-sq">Rezervo online</span><span class="l-en" lang="en">Book online</span></a>
+<button type="button" class="burger" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div></div></header>
+<div class="mnav" aria-hidden="true"><div><button type="button" class="x" aria-label="Mbyll / Close">×</button><nav><a href="#rreth"><span class="l-sq">Rreth nesh</span><span class="l-en" lang="en">About</span></a><a href="#sherbimet"><span class="l-sq">Shërbimet dhe çmimet</span><span class="l-en" lang="en">Services &amp; pricing</span></a><a href="#jeta"><span class="l-sq">Jeta te Rion</span><span class="l-en" lang="en">Life at Rion</span></a><a href="#vleresimet"><span class="l-sq">Vlerësimet</span><span class="l-en" lang="en">Reviews</span></a><a href="#pyetje"><span class="l-sq">Pyetje</span><span class="l-en" lang="en">FAQ</span></a></nav>
+<div class="acts"><a class="btn btn-primary" href="#" data-book=""><span class="l-sq">Rezervo online</span><span class="l-en" lang="en">Book online</span></a><a class="btn btn-line" href="https://ig.me/m/rion.korqa" target="_blank" rel="noopener"><span class="l-sq">Shkruaj @rion.korqa</span><span class="l-en" lang="en">DM @rion.korqa</span></a></div></div></div>
+
+<section class="hero" id="top"><img src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?auto=format&fit=crop&w=2200&q=75" alt="Karrige berberi në studio">
+<div class="wrap"><span class="walk"><span class="l-sq">Pranojmë pa termin • Rezervo online</span><span class="l-en" lang="en">Walk-ins welcome • Book online</span></span>
+<h1><span class="l-sq">Fade të pastra. Vija të mprehta.</span><span class="l-en" lang="en">Clean fades. Sharp lineups.</span><span><span class="l-sq">Pa shkurtesa.</span><span class="l-en" lang="en">No shortcuts.</span></span></h1>
+<p class="lead"><span class="l-sq">Rion Barbershop sapo hapi dyert tek Bonamia, në Gjilan. Prerje precize, mjekër e skalitur dhe rroje me brisk, pa nxitim.</span><span class="l-en" lang="en">Rion Barbershop has just opened by Bonamia in Gjilan. Precision cuts, sculpted beards and straight-razor shaves, never rushed.</span></p>
+<div class="cta"><a class="btn btn-primary" href="#" data-book=""><span class="l-sq">Rezervo karrigen</span><span class="l-en" lang="en">Book your chair</span></a><a class="btn btn-line" href="https://instagram.com/rion.korqa" target="_blank" rel="noopener"><span class="l-sq">Ndiq @rion.korqa</span><span class="l-en" lang="en">Follow @rion.korqa</span></a></div></div></section>
+<div class="proof"><div class="wrap"><ul>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M6 21V4h10v17M4 21h16"/><circle cx="13" cy="12.5" r=".9" fill="currentColor"/></svg><span><b><span class="l-sq">Sapo hapëm</span><span class="l-en" lang="en">Now open</span></b></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 15l9-9h7v3l-9 9z"/><path d="M12 6l-1.5 6.5"/></svg><span><span class="l-sq">Fade precize dhe brisk i drejtë</span><span class="l-en" lang="en">Precision fades and straight razor</span></span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span><span class="l-sq">Pa termin ose me rezervim</span><span class="l-en" lang="en">Walk in or book ahead</span></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 21s-6-5.6-6-10.5A6 6 0 0118 10.5C18 15.4 12 21 12 21z"/><circle cx="12" cy="10.5" r="2.2"/></svg><span><span class="l-sq">Tek Bonamia, Gjilan</span><span class="l-en" lang="en">By Bonamia, Gjilan</span></span></li></ul></div></div>
+
+<section id="jeta"><div class="wrap rhead"><div class="rv"><h2><span class="l-sq">Jeta te Rion</span><span class="l-en" lang="en">Life at Rion</span></h2><p class="sub" style="margin-top:.8rem"><span class="l-sq">Fade, mjekër dhe karriget e para, siç dalin në @rion.korqa.</span><span class="l-en" lang="en">Fades, beards and first chair reveals, as they go up on @rion.korqa.</span></p></div>
+<div class="rctl"><span class="count"><b>01</b> / 06</span><button type="button" class="arr" data-d="-1" aria-label="Para">←</button><button type="button" class="arr" data-d="1" aria-label="Pas">→</button></div></div>
+<div class="reels"><a class="reel rv" href="https://instagram.com/rion.korqa" target="_blank" rel="noopener"><img src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?auto=format&fit=crop&w=600&q=75" alt="Skin fade, nga afër" loading="eager" fetchpriority="high"><span class="tag"><span class="l-sq">Foto ilustruese</span><span class="l-en" lang="en">Illustrative photo</span></span><span class="pl"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></span><span class="rc"><b><span class="l-sq">Skin fade, nga afër</span><span class="l-en" lang="en">Skin fade, up close</span></b><small>@rion.korqa</small></span></a><a class="reel rv" href="https://instagram.com/rion.korqa" target="_blank" rel="noopener"><img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=600&q=75" alt="Në karrigen e parë" loading="lazy"><span class="tag"><span class="l-sq">Foto ilustruese</span><span class="l-en" lang="en">Illustrative photo</span></span><span class="pl"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></span><span class="rc"><b><span class="l-sq">Në karrigen e parë</span><span class="l-en" lang="en">First in the chair</span></b><small>@rion.korqa</small></span></a><a class="reel rv" href="https://instagram.com/rion.korqa" target="_blank" rel="noopener"><img src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&w=600&q=75" alt="Veglat e zanatit" loading="lazy"><span class="tag"><span class="l-sq">Foto ilustruese</span><span class="l-en" lang="en">Illustrative photo</span></span><span class="pl"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></span><span class="rc"><b><span class="l-sq">Veglat e zanatit</span><span class="l-en" lang="en">Tools of the craft</span></b><small>@rion.korqa</small></span></a><a class="reel rv" href="https://instagram.com/rion.korqa" target="_blank" rel="noopener"><img src="https://images.unsplash.com/photo-1647140655214-e4a2d914971f?auto=format&fit=crop&w=600&q=75" alt="Prerje me gërshërë" loading="lazy"><span class="tag"><span class="l-sq">Foto ilustruese</span><span class="l-en" lang="en">Illustrative photo</span></span><span class="pl"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></span><span class="rc"><b><span class="l-sq">Prerje me gërshërë</span><span class="l-en" lang="en">Scissor work</span></b><small>@rion.korqa</small></span></a><a class="reel rv" href="https://instagram.com/rion.korqa" target="_blank" rel="noopener"><img src="https://images.unsplash.com/photo-1605497788044-5a32c7078486?auto=format&fit=crop&w=600&q=75" alt="Stilimi në fund" loading="lazy"><span class="tag"><span class="l-sq">Foto ilustruese</span><span class="l-en" lang="en">Illustrative photo</span></span><span class="pl"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></span><span class="rc"><b><span class="l-sq">Stilimi në fund</span><span class="l-en" lang="en">The finishing touch</span></b><small>@rion.korqa</small></span></a><a class="reel rv" href="https://instagram.com/rion.korqa" target="_blank" rel="noopener"><img src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?auto=format&fit=crop&w=600&q=75" alt="Studioja e re" loading="lazy"><span class="tag"><span class="l-sq">Foto ilustruese</span><span class="l-en" lang="en">Illustrative photo</span></span><span class="pl"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></span><span class="rc"><b><span class="l-sq">Studioja e re</span><span class="l-en" lang="en">The new studio</span></b><small>@rion.korqa</small></span></a></div><div class="wrap"><p class="swipe"><span class="l-sq">Rrëshqitni për më shumë</span><span class="l-en" lang="en">Swipe for more</span></p></div></section>
+
+<section id="rreth" style="padding-top:0"><div class="wrap apart"><div class="col rv"><h2><span class="l-sq">Çfarë na dallon</span><span class="l-en" lang="en">What sets us apart</span></h2>
+<p class="sub"><span class="l-sq">Një studio e re me një rregull të vjetër: çdo klient del ashtu siç do të dilnim ne vetë.</span><span class="l-en" lang="en">A new studio with an old rule: every client walks out the way we would want to.</span></p>
+<ul class="feat"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 15l9-9h7v3l-9 9z"/><path d="M12 6l-1.5 6.5"/></svg><b><span class="l-sq">Precizion në çdo vijë</span><span class="l-en" lang="en">Precision in every line</span></b><p><span class="l-sq">Fade pa kalime të dukshme dhe vija me brisk të drejtë.</span><span class="l-en" lang="en">Fades with no visible steps and straight-razor lines.</span></p></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><b><span class="l-sq">Pa nxitim</span><span class="l-en" lang="en">Zero rush</span></b><p><span class="l-sq">Koha e duhur për çdo klient, që rezultati të jetë i njëjtë çdo herë.</span><span class="l-en" lang="en">Proper time for every client, so the result is the same every time.</span></p></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 5h14v14H5z"/><path d="M5 9h14M9 13c1-1 2 1 3 0s2 1 3 0"/></svg><b><span class="l-sq">Peshqir i nxehtë në fund</span><span class="l-en" lang="en">Hot towel finish</span></b><p><span class="l-sq">Çdo rroje dhe mjekër mbyllet me peshqir të nxehtë.</span><span class="l-en" lang="en">Every shave and beard service ends with a hot towel.</span></p></li></ul></div>
+<div class="exp rv"><img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=1200&q=75" alt="Klient në karrige" loading="lazy"><div><span class="k"><span class="l-sq">PËRVOJA RION</span><span class="l-en" lang="en">THE RION EXPERIENCE</span></span>
+<h3><span class="l-sq"><span class="mock" title="Shembull / Example">Espresso falas ndërsa pritni</span></span><span class="l-en" lang="en"><span class="mock" title="Shembull / Example">A free espresso while you wait</span></span></h3><p><span class="l-sq">Uluni, pini diçka dhe lëreni karrigen të bëjë punën. Ne kujdesemi për pjesën tjetër.</span><span class="l-en" lang="en">Sit back, have a drink and let the chair do the work. We take care of the rest.</span></p></div></div></div></section>
+
+<section id="sherbimet" class="light"><div class="wrap"><div class="rv"><h2><span class="l-sq">Shërbimet dhe çmimet</span><span class="l-en" lang="en">Services &amp; pricing</span></h2><p class="sub" style="margin-top:.8rem"><span class="l-sq">Çmime të qarta, pa surpriza. Shtypni «Rezervo» dhe shërbimi zgjidhet vetë.</span><span class="l-en" lang="en">Clear prices, no surprises. Tap “Book” and the service is picked for you.</span></p></div>
+<div class="tabs rv" role="tablist"><button type="button" role="tab" data-c="cuts" aria-selected="true"><span class="l-sq">Qethje dhe fade</span><span class="l-en" lang="en">Cuts &amp; fades</span></button><button type="button" role="tab" data-c="beard" aria-selected="false"><span class="l-sq">Mjekër dhe peshqir i nxehtë</span><span class="l-en" lang="en">Beard &amp; hot towel</span></button><button type="button" role="tab" data-c="combo" aria-selected="false"><span class="l-sq">Paketa dhe shtesa</span><span class="l-en" lang="en">Combos &amp; extras</span></button></div><div class="list"><div class="srow" data-cat="cuts"><h3><span class="l-sq">Qethje Signature dhe fade</span><span class="l-en" lang="en">Signature haircut and fade</span></h3><p><span class="l-sq">Prerje me makinë dhe gërshërë, larje dhe stilim.</span><span class="l-en" lang="en">Clipper and scissor cut, wash and styling.</span></p><span class="meta"><b><span class="mock" title="Shembull / Example">12 €</span></b>40 min</span><button type="button" class="btn" data-book="Signature Haircut &amp; Fade"><span class="l-sq">Rezervo</span><span class="l-en" lang="en">Book</span></button></div><div class="srow" data-cat="cuts"><h3><span class="l-sq">Skin fade dhe vija me brisk</span><span class="l-en" lang="en">Skin fade and razor line-up</span></h3><p><span class="l-sq">Fade deri në lëkurë, me vija të pastra me brisk të drejtë.</span><span class="l-en" lang="en">A fade down to the skin, with clean straight-razor lines.</span></p><span class="meta"><b><span class="mock" title="Shembull / Example">12 €</span></b>40 min</span><button type="button" class="btn" data-book="Skin Fade &amp; Razor Line-Up"><span class="l-sq">Rezervo</span><span class="l-en" lang="en">Book</span></button></div><div class="srow" data-cat="cuts"><h3><span class="l-sq">Vetëm vijat</span><span class="l-en" lang="en">Line-up / edge up</span></h3><p><span class="l-sq">Rifreskim i vijave të ballit, tëmthave dhe qafës mes dy qethjeve.</span><span class="l-en" lang="en">Fresh hairline, temples and neck between cuts.</span></p><span class="meta"><b><span class="mock" title="Shembull / Example">5 €</span></b>15 min</span><button type="button" class="btn" data-book="Line-Up / Edge Up"><span class="l-sq">Rezervo</span><span class="l-en" lang="en">Book</span></button></div><div class="srow" data-cat="beard" hidden><h3><span class="l-sq">Rregullim mjekre me brisk</span><span class="l-en" lang="en">Beard trim and straight razor edge</span></h3><p><span class="l-sq">Formë e mjekrës, shkallëzim dhe skaje të mprehta me brisk.</span><span class="l-en" lang="en">Beard shape, taper and sharp razor edges.</span></p><span class="meta"><b><span class="mock" title="Shembull / Example">7 €</span></b>20 min</span><button type="button" class="btn" data-book="Beard Trim &amp; Straight Razor Edge"><span class="l-sq">Rezervo</span><span class="l-en" lang="en">Book</span></button></div><div class="srow" data-cat="combo" hidden><h3><span class="l-sq">Qethje dhe mjekër e skalitur</span><span class="l-en" lang="en">Haircut and sculpted beard</span></h3><p><span class="l-sq">Qethja e plotë plus formimi i mjekrës me peshqir të nxehtë.</span><span class="l-en" lang="en">The full cut plus a beard shaped with a hot towel.</span></p><span class="meta"><b><span class="mock" title="Shembull / Example">17 €</span></b>55 min</span><button type="button" class="btn" data-book="Haircut &amp; Sculpted Beard"><span class="l-sq">Rezervo</span><span class="l-en" lang="en">Book</span></button></div><div class="srow" data-cat="combo" hidden><h3><span class="l-sq">Qethje, mjekër dhe rroje me peshqir të nxehtë</span><span class="l-en" lang="en">Haircut, beard and hot towel shave</span></h3><p><span class="l-sq">Paketa e plotë: qethje, mjekër dhe rroje tradicionale me brisk.</span><span class="l-en" lang="en">The full package: cut, beard and a traditional razor shave.</span></p><span class="meta"><b><span class="mock" title="Shembull / Example">22 €</span></b>70 min</span><button type="button" class="btn" data-book="Haircut, Beard + Hot Towel Shave"><span class="l-sq">Rezervo</span><span class="l-en" lang="en">Book</span></button></div></div><p class="pnote"><span class="l-sq">Çmimet janë shembuj derisa t&#x27;i konfirmojë Rion.</span><span class="l-en" lang="en">Prices are examples until Rion confirms them.</span></p></div></section>
+
+<section id="galeria"><div class="wrap"><div class="rv"><h2><span class="l-sq">Hidhni një sy</span><span class="l-en" lang="en">Take a look around</span></h2></div>
+<div class="chips rv" role="group"><button type="button" data-f="all" aria-pressed="true"><span class="l-sq">Të gjitha</span><span class="l-en" lang="en">All</span></button><button type="button" data-f="fade" aria-pressed="false"><span class="l-sq">Fade</span><span class="l-en" lang="en">Fades</span></button><button type="button" data-f="beard" aria-pressed="false"><span class="l-sq">Mjekër dhe stilim</span><span class="l-en" lang="en">Beard &amp; styling</span></button><button type="button" data-f="studio" aria-pressed="false"><span class="l-sq">Studioja</span><span class="l-en" lang="en">The studio</span></button></div><div class="grid"><button type="button" data-f="fade" data-big="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?auto=format&fit=crop&w=1400&q=75"><img src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?auto=format&fit=crop&w=700&q=75" alt="Skin fade, nga afër" loading="lazy"><span class="gt"><span class="l-sq">Skin fade, nga afër</span><span class="l-en" lang="en">Skin fade, up close</span></span></button><button type="button" data-f="studio" data-big="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=1400&q=75"><img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=700&q=75" alt="Në karrigen e parë" loading="lazy"><span class="gt"><span class="l-sq">Në karrigen e parë</span><span class="l-en" lang="en">First in the chair</span></span></button><button type="button" data-f="studio" data-big="https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&w=1400&q=75"><img src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&w=700&q=75" alt="Veglat e zanatit" loading="lazy"><span class="gt"><span class="l-sq">Veglat e zanatit</span><span class="l-en" lang="en">Tools of the craft</span></span></button><button type="button" data-f="fade" data-big="https://images.unsplash.com/photo-1647140655214-e4a2d914971f?auto=format&fit=crop&w=1400&q=75"><img src="https://images.unsplash.com/photo-1647140655214-e4a2d914971f?auto=format&fit=crop&w=700&q=75" alt="Prerje me gërshërë" loading="lazy"><span class="gt"><span class="l-sq">Prerje me gërshërë</span><span class="l-en" lang="en">Scissor work</span></span></button><button type="button" data-f="beard" data-big="https://images.unsplash.com/photo-1605497788044-5a32c7078486?auto=format&fit=crop&w=1400&q=75"><img src="https://images.unsplash.com/photo-1605497788044-5a32c7078486?auto=format&fit=crop&w=700&q=75" alt="Stilimi në fund" loading="lazy"><span class="gt"><span class="l-sq">Stilimi në fund</span><span class="l-en" lang="en">The finishing touch</span></span></button><button type="button" data-f="studio" data-big="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?auto=format&fit=crop&w=1400&q=75"><img src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?auto=format&fit=crop&w=700&q=75" alt="Studioja e re" loading="lazy"><span class="gt"><span class="l-sq">Studioja e re</span><span class="l-en" lang="en">The new studio</span></span></button></div><p class="swipe"><span class="l-sq">Fotot janë ilustruese, deri sa të shtohen punët e Rion.</span><span class="l-en" lang="en">Photos are illustrative until Rion&#x27;s own work is added.</span></p></div></section>
+
+<section id="vleresimet" class="light"><div class="wrap"><div class="rv"><h2><span class="l-sq">Çfarë thonë klientët</span><span class="l-en" lang="en">Client testimonials</span></h2></div>
+<div class="revs"><article class="rev rv"><span class="stars" aria-label="5/5">★★★★★</span><p><span class="l-sq">Fade-i më i pastër që kam bërë ndonjëherë. Pa nxitim dhe me shumë kujdes te detajet.</span><span class="l-en" lang="en">The cleanest fade I&#x27;ve ever had. No rush and real care for the details.</span></p><footer><b><span class="mock" title="Shembull / Example">Arben K.</span></b></footer></article><article class="rev rv"><span class="stars" aria-label="5/5">★★★★★</span><p><span class="l-sq">Rroja me peshqir të nxehtë ia vlen çdo cent. Dola si i ri.</span><span class="l-en" lang="en">The hot towel shave is worth every cent. I walked out feeling new.</span></p><footer><b><span class="mock" title="Shembull / Example">Driton H.</span></b></footer></article><article class="rev rv"><span class="stars" aria-label="5/5">★★★★★</span><p><span class="l-sq">Studio e pastër, muzikë e mirë dhe vijat dalin perfekt çdo herë.</span><span class="l-en" lang="en">Clean studio, good music and the lines come out perfect every time.</span></p><footer><b><span class="mock" title="Shembull / Example">Leutrim S.</span></b></footer></article></div><p class="rnote"><span class="l-sq">Shembuj. Këtu shfaqen vlerësimet e vërteta të klientëve nga Google ose Instagram.</span><span class="l-en" lang="en">Examples. Real client reviews from Google or Instagram appear here.</span></p>
+<div class="faqw" id="pyetje"><div class="rv"><h2><span class="l-sq">Para se të vini</span><span class="l-en" lang="en">Before you come in</span></h2><p class="sub" style="margin-top:.8rem"><span class="l-sq">Përgjigjet e pyetjeve më të shpeshta.</span><span class="l-en" lang="en">Answers to the questions we hear most.</span></p></div>
+<div class="faq rv"><details><summary><span class="l-sq">A pranoni klientë pa termin?</span><span class="l-en" lang="en">Do you accept walk-ins?</span><i aria-hidden="true"></i></summary><div class="ans"><div><p><span class="l-sq">Po, kur ka karrige të lirë. Me termin nuk pritni, prandaj rekomandojmë rezervimin online.</span><span class="l-en" lang="en">Yes, whenever a chair is free. With a booking you skip the wait, so we recommend booking online.</span></p></div></div></details><details><summary><span class="l-sq">Cili është orari?</span><span class="l-en" lang="en">What are your opening hours?</span><i aria-hidden="true"></i></summary><div class="ans"><div><p><span class="l-sq"><span class="mock" title="Shembull / Example">E hënë–E shtunë 09:00–20:00, e diel e mbyllur.</span></span><span class="l-en" lang="en"><span class="mock" title="Shembull / Example">Monday–Saturday 09:00–20:00, closed on Sunday.</span></span></p></div></div></details><details><summary><span class="l-sq">Si rezervoj?</span><span class="l-en" lang="en">How do I book?</span><i aria-hidden="true"></i></summary><div class="ans"><div><p><span class="l-sq">Shtypni «Rezervo online», zgjidhni shërbimin, ditën dhe orën. Kërkesa përgatitet si mesazh për @rion.korqa në Instagram.</span><span class="l-en" lang="en">Tap “Book online” and pick the service, day and time. Your request is ready as a message to @rion.korqa on Instagram.</span></p></div></div></details><details><summary><span class="l-sq">Ku ndodheni?</span><span class="l-en" lang="en">Where are you?</span><i aria-hidden="true"></i></summary><div class="ans"><div><p><span class="l-sq">Tek Bonamia, në Gjilan. Hapni hartën nga fundi i faqes.</span><span class="l-en" lang="en">By Bonamia in Gjilan. Open the map from the bottom of the page.</span></p></div></div></details><details><summary><span class="l-sq">Si mund të paguaj?</span><span class="l-en" lang="en">What payment methods do you accept?</span><i aria-hidden="true"></i></summary><div class="ans"><div><p><span class="l-sq"><span class="mock" title="Shembull / Example">Kesh dhe kartë.</span></span><span class="l-en" lang="en"><span class="mock" title="Shembull / Example">Cash and card.</span></span></p></div></div></details></div></div></div></section>
+
+<section class="close"><img src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&w=1800&q=75" alt="" loading="lazy"><div class="wrap rv"><h2><span class="l-sq">Rezervo qethjen e radhës</span><span class="l-en" lang="en">Book your next haircut</span></h2>
+<p><span class="l-sq">Zgjidhni orën që ju përshtatet, ose kaloni pa termin kur jeni afër Bonamias.</span><span class="l-en" lang="en">Pick the time that suits you, or walk in when you are near Bonamia.</span></p>
+<div class="cta"><a class="btn btn-primary" href="#" data-book=""><span class="l-sq">Rezervo online</span><span class="l-en" lang="en">Book online</span></a><a class="btn btn-line" href="https://ig.me/m/rion.korqa" target="_blank" rel="noopener"><span class="l-sq">Shkruaj @rion.korqa</span><span class="l-en" lang="en">DM @rion.korqa</span></a></div></div></section>
+
+<footer class="ft"><div class="wrap fgrid"><div><a class="wm" href="#top"><b>RION <span>BARBERSHOP</span></b></a><p style="margin-top:1rem"><span class="l-sq">Fade të pastra. Vija të mprehta. Pa shkurtesa.</span><span class="l-en" lang="en">Clean fades. Sharp lineups. No shortcuts.</span></p></div>
+<div><h4><span class="l-sq">ORARI</span><span class="l-en" lang="en">HOURS</span></h4><p><span class="l-sq"><span class="mock" title="Shembull / Example">E hënë–E shtunë: 09:00–20:00</span></span><span class="l-en" lang="en"><span class="mock" title="Shembull / Example">Monday–Saturday: 09:00–20:00</span></span></p><p><span class="l-sq"><span class="mock" title="Shembull / Example">E diel: e mbyllur</span></span><span class="l-en" lang="en"><span class="mock" title="Shembull / Example">Sunday: closed</span></span></p></div>
+<div><h4><span class="l-sq">ADRESA</span><span class="l-en" lang="en">LOCATION</span></h4><p><a href="https://www.google.com/maps/search/?api=1&query=Bonamia+Gjilan" target="_blank" rel="noopener"><span class="l-sq">Tek Bonamia, Gjilan, Kosovë</span><span class="l-en" lang="en">By Bonamia, Gjilan, Kosovo</span></a></p><p><a href="https://instagram.com/rion.korqa" target="_blank" rel="noopener">@rion.korqa</a></p></div>
+<div><h4><span class="l-sq">LIDHJE</span><span class="l-en" lang="en">LINKS</span></h4><ul><li><a href="#rreth"><span class="l-sq">Rreth nesh</span><span class="l-en" lang="en">About</span></a></li><li><a href="#sherbimet"><span class="l-sq">Shërbimet dhe çmimet</span><span class="l-en" lang="en">Services &amp; pricing</span></a></li><li><a href="#jeta"><span class="l-sq">Jeta te Rion</span><span class="l-en" lang="en">Life at Rion</span></a></li><li><a href="#vleresimet"><span class="l-sq">Vlerësimet</span><span class="l-en" lang="en">Reviews</span></a></li><li><a href="#pyetje"><span class="l-sq">Pyetje</span><span class="l-en" lang="en">FAQ</span></a></li></ul></div></div>
+<div class="wrap fb"><span>© 2026 Rion Barbershop</span><span><span class="l-sq">Demo nga Olt Bajrami. Fotot janë ilustruese (Unsplash).</span><span class="l-en" lang="en">Demo by Olt Bajrami. Photos are illustrative (Unsplash).</span></span></div></footer>
+
+<dialog class="bk"><div class="bkh"><h3><span class="l-sq">Rezervo karrigen</span><span class="l-en" lang="en">Book your chair</span></h3><button type="button" class="x" aria-label="Mbyll / Close">×</button></div>
+<form class="bf" novalidate><label><span class="lab"><span class="l-sq">SHËRBIMI</span><span class="l-en" lang="en">SERVICE</span></span><select name="Sherbimi"><option value="Signature Haircut &amp; Fade">Signature Haircut &amp; Fade</option><option value="Skin Fade &amp; Razor Line-Up">Skin Fade &amp; Razor Line-Up</option><option value="Line-Up / Edge Up">Line-Up / Edge Up</option><option value="Beard Trim &amp; Straight Razor Edge">Beard Trim &amp; Straight Razor Edge</option><option value="Haircut &amp; Sculpted Beard">Haircut &amp; Sculpted Beard</option><option value="Haircut, Beard + Hot Towel Shave">Haircut, Beard + Hot Towel Shave</option></select></label>
+<div><span class="lab"><span class="l-sq">DITA</span><span class="l-en" lang="en">DAY</span></span><div class="days"></div></div><div><span class="lab"><span class="l-sq">ORA</span><span class="l-en" lang="en">TIME</span></span><div class="slots"></div></div>
+<div class="two"><label><span class="lab"><span class="l-sq">EMRI</span><span class="l-en" lang="en">NAME</span></span><input name="Emri" autocomplete="name"></label><label><span class="lab"><span class="l-sq">TEL. OSE @IG</span><span class="l-en" lang="en">PHONE OR @IG</span></span><input name="Kontakti" autocomplete="tel"></label></div>
+<p class="err" aria-live="polite"></p><button class="btn btn-primary" type="submit"><span class="l-sq">Përgatit rezervimin</span><span class="l-en" lang="en">Prepare my booking</span></button>
+<p style="font-size:.78rem;color:var(--muted)"><span class="l-sq">Oraret e zëna janë shembuj.</span><span class="l-en" lang="en">Booked slots are examples.</span></p></form>
+<div class="sum" aria-live="polite"><svg class="ok" viewBox="0 0 64 64" aria-hidden="true"><circle pathLength="1" cx="32" cy="32" r="29"/><path pathLength="1" d="M20 33l8 8 16-18"/></svg><div class="sumc"><div class="th">RION <span>BARBERSHOP</span></div><dl><dt><span class="l-sq">Shërbimi</span><span class="l-en" lang="en">Service</span></dt><dd data-f="s"></dd><dt><span class="l-sq">Kur</span><span class="l-en" lang="en">When</span></dt><dd data-f="d"></dd><dt><span class="l-sq">Emri</span><span class="l-en" lang="en">Name</span></dt><dd data-f="n"></dd><dt><span class="l-sq">Kontakti</span><span class="l-en" lang="en">Contact</span></dt><dd data-f="c"></dd></dl></div>
+<div class="acts"><a class="btn btn-primary" href="https://ig.me/m/rion.korqa" target="_blank" rel="noopener" data-ig><span class="l-sq">Dërgo kërkesën në Instagram (@rion.korqa)</span><span class="l-en" lang="en">Send request via Instagram (@rion.korqa)</span></a><button type="button" class="btn btn-line" data-copy><span class="l-sq">Kopjo mesazhin</span><span class="l-en" lang="en">Copy the message</span></button></div>
+<p class="note"><span class="l-sq">Mesazhi kopjohet dhe hapet biseda me @rion.korqa. Ngjiteni dhe dërgojeni.</span><span class="l-en" lang="en">The message is copied and a chat with @rion.korqa opens. Paste it and send.</span></p></div></dialog>
+
+<dialog class="lb"><button type="button" class="x" aria-label="Mbyll / Close">×</button><figure><img src="" alt=""><button type="button" class="lbn prev" aria-label="Para">‹</button><button type="button" class="lbn next" aria-label="Pas">›</button><figcaption></figcaption></figure></dialog>
+<div class="mbar"><a class="btn btn-primary" href="#" data-book=""><span class="l-sq">Rezervo online</span><span class="l-en" lang="en">Book online</span></a><a class="btn btn-line" href="https://instagram.com/rion.korqa" target="_blank" rel="noopener">@rion.korqa</a></div>
+<script>
+(function(){function fix(el,sel){var mn=el.min!==''?+el.min:1;if(el.value===''||isNaN(+el.value)||+el.value<mn){el.value=mn;if(sel)try{el.select()}catch(e){}return true}}
+document.addEventListener('input',function(e){var t=e.target;if(t.matches&&t.matches('input[type=number]'))fix(t,true)},true);
+document.addEventListener('blur',function(e){var t=e.target;if(t.matches&&t.matches('input[type=number]')&&fix(t)){t.dispatchEvent(new Event('input',{bubbles:true}));t.dispatchEvent(new Event('change',{bubbles:true}))}},true)})();
+
+(function(){
+  var root=document.documentElement;
+  function setLang(l){root.setAttribute('data-lang',l);root.lang=l;
+    document.querySelectorAll('.lang button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.l===l)});
+    document.querySelectorAll('[data-sq][data-en]').forEach(function(o){o.textContent=o.dataset[l]});
+    document.querySelectorAll('[data-ph-en]').forEach(function(o){o.placeholder=o.dataset[l==='en'?'phEn':'phSq']});
+    try{localStorage.setItem('lang',l)}catch(e){}}
+  document.querySelectorAll('.lang button').forEach(function(b){b.addEventListener('click',function(){setLang(b.dataset.l)})});
+  if(document.querySelector('.lang')){var s=null;try{s=localStorage.getItem('lang')}catch(e){}setLang(s||'sq')}
+  // filter chips
+  document.querySelectorAll('[data-filter-group]').forEach(function(g){
+    var items=document.querySelectorAll(g.dataset.filterGroup+' [data-cat]');
+    g.querySelectorAll('.chip').forEach(function(c){c.addEventListener('click',function(){
+      g.querySelectorAll('.chip').forEach(function(x){x.setAttribute('aria-pressed',x===c)});
+      items.forEach(function(it){it.classList.toggle('hide',c.dataset.f!=='all'&&it.dataset.cat.split(' ').indexOf(c.dataset.f)<0)});
+    })});
+  });
+  // forms that compose a WhatsApp message
+  document.querySelectorAll('form[data-wa]').forEach(function(f){f.addEventListener('submit',function(e){
+    e.preventDefault();
+    if(!f.dataset.wa){var n=f.querySelector('.note');if(n){n.textContent='Demo: këtu lidhet numri i WhatsApp-it të klinikës.';n.style.color='var(--accent)'}return}
+    var lines=[f.dataset.title||''];
+    f.querySelectorAll('[name]').forEach(function(el){if(el.type==='radio'&&!el.checked)return;
+      var v=el.value;if(el.tagName==='SELECT'){var o=el.options[el.selectedIndex];if(o&&o.dataset.sq)v=o.dataset.sq}
+      if(v){var lab=el.dataset.label||el.name;lines.push(lab+': '+v)}});
+    window.open('https://wa.me/'+f.dataset.wa+'?text='+encodeURIComponent(lines.join('\n')),'_blank','noopener');
+  })});
+})();
+window.tn=function(el,v,s,d){if(window.tweenNum)tweenNum(el,v,s,d);else el.textContent=v+(s||'')};
+
+(function(){
+var D=document,H=D.documentElement,RM=matchMedia('(prefers-reduced-motion: reduce)').matches,en=function(){return H.dataset.lang==='en'};
+H.classList.add('js');
+var rv=[].slice.call(D.querySelectorAll('.rv'));rv.forEach(function(e){var i=[].filter.call(e.parentElement.children,function(c){return c.classList.contains('rv')}).indexOf(e);e.style.setProperty('--d',Math.max(0,i)*90+'ms')});
+if(RM||!('IntersectionObserver' in window))rv.forEach(function(e){e.classList.add('in')});
+else{var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.12});rv.forEach(function(e){io.observe(e)})}
+// mobile drawer
+var mn=D.querySelector('.mnav');function mnav(on){mn.classList.toggle('on',on);mn.setAttribute('aria-hidden',!on);D.body.style.overflow=on?'hidden':''}
+D.querySelector('.burger').addEventListener('click',function(){mnav(true)});mn.querySelector('.x').addEventListener('click',function(){mnav(false)});
+mn.addEventListener('click',function(e){if(e.target===mn||e.target.closest('nav a'))mnav(false)});
+// reels counter + arrows
+var rl=D.querySelector('.reels'),cards=[].slice.call(rl.children),cnt=D.querySelector('.count b');
+function upd(){var w=cards[0].getBoundingClientRect().width+16,i=Math.min(cards.length-1,Math.round(rl.scrollLeft/w));cnt.textContent=String(i+1).padStart(2,'0')}
+rl.addEventListener('scroll',upd,{passive:true});
+D.querySelectorAll('.arr').forEach(function(a){a.addEventListener('click',function(){rl.scrollBy({left:(+a.dataset.d)*(cards[0].getBoundingClientRect().width+16),behavior:RM?'auto':'smooth'})})});
+// service tabs
+var tabs=[].slice.call(D.querySelectorAll('.tabs button')),rows=[].slice.call(D.querySelectorAll('.srow'));
+tabs.forEach(function(t){t.addEventListener('click',function(){tabs.forEach(function(x){x.setAttribute('aria-selected',x===t)});rows.forEach(function(r){var on=r.dataset.cat===t.dataset.c;r.hidden=!on;if(on){r.style.animation='none';void r.offsetWidth;r.style.animation=''}})})});
+// gallery filter + lightbox
+var gb=[].slice.call(D.querySelectorAll('.grid button')),lb=D.querySelector('.lb'),li=lb.querySelector('img'),lc=lb.querySelector('figcaption'),cur=0;
+D.querySelectorAll('.chips button').forEach(function(c){c.addEventListener('click',function(){D.querySelectorAll('.chips button').forEach(function(x){x.setAttribute('aria-pressed',x===c)});gb.forEach(function(b){b.hidden=c.dataset.f!=='all'&&b.dataset.f!==c.dataset.f})})});
+function vis(){return gb.filter(function(b){return !b.hidden})}
+function show(b){cur=vis().indexOf(b);li.src=b.dataset.big;li.alt=b.querySelector('img').alt;lc.textContent=b.querySelector('.gt').textContent}
+gb.forEach(function(b){b.addEventListener('click',function(){show(b);lb.showModal()})});
+function step(d){var v=vis();cur=(cur+d+v.length)%v.length;show(v[cur])}
+lb.querySelector('.prev').addEventListener('click',function(){step(-1)});lb.querySelector('.next').addEventListener('click',function(){step(1)});
+lb.querySelector('.x').addEventListener('click',function(){lb.close()});lb.addEventListener('click',function(e){if(e.target===lb)lb.close()});
+lb.addEventListener('keydown',function(e){if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1)});
+// faq accordion with smooth height
+D.querySelectorAll('.faq details').forEach(function(d){var s=d.querySelector('summary');s.addEventListener('click',function(e){e.preventDefault();
+ if(d.open){d.classList.remove('op');setTimeout(function(){d.open=false},RM?0:450)}else{d.open=true;requestAnimationFrame(function(){d.classList.add('op')})}})});
+// booking
+var dlg=D.querySelector('.bk'),f=dlg.querySelector('form'),sum=dlg.querySelector('.sum'),sel=f.querySelector('select'),daysEl=f.querySelector('.days'),slotsEl=f.querySelector('.slots'),err=f.querySelector('.err'),day=0,slot='';
+function now(){return new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/Belgrade'}))}
+function seed(n){var x=Math.sin(n*99.13)*43758.5;return x-Math.floor(x)}
+var DS=['Die','Hën','Mar','Mër','Enj','Pre','Sht'],DE=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],DSL=['e diel','e hënë','e martë','e mërkurë','e enjte','e premte','e shtunë'],DEL=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+function dateOf(i){var d=now();d.setDate(d.getDate()+i);return d}
+function renderDays(){daysEl.innerHTML='';for(var i=0;i<7;i++){var d=dateOf(i),b=D.createElement('button');b.type='button';b.setAttribute('aria-pressed',i===day);
+ b.innerHTML='<span>'+(i===0?(en()?'Today':'Sot'):i===1?(en()?'Tmrw':'Nesër'):(en()?DE:DS)[d.getDay()])+'</span><b>'+d.getDate()+'</b>';
+ (function(i){b.addEventListener('click',function(){day=i;slot='';renderDays();renderSlots()})})(i);daysEl.appendChild(b)}}
+function renderSlots(){slotsEl.innerHTML='';var n=now(),mins=n.getHours()*60+n.getMinutes(),d=dateOf(day),key=d.getFullYear()*400+d.getMonth()*32+d.getDate(),any=false;
+ for(var m=9*60;m<=19*60+30;m+=30){var t=String(m/60|0).padStart(2,'0')+':'+(m%60?'30':'00'),b=D.createElement('button');b.type='button';b.textContent=t;
+  b.disabled=seed(key+m)<.28||(day===0&&m<=mins+20);b.setAttribute('aria-pressed',t===slot);if(b.disabled&&t===slot)slot='';if(!b.disabled)any=true;
+  (function(t){b.addEventListener('click',function(){slot=t;err.textContent='';slotsEl.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x.textContent===t)})})})(t);slotsEl.appendChild(b)}
+ if(!any&&day===0){day=1;renderDays();renderSlots()}}
+function open(svc){if(svc){for(var i=0;i<sel.options.length;i++)if(sel.options[i].value===svc)sel.selectedIndex=i}f.hidden=false;sum.classList.remove('on');err.textContent='';renderDays();renderSlots();mnav(false);dlg.showModal()}
+D.addEventListener('click',function(e){var b=e.target.closest('[data-book]');if(!b)return;e.preventDefault();open(b.dataset.book)});
+dlg.querySelector('.x').addEventListener('click',function(){dlg.close()});dlg.addEventListener('click',function(e){if(e.target===dlg)dlg.close()});
+var msg='';
+f.addEventListener('submit',function(e){e.preventDefault();var name=f.Emri.value.trim(),ct=f.Kontakti.value.trim();
+ if(!slot){err.textContent=en()?'Pick a time.':'Zgjidhni një orë.';return}
+ if(!name||!ct){err.textContent=en()?'Add your name and a phone number or @handle.':'Shkruani emrin dhe një numër ose @instagram.';return}
+ var d=dateOf(day),ds=(en()?DEL:DSL)[d.getDay()]+' '+d.getDate()+'.'+(d.getMonth()+1),sv=sel.value,c=sum.querySelector('.sumc');
+ c.querySelector('[data-f=s]').textContent=sv;c.querySelector('[data-f=d]').textContent=ds+', '+slot;c.querySelector('[data-f=n]').textContent=name;c.querySelector('[data-f=c]').textContent=ct;
+ msg=en()?('Hi Rion Barbershop! I would like to book:\n'+sv+'\n'+ds+' at '+slot+'\nName: '+name+'\nContact: '+ct):('Përshëndetje Rion Barbershop! Dua të rezervoj:\n'+sv+'\n'+ds+' në '+slot+'\nEmri: '+name+'\nKontakti: '+ct);
+ f.hidden=true;sum.classList.add('on');dlg.scrollTop=0});
+function copy(t,cb){if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(t).then(cb,fb);else fb();
+ function fb(){var a=D.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';D.body.appendChild(a);a.select();try{D.execCommand('copy')}catch(e){}a.remove();cb()}}
+var cb=sum.querySelector('[data-copy]'),igb=sum.querySelector('[data-ig]');
+cb.addEventListener('click',function(){copy(msg,function(){var s=cb.querySelector(en()?'.l-en':'.l-sq'),o=s.textContent;s.textContent=en()?'Copied':'U kopjua';setTimeout(function(){s.textContent=o},1800)})});
+igb.addEventListener('click',function(e){e.preventDefault();var h=igb.href;copy(msg,function(){window.open(h,'_blank','noopener')})});
+D.querySelectorAll('.lang button').forEach(function(b){b.addEventListener('click',function(){setTimeout(function(){if(dlg.open){renderDays();renderSlots()}},0)})});
+})();
+
+(function(){
+  var RM=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  window.__rm=RM;
+  // tween a number inside an element, keeping any suffix text
+  window.tweenNum=function(el,to,suffix,dur){suffix=suffix||'';if(RM){el.textContent=to+suffix;return}
+    var src=el.dataset.prev!=null?el.dataset.prev:el.textContent;var from=parseFloat((src||'0').replace(/[^0-9.]/g,''))||0,t0=null;dur=dur||700;
+    function f(t){if(!t0)t0=t;var k=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-k,3);el.textContent=Math.round(from+(to-from)*e)+suffix;if(k<1)requestAnimationFrame(f)}
+    requestAnimationFrame(f);el.classList.remove('bump');void el.offsetWidth;el.classList.add('bump')};
+  if(RM||!('IntersectionObserver' in window))return;
+  // scroll reveals with a small stagger inside each group
+  var sel='section .head, section h2, .card, .car, .vcard, .fc, .pl, .svc, .job, .room, .dish, .offer, .pk, .mcat, .steps li, .plist li, .contact-list, .map, figure.ph, .tt, .sales, .dispatch, .airport, .std, .calc, .plan, .resv, .iftar, .why>div, .flow, table';
+  var els=[].slice.call(document.querySelectorAll(sel)).filter(function(e){return !e.closest('.hero')&&!e.closest('dialog')&&!e.classList.contains('rv')&&!e.closest('.reveal')});
+  els.forEach(function(e){var sib=e.parentElement?[].indexOf.call(e.parentElement.children,e):0;e.style.setProperty('--d',Math.min(sib,6)*70+'ms');e.classList.add('reveal')});
+  var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){var t=x.target;t.classList.add('shown');io.unobserve(t);setTimeout(function(){t.classList.remove('reveal','shown');t.style.removeProperty('--d')},1400)}})},{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+  els.forEach(function(e){io.observe(e)});
+  // count-ups: <b data-count="19.9" data-suffix="K">
+  var co=new IntersectionObserver(function(es){es.forEach(function(x){if(!x.isIntersecting)return;var el=x.target,to=parseFloat(el.dataset.count),dec=(el.dataset.count.split('.')[1]||'').length,suf=el.dataset.suffix||'',t0=null;
+    function f(t){if(!t0)t0=t;var k=Math.min(1,(t-t0)/1400),e=1-Math.pow(1-k,4);el.textContent=(to*e).toFixed(dec)+suf;if(k<1)requestAnimationFrame(f)}
+    el.textContent='0'+suf;requestAnimationFrame(f);co.unobserve(el)})},{threshold:.6});
+  document.querySelectorAll('[data-count]').forEach(function(e){co.observe(e)});
+})();
+</script>
+</body>
+</html>
