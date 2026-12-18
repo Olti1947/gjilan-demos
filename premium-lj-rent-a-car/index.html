@@ -155,7 +155,7 @@ dialog .x{float:right;background:none;border:0;font-size:1.5rem;cursor:pointer;c
 @media (prefers-reduced-motion:reduce){.hero>img{animation:none}}
 .fc.busy .ph img{filter:grayscale(1) brightness(.55)}.fc.busy .fb{opacity:.6}.fc.busy:hover{transform:none;border-color:var(--line)}
 .busy-tag{position:absolute;top:.75rem;left:.75rem;z-index:2;background:#18181B;color:var(--accent);border:1px solid var(--accent);font-size:.78rem;font-weight:600;padding:.3rem .7rem;border-radius:999px}
-.btn[disabled]{cursor:not-allowed;opacity:.55}
+.ph{min-height:1px}.fc .ph{background:linear-gradient(135deg,#202024,#2a2a2f)}.btn[disabled]{cursor:not-allowed;opacity:.55}
 :root{color-scheme:dark}.plan,.inq,dialog{color-scheme:dark}.qbar label,.dbar label{min-width:0}</style>
 </head>
 <body>
@@ -168,7 +168,7 @@ dialog .x{float:right;background:none;border:0;font-size:1.5rem;cursor:pointer;c
 <div class="cta"><button class="btn btn-primary" data-open><span class="l-sq">Rezervo tani</span><span class="l-en" lang="en">Book now</span></button><a class="btn btn-line" href="tel:+38349895055">049 895 055</a></div></div></section>
 <section style="padding-top:2rem"><div class="wrap"><div class="pls"><div class="pl"><span class="n">24/7</span><h3><span class="l-sq">Shërbim dhe asistencë</span><span class="l-en" lang="en">Service and assistance</span></h3><p><span class="l-sq">Jemi në telefon çdo orë, çdo ditë, edhe gjatë udhëtimit.</span><span class="l-en" lang="en">We answer the phone every hour of every day, even mid-trip.</span></p></div><div class="pl"><span class="n">01</span><h3><span class="l-sq">Komoditet</span><span class="l-en" lang="en">Comfort</span></h3><p><span class="l-sq">Vetura të pastra dhe të rehatshme, gati për nisje.</span><span class="l-en" lang="en">Clean, comfortable cars, ready to go.</span></p></div><div class="pl"><span class="n">02</span><h3><span class="l-sq">Siguri</span><span class="l-en" lang="en">Safety</span></h3><p><span class="mock" title="Shembull / Example"><span class="l-sq">Sigurim i plotë</span><span class="l-en" lang="en">Full insurance</span></span> <span class="l-sq">dhe kontroll teknik para çdo qiraje.</span><span class="l-en" lang="en">and a technical check before every rental.</span></p></div><div class="pl"><span class="n">03</span><h3><span class="l-sq">Besueshmëri</span><span class="l-en" lang="en">Reliability</span></h3><p><span class="l-sq">Çmime të qarta dhe marrëveshje pa surpriza.</span><span class="l-en" lang="en">Clear prices and no surprises.</span></p></div></div></div></section>
 <section id="flota" style="padding-top:0"><div class="wrap"><div class="head"><p class="eyebrow"><span class="l-sq">Flota</span><span class="l-en" lang="en">Fleet</span></p><h2><span class="l-sq">Zgjidhni veturën</span><span class="l-en" lang="en">Choose your car</span></h2></div>
-<div class="chips" data-filter-group="#fleet-grid"><button class="chip" data-f="all" aria-pressed="true"><span class="l-sq">Të gjitha</span><span class="l-en" lang="en">All</span></button><button class="chip" data-f="city" aria-pressed="false"><span class="l-sq">Qytet</span><span class="l-en" lang="en">City</span></button><button class="chip" data-f="sedan" aria-pressed="false">Sedan</button><button class="chip" data-f="suv" aria-pressed="false">SUV</button><button class="chip" data-f="premium" aria-pressed="false">Premium</button></div>
+<div class="chips" data-fleet><button class="chip" data-f="all" aria-pressed="true"><span class="l-sq">Të gjitha</span><span class="l-en" lang="en">All</span></button><button class="chip" data-f="city" aria-pressed="false"><span class="l-sq">Qytet</span><span class="l-en" lang="en">City</span></button><button class="chip" data-f="sedan" aria-pressed="false">Sedan</button><button class="chip" data-f="suv" aria-pressed="false">SUV</button><button class="chip" data-f="premium" aria-pressed="false">Premium</button></div>
 <div class="grid g3" id="fleet-grid"><article class="fc" data-cat="city"><figure class="ph " style="aspect-ratio:3/2"><img src="https://images.unsplash.com/photo-1767949374162-5cbb31071b8f?auto=format&fit=crop&w=900&q=75" alt="VW Polo R-Line" loading="eager" fetchpriority="high"><span class="tag"><span class="l-sq">Foto ilustruese</span><span class="l-en" lang="en">Illustrative photo</span></span></figure><div class="fb"><div class="top"><h3>VW Polo R-Line</h3><span class="pr"><span class="mock" title="Shembull / Example">30 €</span><small><span class="l-sq">/ditë</span><span class="l-en" lang="en">/day</span></small></span></div>
 <p><span class="l-sq">Hatchback sportiv, ideal për qytet.</span><span class="l-en" lang="en">A sporty hatchback, ideal for the city.</span></p><button class="btn btn-line btn-sm" data-open data-car="VW Polo R-Line"><span class="l-sq">Rezervo</span><span class="l-en" lang="en">Book</span></button></div></article><article class="fc" data-cat="city"><figure class="ph " style="aspect-ratio:3/2"><img src="https://images.unsplash.com/photo-1640168822478-3e59ab26add1?auto=format&fit=crop&w=900&q=75" alt="VW Golf 8" loading="lazy"><span class="tag"><span class="l-sq">Foto ilustruese</span><span class="l-en" lang="en">Illustrative photo</span></span></figure><div class="fb"><div class="top"><h3><span class="mock" title="Shembull / Example">VW Golf 8</span></h3><span class="pr"><span class="mock" title="Shembull / Example">35 €</span><small><span class="l-sq">/ditë</span><span class="l-en" lang="en">/day</span></small></span></div>
 <p><span class="l-sq">I rehatshëm për qytet dhe autostradë.</span><span class="l-en" lang="en">Comfortable in town and on the motorway.</span></p><button class="btn btn-line btn-sm" data-open data-car="VW Golf 8"><span class="l-sq">Rezervo</span><span class="l-en" lang="en">Book</span></button></div></article><article class="fc" data-cat="sedan"><figure class="ph " style="aspect-ratio:3/2"><img src="https://images.unsplash.com/photo-1761312834917-c2b5e1a85b22?auto=format&fit=crop&w=900&q=75" alt="Škoda Superb" loading="lazy"><span class="tag"><span class="l-sq">Foto ilustruese</span><span class="l-en" lang="en">Illustrative photo</span></span></figure><div class="fb"><div class="top"><h3><span class="mock" title="Shembull / Example">Škoda Superb</span></h3><span class="pr"><span class="mock" title="Shembull / Example">55 €</span><small><span class="l-sq">/ditë</span><span class="l-en" lang="en">/day</span></small></span></div>
@@ -250,13 +250,18 @@ d.querySelector('.x').addEventListener('click',function(){d.close()});})();
 })();
 
 (function(){document.querySelectorAll('.fc').forEach(function(c){c.addEventListener('mousemove',function(e){var r=c.getBoundingClientRect();c.style.setProperty('--mx',e.clientX-r.left+'px');c.style.setProperty('--my',e.clientY-r.top+'px')})})})();
-// Availability: read from a Google Sheet (columns: Vetura | Statusi | E lirë nga)
+// Fleet + availability come from a Google Sheet (sheet "Veturat").
+// Columns: Vetura | Kategoria | Çmimi | Përshkrimi (shqip) | Description (English) | Foto | Statusi | E lirë nga
+// If the sheet can't be read, the cars written in the HTML above stay as they are.
 (function(){
-  var SHEET_ID='1Jo_UwgGxN9GvD7SwJGLf-nAJ8W2UfgaKeZB-AucpS3g';
-  if(!SHEET_ID||!window.fetch)return;
+  var SHEET_ID='1g59bI3CT-RyHcrMPjPcQzdqr7m12Fm_Kj_Ct9MJc030', TAB='Veturat';
+  var grid=document.getElementById('fleet-grid'),chips=document.querySelector('.chips[data-fleet]'),sel=document.getElementById('bkcar'),dlg=document.getElementById('bk');
   var MS=['janar','shkurt','mars','prill','maj','qershor','korrik','gusht','shtator','tetor','nëntor','dhjetor'],
-      ME=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+      ME=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],
+      CAT={qytet:'city',city:'city',sedan:'sedan',suv:'suv',premium:'premium',luks:'premium'};
   function norm(x){return (x||'').toLowerCase().replace(/\s+/g,' ').trim()}
+  function esc(x){return String(x==null?'':x).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+  function bi(sq,en){return '<span class="l-sq">'+sq+'</span><span class="l-en" lang="en">'+en+'</span>'}
   function csv(t){var rows=[],r=[],f='',q=false;for(var i=0;i<t.length;i++){var c=t[i];
     if(q){if(c=='"'){if(t[i+1]=='"'){f+='"';i++}else q=false}else f+=c}
     else if(c=='"')q=true;else if(c==','){r.push(f);f=''}else if(c=='\n'){r.push(f);rows.push(r);r=[];f=''}else if(c!='\r')f+=c}
@@ -266,24 +271,49 @@ d.querySelector('.x').addEventListener('click',function(){d.close()});})();
     if(m=v.match(/^(\d{1,2})\.(\d{1,2})\.(\d{4})/))return new Date(+m[3],m[2]-1,+m[1]);
     if(m=v.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/))return new Date(+m[3],m[1]-1,+m[2]);
     return null}
-  function busy(st){st=norm(st);return /zën|zene|occup|busy|rented|^x$|^po$|^jo$/.test(st)&&!/lir|free|avail/.test(st)}
-  fetch('https://docs.google.com/spreadsheets/d/'+SHEET_ID+'/gviz/tq?tqx=out:csv&headers=1',{cache:'no-store'})
+  function isBusy(st){st=norm(st);return /zën|zene|occup|busy|rented/.test(st)}
+  // Google Drive share link -> image address; any other https link is used as is
+  function img(u){u=(u||'').trim();var m=u.match(/\/d\/([\w-]{20,})/)||u.match(/[?&]id=([\w-]{20,})/);
+    if(m)return{src:'https://lh3.googleusercontent.com/d/'+m[1]+'=w1200',alt:'https://drive.google.com/thumbnail?id='+m[1]+'&sz=w1200'};
+    return /^https?:\/\//.test(u)?{src:u}:null}
+
+  function bindCard(card){
+    card.addEventListener('mousemove',function(e){var r=card.getBoundingClientRect();card.style.setProperty('--mx',e.clientX-r.left+'px');card.style.setProperty('--my',e.clientY-r.top+'px')});
+    var b=card.querySelector('[data-open]');if(b)b.addEventListener('click',function(){if(b.disabled)return;sel.value=b.dataset.car;dlg.showModal()});
+    var im=card.querySelector('img[data-alt]');if(im)im.addEventListener('error',function f(){if(im.dataset.alt){im.src=im.dataset.alt;im.dataset.alt=''}else{im.removeEventListener('error',f);im.style.display='none'}});
+  }
+  // category filter
+  function filter(f){[].forEach.call(grid.children,function(it){it.classList.toggle('hide',f!=='all'&&it.dataset.cat!==f)});
+    chips.querySelectorAll('.chip').forEach(function(x){x.setAttribute('aria-pressed',x.dataset.f===f)})}
+  chips.querySelectorAll('.chip').forEach(function(c){c.addEventListener('click',function(){filter(c.dataset.f)})});
+
+  fetch('https://docs.google.com/spreadsheets/d/'+SHEET_ID+'/gviz/tq?tqx=out:csv&headers=1&sheet='+encodeURIComponent(TAB),{cache:'no-store'})
   .then(function(r){return r.ok?r.text():''}).then(function(t){
     if(!t||t.trim().charAt(0)=='<')return;
-    var today=new Date();today.setHours(0,0,0,0);var map={};
-    csv(t).forEach(function(row){if(!row[0])return;var d=date(row[2]);
-      if(busy(row[1])&&!(d&&d<=today))map[norm(row[0])]={until:d}});
-    document.querySelectorAll('.fc').forEach(function(card){
-      var b=card.querySelector('[data-car]');if(!b)return;var info=map[norm(b.dataset.car)];
-      var old=card.querySelector('.busy-tag');if(old)old.remove();
-      card.classList.toggle('busy',!!info);b.disabled=!!info;
-      if(!info)return;var tag=document.createElement('span');tag.className='busy-tag';
-      tag.innerHTML=info.until?'<span class="l-sq">E lirë nga '+info.until.getDate()+' '+MS[info.until.getMonth()]+'</span><span class="l-en" lang="en">Available from '+info.until.getDate()+' '+ME[info.until.getMonth()]+'</span>'
-        :'<span class="l-sq">E zënë</span><span class="l-en" lang="en">Occupied</span>';
-      card.querySelector('.ph').appendChild(tag)});
-    var sel=document.getElementById('bkcar');
-    if(sel){[].forEach.call(sel.options,function(o){o.disabled=!!map[norm(o.value)]});
-      if(sel.selectedOptions[0]&&sel.selectedOptions[0].disabled){var f=[].find.call(sel.options,function(o){return !o.disabled});if(f)sel.value=f.value}}
+    var rows=csv(t),h=(rows.shift()||[]).map(norm);
+    function col(re,d){for(var i=0;i<h.length;i++)if(re.test(h[i]))return i;return d}
+    var C={name:col(/^vetur|^car/,0),cat:col(/kategor|categ/,1),price:col(/çmim|cmim|price/,2),sq:col(/përshkrim|pershkrim/,3),en:col(/descr|english/,4),
+           photo:col(/foto|photo/,5),status:col(/status/,6),until:col(/lirë nga|lire nga|from/,7)};
+    var today=new Date();today.setHours(0,0,0,0);
+    var cars=rows.map(function(r){return{name:(r[C.name]||'').trim(),cat:CAT[norm(r[C.cat])]||'other',price:(r[C.price]||'').replace(/[^\d.,]/g,''),
+      sq:(r[C.sq]||'').trim(),en:(r[C.en]||r[C.sq]||'').trim(),photo:img(r[C.photo]),busy:isBusy(r[C.status]),until:date(r[C.until])}})
+      .filter(function(c){return c.name});
+    if(!cars.length)return;
+    cars.forEach(function(c){if(c.busy&&c.until&&c.until<=today)c.busy=false});
+    grid.innerHTML=cars.map(function(c){var n=esc(c.name);
+      return '<article class="fc'+(c.busy?' busy':'')+'" data-cat="'+c.cat+'"><figure class="ph" style="aspect-ratio:3/2">'
+        +(c.photo?'<img src="'+esc(c.photo.src)+'"'+(c.photo.alt?' data-alt="'+esc(c.photo.alt)+'"':' data-alt=""')+' alt="'+n+'" loading="lazy">':'')
+        +(c.busy?'<span class="busy-tag">'+(c.until?bi('E lirë nga '+c.until.getDate()+' '+MS[c.until.getMonth()],'Available from '+c.until.getDate()+' '+ME[c.until.getMonth()]):bi('E zënë','Occupied'))+'</span>':'')
+        +'</figure><div class="fb"><div class="top"><h3>'+n+'</h3>'
+        +(c.price?'<span class="pr">'+esc(c.price)+' €<small>'+bi('/ditë','/day')+'</small></span>':'')+'</div>'
+        +'<p>'+bi(esc(c.sq),esc(c.en))+'</p><button class="btn btn-line btn-sm" data-open data-car="'+n+'"'+(c.busy?' disabled':'')+'>'+bi('Rezervo','Book')+'</button></div></article>'}).join('');
+    [].forEach.call(grid.children,bindCard);
+    sel.innerHTML=cars.map(function(c){return '<option'+(c.busy?' disabled':'')+'>'+esc(c.name)+'</option>'}).join('');
+    var first=[].find.call(sel.options,function(o){return !o.disabled});if(first)sel.value=first.value;
+    // only show filter buttons for categories that have cars
+    var have={};cars.forEach(function(c){have[c.cat]=1});
+    chips.querySelectorAll('.chip').forEach(function(x){x.hidden=x.dataset.f!=='all'&&!have[x.dataset.f]});
+    filter('all');
   }).catch(function(){});
 })();
 </script>
