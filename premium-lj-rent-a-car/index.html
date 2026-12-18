@@ -101,7 +101,7 @@ footer.foot .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:
   .contact-list li{grid-template-columns:6rem 1fr}
 }
 
-:root{--bg:#18181B;--surface:#202024;--ink:#F4F4F5;--muted:#A1A1AA;--accent:#2563EB;--on-accent:#fff;--line:rgba(255,255,255,.08);--line-strong:rgba(255,255,255,.18);
+:root{--bg:#18181B;--surface:#202024;--ink:#F4F4F5;--muted:#A1A1AA;--accent:#D4AF37;--on-accent:#18181B;--line:rgba(255,255,255,.08);--line-strong:rgba(255,255,255,.18);
 --display:'Sora';--body:'Sora';--dw:700;--h-ls:-.03em;--radius:10px;--demo-bg:#0f0f11;--field:#202024}
 body{font-size:1rem}
 .hero{position:relative;min-height:max(660px,90vh);display:flex;align-items:center;overflow:hidden;isolation:isolate}
@@ -124,7 +124,7 @@ body{font-size:1rem}
 .pr{font-weight:700;font-size:1.3rem}.pr small{font-size:.75rem;color:var(--muted);font-weight:400}
 .dispatch{background:var(--accent);border-radius:20px;padding:clamp(2rem,5vw,3.5rem);display:grid;grid-template-columns:1.3fr 1fr;gap:2rem;align-items:center}
 .dispatch a.num{font-size:clamp(2.2rem,5vw,3.8rem);font-weight:700;letter-spacing:-.03em;text-decoration:none;display:block}
-.dispatch .btn-line{color:#fff}
+.dispatch{color:#18181B}.dispatch .btn-line{color:#18181B}
 .dispatch .soc{display:flex;gap:1.25rem;margin-top:1.25rem;font-size:.95rem}
 dialog{margin:auto;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);border-radius:16px;padding:1.75rem;width:min(460px,92vw)}
 dialog::backdrop{background:rgba(0,0,0,.6);backdrop-filter:blur(3px)}
@@ -147,10 +147,10 @@ dialog .x{float:right;background:none;border:0;font-size:1.5rem;cursor:pointer;c
 .hero>img{animation:reveal 1.4s cubic-bezier(.7,0,.2,1) both}
 @keyframes reveal{from{clip-path:polygon(100% 0,100% 0,100% 100%,100% 100%)}to{clip-path:polygon(14% 0,100% 0,100% 100%,0 100%)}}
 .fc{position:relative}
-.fc::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(380px circle at var(--mx,50%) var(--my,50%),rgba(37,99,235,.28),transparent 45%);z-index:1}
+.fc::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(380px circle at var(--mx,50%) var(--my,50%),rgba(212,175,55,.28),transparent 45%);z-index:1}
 .fc:hover::before{opacity:1}
 .pl .n{display:inline-block}
-.pl:hover{background:linear-gradient(180deg,rgba(37,99,235,.08),transparent)}
+.pl:hover{background:linear-gradient(180deg,rgba(212,175,55,.08),transparent)}
 @media(max-width:860px){.hero>img{animation:none}}
 @media (prefers-reduced-motion:reduce){.hero>img{animation:none}}
 :root{color-scheme:dark}.plan,.inq,dialog{color-scheme:dark}.qbar label,.dbar label{min-width:0}</style>
@@ -172,7 +172,7 @@ dialog .x{float:right;background:none;border:0;font-size:1.5rem;cursor:pointer;c
 <section id="24-7" style="padding-top:0"><div class="wrap"><div class="dispatch">
 <div><p style="opacity:.85"><span class="l-sq">Linja 24/7 për rezervime dhe asistencë</span><span class="l-en" lang="en">24/7 line for bookings and assistance</span></p><a class="num" href="tel:+38349895055">+383 49 895 055</a>
 <div class="soc"><a href="https://www.instagram.com/rentacar_premiumlj/">Instagram @rentacar_premiumlj</a><a href="https://www.tiktok.com/@rentacar_premiumlj">TikTok</a></div></div>
-<div style="display:flex;gap:.75rem;flex-wrap:wrap;justify-content:flex-end"><a class="btn btn-line" href="https://wa.me/38349895055">WhatsApp</a><a class="btn" style="background:#fff;color:#18181B" href="tel:+38349895055"><span class="l-sq">Telefononi</span><span class="l-en" lang="en">Call</span></a></div>
+<div style="display:flex;gap:.75rem;flex-wrap:wrap;justify-content:flex-end"><a class="btn btn-line" href="https://wa.me/38349895055">WhatsApp</a><a class="btn" style="background:#18181B;color:#D4AF37" href="tel:+38349895055"><span class="l-sq">Telefononi</span><span class="l-en" lang="en">Call</span></a></div>
 </div></div></section>
 <dialog id="bk"><button class="x" aria-label="Mbyll">×</button><h3 style="margin-bottom:1.25rem"><span class="l-sq">Rezervo veturën</span><span class="l-en" lang="en">Book the car</span></h3>
 <form class="form" data-wa="38349895055" data-title="Rezervim – Premium LJ Rent a Car">
