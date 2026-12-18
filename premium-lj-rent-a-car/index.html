@@ -267,11 +267,11 @@ d.querySelector('.x').addEventListener('click',function(){d.close()});})();
     if(m=v.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/))return new Date(+m[3],m[1]-1,+m[2]);
     return null}
   function busy(st){st=norm(st);return /zën|zene|occup|busy|rented|^x$|^po$|^jo$/.test(st)&&!/lir|free|avail/.test(st)}
-  fetch('https://docs.google.com/spreadsheets/d/'+SHEET_ID+'/gviz/tq?tqx=out:csv',{cache:'no-store'})
+  fetch('https://docs.google.com/spreadsheets/d/'+SHEET_ID+'/gviz/tq?tqx=out:csv&headers=1',{cache:'no-store'})
   .then(function(r){return r.ok?r.text():''}).then(function(t){
     if(!t||t.trim().charAt(0)=='<')return;
     var today=new Date();today.setHours(0,0,0,0);var map={};
-    csv(t).slice(1).forEach(function(row){if(!row[0])return;var d=date(row[2]);
+    csv(t).forEach(function(row){if(!row[0])return;var d=date(row[2]);
       if(busy(row[1])&&!(d&&d<=today))map[norm(row[0])]={until:d}});
     document.querySelectorAll('.fc').forEach(function(card){
       var b=card.querySelector('[data-car]');if(!b)return;var info=map[norm(b.dataset.car)];
