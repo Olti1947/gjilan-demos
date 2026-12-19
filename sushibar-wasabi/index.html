@@ -352,6 +352,11 @@ section{padding:clamp(4.5rem,9vw,7.5rem) 0}
 .cart.on>aside{transform:none}
 .ch{display:flex;align-items:center;justify-content:space-between;padding:1rem 1.2rem;border-bottom:1px solid var(--line)}
 .ch h3{font-size:1.4rem}
+.chr{display:flex;align-items:center;gap:.5rem}
+.clr{white-space:nowrap;display:inline-flex;align-items:center;gap:.35rem;font:inherit;font-size:.85rem;font-weight:600;padding:.45rem .8rem;border-radius:99px;border:1px solid var(--line);background:none;color:#555;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.clr:hover{border-color:var(--red);color:var(--red2)}
+.clr.arm{background:var(--red);border-color:var(--red);color:#fff}
+.clr[hidden]{display:none}
 .ch .x{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:none;font-size:1.3rem;cursor:pointer}
 .cb{flex:1;overflow:auto;padding:1rem 1.2rem;display:grid;gap:.2rem;align-content:start}
 .cl{display:grid;grid-template-columns:1fr auto;gap:.3rem .8rem;padding:.75rem 0;border-bottom:1px dashed var(--line)}
@@ -494,7 +499,7 @@ section{padding:clamp(4.5rem,9vw,7.5rem) 0}
 <div><h4><span class="l-sq">Kontakti</span><span class="l-en" lang="en">Contact</span></h4><ul><li><a href="tel:+38346250872">(+383) 46 250 872</a></li><li><span class="l-sq">Rruga Abdullah Tahiri nr. 109, Gjilan</span><span class="l-en" lang="en">109 Abdullah Tahiri St, Gjilan</span></li><li><a href="https://www.instagram.com/sushibar.wasabi/" target="_blank" rel="noopener">Instagram</a></li></ul></div></div>
 <div class="wrap fb"><span>© 2026 Sushi Bar Wasabi</span><span><span class="l-sq">Demo nga Olt Bajrami. Fotot: Unsplash dhe sushibar-wasabi.com.</span><span class="l-en" lang="en">Demo by Olt Bajrami. Photos: Unsplash and sushibar-wasabi.com.</span></span></div></footer>
 
-<div class="cart" aria-hidden="true"><aside role="dialog" aria-label="Shporta / Cart"><div class="ch"><h3><span class="l-sq">Porosia jote</span><span class="l-en" lang="en">Your order</span></h3><button type="button" class="x" aria-label="Mbyll / Close">×</button></div>
+<div class="cart" aria-hidden="true"><aside role="dialog" aria-label="Shporta / Cart"><div class="ch"><h3><span class="l-sq">Porosia jote</span><span class="l-en" lang="en">Your order</span></h3><div class="chr"><button type="button" class="clr" hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg><span class="clt"></span></button><button type="button" class="x" aria-label="Mbyll / Close">×</button></div></div>
 <div class="cb"></div>
 <div class="cf"><div class="seg" role="group"><button type="button" data-m="delivery"><span class="l-sq">Dërgesë</span><span class="l-en" lang="en">Delivery</span></button><button type="button" data-m="pickup"><span class="l-sq">E marr vetë</span><span class="l-en" lang="en">Pick-up</span></button></div>
 <div class="bar"><i></i></div><p class="dv"></p>
@@ -599,7 +604,12 @@ D.addEventListener('click',function(e){var b=e.target.closest('.qty button');if(
 // featured rail arrows
 var rail=D.querySelector('.rail');D.querySelectorAll('.railnav button').forEach(function(b){b.addEventListener('click',function(){rail.scrollBy({left:(+b.dataset.d)*320,behavior:RM?'auto':'smooth'})})});
 // ---- cart drawer ----
-var loc=null,locBusy=false;
+var loc=null,locBusy=false,clrB=D.querySelector('.clr'),clrT=null;
+function clrLabel(){clrB.querySelector('.clt').textContent=clrB.classList.contains('arm')?T('Po, pastroje','Yes, clear'):T('Pastro','Clear')}
+function disarm(){clearTimeout(clrT);clrB.classList.remove('arm');clrLabel()}
+clrB.addEventListener('click',function(){
+ if(!clrB.classList.contains('arm')){clrB.classList.add('arm');clrLabel();clrT=setTimeout(disarm,3000);return}
+ disarm();cart={};save();sync();var e=D.querySelector('.cerr');if(e)e.textContent='';});
 var cw=D.querySelector('.cart'),cb=cw.querySelector('.cb'),totE=cw.querySelector('.tot .num'),dv=cw.querySelector('.dv'),bar=cw.querySelector('.bar i'),seg=[].slice.call(cw.querySelectorAll('.seg button')),addrE=cw.querySelector('[name=adresa]'),err=cw.querySelector('.cerr');
 function openC(o){cw.classList.toggle('on',o);cw.setAttribute('aria-hidden',!o);D.body.style.overflow=o?'hidden':'';if(o)cw.querySelector('.x').focus()}
 D.querySelectorAll('[data-cart]').forEach(function(b){b.addEventListener('click',function(e){e.preventDefault();openC(true)})});
@@ -607,6 +617,7 @@ cw.addEventListener('click',function(e){if(e.target===cw)openC(false)});cw.query
 D.addEventListener('keydown',function(e){if(e.key==='Escape'&&cw.classList.contains('on'))openC(false)});
 seg.forEach(function(b){b.addEventListener('click',function(){mode=b.dataset.m;save();sync()})});
 function sync(){var n=count(),t=total();
+ clrB.hidden=!n;if(!n)disarm();
  D.querySelectorAll('.cartb .cnt').forEach(function(c){c.textContent=n});
  D.querySelectorAll('.mbar .ctot').forEach(function(c){c.textContent=n?eur(t):''});
  D.querySelectorAll('.qty').forEach(function(w){var k=cart[w.dataset.id]||0;w.classList.toggle('zero',!k);w.querySelector('span').textContent=k});
@@ -645,8 +656,8 @@ cw.querySelector('.send').addEventListener('click',function(){var f=cw.querySele
  if(miss.length){err.textContent=T('Plotëso emrin, telefonin'+(mode==='delivery'?' dhe adresën':'')+'.','Fill in your name, phone'+(mode==='delivery'?' and address':'')+'.');f.querySelector('[name='+miss[0]+']').focus();return}
  if(mode==='delivery'&&!loc){err.textContent=T('Ndaj vendndodhjen që korrieri të të gjejë.','Share your location so the courier can find you.');locB.classList.remove('bad');void locB.offsetWidth;locB.classList.add('bad');locB.scrollIntoView({block:'center'});if(!locBusy)getLoc();return}
  err.textContent='';W.open('https://wa.me/'+DATA.wa+'?text='+encodeURIComponent(orderText()),'_blank','noopener')});
-D.querySelectorAll('.lang button').forEach(function(b){b.addEventListener('click',function(){setTimeout(function(){render();sync();locUI()},0)})});
-locUI();
+D.querySelectorAll('.lang button').forEach(function(b){b.addEventListener('click',function(){setTimeout(function(){render();sync();locUI();clrLabel()},0)})});
+locUI();clrLabel();
 render();sync();
 })();
 
