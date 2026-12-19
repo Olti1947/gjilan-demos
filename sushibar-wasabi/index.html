@@ -640,8 +640,8 @@ function sync(){var n=count(),t=total();
  else{bar.parentElement.style.display='none';dv.textContent=T('E merr vetë te lokali, Rruga Abdullah Tahiri 109.','Pick it up at the bar, 109 Abdullah Tahiri St.')}}
 var locB=cw.querySelector('.locb'),locS=cw.querySelector('.locs');
 function locUI(msg,isErr){var t=locB.querySelector('.lt');
- if(locBusy){t.textContent=T('Duke gjetur vendndodhjen…','Finding your location…');locB.setAttribute('aria-busy','true')}
- else{locB.removeAttribute('aria-busy');t.textContent=loc?T('Vendndodhja u shtua ✓','Location added ✓'):T('Ndaj vendndodhjen (e detyrueshme)','Share your location (required)')}
+ if(locBusy){t.textContent=T('Duke gjetur lokacionin…','Finding your location…');locB.setAttribute('aria-busy','true')}
+ else{locB.removeAttribute('aria-busy');t.textContent=loc?T('Lokacioni u vendos ✓','Location set ✓'):T('Vendos lokacionin','Set your location')}
  locB.classList.toggle('ok',!!loc);
  if(msg!=null){locS.innerHTML=msg;locS.classList.toggle('err',!!isErr)}
  else if(loc){locS.classList.remove('err');locS.innerHTML=T('Saktësia ±','Accuracy ±')+Math.round(loc.acc)+' m · <a href="'+mapsUrl()+'" target="_blank" rel="noopener">'+T('Shiko në hartë','View on map')+'</a> · '+T('Prek butonin për ta rifreskuar.','Tap the button to refresh it.')}
@@ -662,7 +662,7 @@ cw.querySelector('.send').addEventListener('click',function(){var f=cw.querySele
  if(!count()){err.textContent=T('Shto të paktën një pjatë.','Add at least one dish.');return}
  var miss=['emri','telefoni'].concat(mode==='delivery'?['adresa']:[]).filter(function(n){return !(f.querySelector('[name='+n+']').value||'').trim()});
  if(miss.length){err.textContent=T('Plotëso emrin, telefonin'+(mode==='delivery'?' dhe adresën':'')+'.','Fill in your name, phone'+(mode==='delivery'?' and address':'')+'.');f.querySelector('[name='+miss[0]+']').focus();return}
- if(mode==='delivery'&&!loc){err.textContent=T('Ndaj vendndodhjen që korrieri të të gjejë.','Share your location so the courier can find you.');locB.classList.remove('bad');void locB.offsetWidth;locB.classList.add('bad');locB.scrollIntoView({block:'center'});if(!locBusy)getLoc();return}
+ if(mode==='delivery'&&!loc){err.textContent=T('Vendos lokacionin që korrieri të të gjejë.','Share your location so the courier can find you.');locB.classList.remove('bad');void locB.offsetWidth;locB.classList.add('bad');locB.scrollIntoView({block:'center'});if(!locBusy)getLoc();return}
  err.textContent='';W.open('https://wa.me/'+DATA.wa+'?text='+encodeURIComponent(orderText()),'_blank','noopener')});
 D.querySelectorAll('.lang button').forEach(function(b){b.addEventListener('click',function(){setTimeout(function(){render();sync();locUI();clrLabel()},0)})});
 locUI();clrLabel();
