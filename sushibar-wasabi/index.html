@@ -280,8 +280,23 @@ section{padding:clamp(4.5rem,9vw,7.5rem) 0}
 .empty{padding:2rem;text-align:center;color:var(--mute);border:1px dashed var(--line);border-radius:var(--radius)}
 .more{margin-top:.9rem;width:100%;font:inherit;font-weight:700;font-size:.92rem;padding:.8rem 1rem;border-radius:99px;border:1.5px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer;display:flex;justify-content:center;gap:.4rem}
 .more:hover{background:var(--ink);color:#fff}
-.skipm{display:none}
-@media(max-width:900px){.skipm{display:inline-block;margin-top:.8rem;font-size:.88rem;font-weight:600;color:var(--ink)}}
+/* mobile accordion menu */
+.acch{display:none}
+@media(max-width:900px){
+ .mtools{position:static}
+ .tabs{display:none}.mrow2{margin-top:0}
+ .mlist.acc{gap:0;margin-top:1rem;border-top:1px solid var(--line)}
+ .mlist.acc .mcat>h3{display:none}
+ .mlist.acc .acch{display:grid;grid-template-columns:56px 1fr auto;gap:.85rem;align-items:center;width:100%;padding:.8rem 0;border:0;border-bottom:1px solid var(--line);background:none;font:inherit;color:var(--ink);text-align:left;cursor:pointer}
+ .acch .ai{width:56px;height:56px;border-radius:12px;overflow:hidden;background:#151515;display:grid;place-items:center;color:var(--red);font-family:'Dela Gothic One',sans-serif}
+ .acch .ai img{width:100%;height:100%;object-fit:cover}
+ .acch b{display:block;font-family:'Dela Gothic One',sans-serif;font-weight:400;font-size:1.15rem;line-height:1.15}
+ .acch small{display:block;color:var(--mute);font-size:.84rem;margin-top:.15rem}
+ .acch .chev{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;transition:transform .3s var(--e),background .2s}
+ .mcat.on .acch .chev{transform:rotate(180deg);background:var(--ink);border-color:var(--ink);color:#fff}
+ .mlist.acc .items{margin-top:0;padding-bottom:.6rem}
+ .mlist.acc .mcat.on{border-bottom:2px solid var(--ink)}
+}
 .mnote{margin-top:1.6rem;font-size:.86rem;color:var(--mute)}
 .mnote a{color:var(--ink)}
 /* story */
@@ -407,7 +422,7 @@ section{padding:clamp(4.5rem,9vw,7.5rem) 0}
 <div class="mnav" aria-hidden="true"><div><button type="button" class="x" aria-label="Mbyll / Close">×</button><nav><a href="#menyja"><span class="l-sq">Menyja</span><span class="l-en" lang="en">Menu</span></a><a href="#ofertat"><span class="l-sq">Ofertat</span><span class="l-en" lang="en">Offers</span></a><a href="#historia"><span class="l-sq">Historia</span><span class="l-en" lang="en">Our story</span></a><a href="#galeria"><span class="l-sq">Galeria</span><span class="l-en" lang="en">Gallery</span></a><a href="#kontakti"><span class="l-sq">Kontakti</span><span class="l-en" lang="en">Contact</span></a></nav></div></div>
 <main>
 <section class="hero" id="top"><div class="wrap hg"><div>
-<span class="kicker"><i></i><span class="mock" title="Për t’u konfirmuar / To be confirmed"><span class="l-sq">Hapur çdo ditë, 11:30–22:30</span><span class="l-en" lang="en">Open daily, 11:30–22:30</span></span></span>
+<span class="kicker"><i></i><span class="hrs"><span class="l-sq">E hënë–e premte 15:00–23:00 · Fundjavë 11:30–23:00</span><span class="l-en" lang="en">Mon–Fri 15:00–23:00 · Weekends 11:30–23:00</span></span></span>
 <h1><span class="l-sq">Bëje ditën më të mirë.</span><span class="l-en" lang="en">Make your day better.</span> <span class="r"><span class="l-sq">Filloje me sushi.</span><span class="l-en" lang="en">Start it with sushi.</span></span></h1>
 <p class="lead"><span class="l-sq">Sushi bar në zemër të Gjilanit. Rolls të freskëta, nigiri e combo për shoqëri, në lokal ose deri te dera jote.</span><span class="l-en" lang="en">A sushi bar in the heart of Gjilan. Fresh rolls, nigiri and party combos, at the bar or to your door.</span></p>
 <div class="cta"><a class="btn btn-primary" href="#menyja"><span class="l-sq">Porosit online</span><span class="l-en" lang="en">Order online</span> <span aria-hidden="true">→</span></a><a class="btn btn-ghost" href="tel:+38346250872"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2"/></svg><span class="l-sq">Thirr 046 250 872</span><span class="l-en" lang="en">Call 046 250 872</span></a></div>
@@ -442,7 +457,7 @@ section{padding:clamp(4.5rem,9vw,7.5rem) 0}
 <div class="mtools"><div class="tabs" role="group" aria-label="Kategoritë / Categories"><button type="button" data-c="all" aria-pressed="true"><span class="l-sq">Të gjitha</span><span class="l-en" lang="en">All</span></button><button type="button" data-c="start" aria-pressed="false"><span class="l-sq">Fillestare</span><span class="l-en" lang="en">Starters</span></button><button type="button" data-c="nigiri" aria-pressed="false"><span class="l-sq">Nigiri</span><span class="l-en" lang="en">Nigiri</span></button><button type="button" data-c="maki" aria-pressed="false"><span class="l-sq">Maki</span><span class="l-en" lang="en">Maki</span></button><button type="button" data-c="ura" aria-pressed="false"><span class="l-sq">Uramaki</span><span class="l-en" lang="en">Uramaki</span></button><button type="button" data-c="hot" aria-pressed="false"><span class="l-sq">Të skuqura &amp; tempura</span><span class="l-en" lang="en">Fried &amp; tempura</span></button><button type="button" data-c="combo" aria-pressed="false"><span class="l-sq">Combo &amp; pjata</span><span class="l-en" lang="en">Combos &amp; platters</span></button><button type="button" data-c="sweet" aria-pressed="false"><span class="l-sq">Ëmbëlsira</span><span class="l-en" lang="en">Desserts</span></button><button type="button" data-c="drink" aria-pressed="false"><span class="l-sq">Pije &amp; shtesa</span><span class="l-en" lang="en">Drinks &amp; extras</span></button></div>
 <div class="mrow2"><label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" placeholder="Kërko: salmon, avokado, pikante…" aria-label="Kërko në meny / Search the menu"></label><div class="tf" role="group" aria-label="Filtro / Filter"><button type="button" data-t="spicy" aria-pressed="false"><span class="l-sq">Pikante</span><span class="l-en" lang="en">Spicy</span></button><button type="button" data-t="veg" aria-pressed="false"><span class="l-sq">Vegjetariane</span><span class="l-en" lang="en">Vegetarian</span></button><button type="button" data-t="fried" aria-pressed="false"><span class="l-sq">E skuqur</span><span class="l-en" lang="en">Fried</span></button><button type="button" data-t="top" aria-pressed="false"><span class="l-sq">Më e porositura</span><span class="l-en" lang="en">Fan favourite</span></button></div></div></div>
 <div class="mlist" aria-live="polite"></div>
-<a class="skipm" href="#historia"><span class="l-sq">Kapërce menynë ↓</span><span class="l-en" lang="en">Skip the menu ↓</span></a>
+
 <p class="mnote"><span class="l-sq">Çmimet janë nga menyja takeaway e Wasabi. Ato me nënvizim me pika, si dhe alergjenët, duhen konfirmuar me kuzhinën. </span><span class="l-en" lang="en">Prices are from Wasabi&#x27;s takeaway menu. Those underlined with dots, and the allergens, need confirming with the kitchen. </span><a href="https://sushibar-wasabi.com/wp-content/uploads/2025/07/Take-Away.pdf" target="_blank" rel="noopener"><span class="l-sq">Menyja PDF</span><span class="l-en" lang="en">Menu PDF</span></a></p></div></section>
 
 <section class="story" id="historia"><div class="wrap"><h2 class="rv"><span class="l-sq">E para, me shije të pastër</span><span class="l-en" lang="en">First, a clean taste</span></h2>
@@ -454,7 +469,7 @@ section{padding:clamp(4.5rem,9vw,7.5rem) 0}
 
 <section class="ct" id="kontakti"><div class="wrap"><h2 class="rv" style="margin-bottom:2rem"><span class="l-sq">Na gjen në Gjilan</span><span class="l-en" lang="en">Find us in Gjilan</span></h2><div class="ctg">
 <div class="ccard rv"><div class="li"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><b><span class="l-sq">Adresa</span><span class="l-en" lang="en">Address</span></b><a href="https://www.google.com/maps/search/?api=1&query=42.46577,21.474393" target="_blank" rel="noopener"><span class="l-sq">Rruga Abdullah Tahiri nr. 109, Gjilan</span><span class="l-en" lang="en">109 Abdullah Tahiri St, Gjilan</span></a></div>
-<div class="li"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><b><span class="l-sq">Orari</span><span class="l-en" lang="en">Opening hours</span></b><span class="mock" title="Për t’u konfirmuar / To be confirmed"><span class="l-sq">Çdo ditë, 11:30–22:30</span><span class="l-en" lang="en">Every day, 11:30–22:30</span></span></div>
+<div class="li"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><b><span class="l-sq">Orari</span><span class="l-en" lang="en">Opening hours</span></b><span><span class="l-sq">E hënë–e premte: 15:00–23:00<br>E shtunë–e diel: 11:30–23:00</span><span class="l-en" lang="en">Monday–Friday: 15:00–23:00<br>Saturday–Sunday: 11:30–23:00</span></span></div>
 <div class="li"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2"/></svg><b><span class="l-sq">Porosi e rezervime</span><span class="l-en" lang="en">Orders and bookings</span></b><a href="tel:+38346250872">(+383) 46 250 872</a></div>
 <div class="li"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg><b>Instagram</b><a href="https://www.instagram.com/sushibar.wasabi/" target="_blank" rel="noopener">@sushibar.wasabi</a></div>
 <div class="acts"><a class="btn btn-primary" href="tel:+38346250872"><span class="l-sq">Thirr për rezervim</span><span class="l-en" lang="en">Call to book</span></a><a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&query=42.46577,21.474393" target="_blank" rel="noopener"><span class="l-sq">Udhëzimet</span><span class="l-en" lang="en">Directions</span></a></div>
@@ -540,7 +555,7 @@ function total(){var s=0;for(var k in cart)s+=cart[k]*BY[k].price;return s}
 function setQ(id,q){q=Math.max(0,Math.min(99,q));if(q)cart[id]=q;else delete cart[id];save();sync();}
 function bump(){var b=D.querySelectorAll('.cartb');b.forEach(function(x){x.classList.remove('bump');void x.offsetWidth;x.classList.add('bump')})}
 // ---- menu rendering ----
-var MQ=matchMedia('(max-width:900px)'),openCat={},PEEK=3;
+var MQ=matchMedia('(max-width:900px)'),openCat=null;
 var list=D.querySelector('.mlist'),tabs=[].slice.call(D.querySelectorAll('.tabs button')),tfs=[].slice.call(D.querySelectorAll('.tf button')),q=D.querySelector('.search input'),cat='all',tagF={};
 function thumb(m){if(!m.img)return '<span class="th none" aria-hidden="true"><span>わ</span></span>';
  if(m.img.indexOf('cut:')===0)return '<span class="th cutth"><img src="'+DATA.cut[m.img.slice(4)]+'" alt="" loading="lazy"></span>';
@@ -551,18 +566,22 @@ function qtyH(id){var n=cart[id]||0;return '<span class="qty'+(n?'':' zero')+'" 
 function row(m){var tg=m.tags.map(function(t){return '<span class="t-'+t+'">'+T(DATA.tags[t][0],DATA.tags[t][1])+'</span>'}).join('');
  var al=m.al.length?'<div class="al">'+T('Alergjenë: ','Allergens: ')+m.al.map(function(a){return T(DATA.al[a][0],DATA.al[a][1])}).join(', ')+'</div>':'';
  return '<div class="mi" id="i-'+m.id+'">'+thumb(m)+'<div class="tx"><div class="nm"><b>'+m.name+'</b>'+(m.pcs?'<span class="pcs">'+m.pcs+' '+T('copë','pcs')+'</span>':'')+'</div><p>'+(en()?m.en:m.sq)+'</p>'+(tg?'<div class="chipz">'+tg+'</div>':'')+al+'</div><div class="rt">'+priceH(m)+qtyH(m.id)+'</div></div>'}
-function render(){var s=(q.value||'').trim().toLowerCase(),tags=Object.keys(tagF).filter(function(k){return tagF[k]}),h='',any=false;
+function render(){var s=(q.value||'').trim().toLowerCase(),tags=Object.keys(tagF).filter(function(k){return tagF[k]}),h='',any=false,acc=MQ.matches&&!s&&!tags.length;if(MQ.matches)cat='all';
  DATA.cats.forEach(function(c){if(cat!=='all'&&cat!==c[0])return;
   var its=M.filter(function(m){if(m.cat!==c[0])return false;if(tags.some(function(t){return m.tags.indexOf(t)<0}))return false;if(s&&(m.name+' '+m.sq+' '+m.en).toLowerCase().indexOf(s)<0)return false;return true});
-  if(!its.length)return;any=true;var cut=MQ.matches&&cat==='all'&&!s&&!tags.length&&!openCat[c[0]]&&its.length>PEEK+1,show=cut?its.slice(0,PEEK):its;
-  h+='<div class="mcat"><h3>'+T(c[1],c[2])+'<small>'+its.length+' '+T('artikuj','items')+'</small></h3><div class="items">'+show.map(row).join('')+'</div>'+(cut?'<button type="button" class="more" data-more="'+c[0]+'">'+T('Shiko të gjitha '+its.length+' '+c[1],'See all '+its.length+' '+c[2])+' <span aria-hidden="true">↓</span></button>':'')+'</div>'});
+  if(!its.length)return;any=true;
+  var on=!acc||openCat===c[0],ph=its.filter(function(m){return m.img&&m.img.indexOf('cut:')<0})[0],from=Math.min.apply(null,its.map(function(m){return m.price}));
+  var head=acc?'<button type="button" class="acch" data-acc="'+c[0]+'" aria-expanded="'+on+'"><span class="ai" aria-hidden="true">'+(ph?'<img src="'+DATA.img(ph.img)+'" alt="" loading="lazy">':'わ')+'</span><span><b>'+T(c[1],c[2])+'</b><small>'+its.length+' '+T('pjata','dishes')+' · '+T('nga ','from ')+eur(from)+'</small></span><span class="chev" aria-hidden="true">⌄</span></button>':'';
+  h+='<div class="mcat'+(acc&&on?' on':'')+'" id="mc-'+c[0]+'">'+head+'<h3>'+T(c[1],c[2])+'<small>'+its.length+' '+T('artikuj','items')+'</small></h3>'+(on?'<div class="items">'+its.map(row).join('')+'</div>':'')+'</div>'});
+ list.classList.toggle('acc',acc);
  list.innerHTML=any?h:'<div class="empty">'+T('Asnjë pjatë s’përputhet. Provo një kërkim tjetër.','No dishes match. Try another search.')+'</div>'}
 tabs.forEach(function(b){b.addEventListener('click',function(){cat=b.dataset.c;tabs.forEach(function(x){x.setAttribute('aria-pressed',x===b)});render()})});
 tfs.forEach(function(b){b.addEventListener('click',function(){var t=b.dataset.t;tagF[t]=!tagF[t];b.setAttribute('aria-pressed',!!tagF[t]);render()})});
 q.addEventListener('input',render);
-list.addEventListener('click',function(e){var b=e.target.closest('[data-more]');if(b){openCat[b.dataset.more]=true;render();sync()}});
+function goCat(c){var el=D.getElementById('mc-'+c);if(el){var y=el.getBoundingClientRect().top+W.scrollY-80;W.scrollTo({top:y,behavior:RM?'auto':'smooth'})}}
+list.addEventListener('click',function(e){var b=e.target.closest('[data-acc]');if(b){var c=b.dataset.acc;openCat=openCat===c?null:c;render();goCat(c)}});
 (MQ.addEventListener?MQ.addEventListener('change',render):MQ.addListener(render));
-D.querySelectorAll('[data-go]').forEach(function(a){a.addEventListener('click',function(e){var c=a.dataset.go,b=tabs.filter(function(x){return x.dataset.c===c})[0];if(b)b.click();})});
+D.querySelectorAll('[data-go]').forEach(function(a){a.addEventListener('click',function(e){var c=a.dataset.go;if(MQ.matches){e.preventDefault();openCat=c;render();goCat(c);return}var b=tabs.filter(function(x){return x.dataset.c===c})[0];if(b)b.click();})});
 // qty buttons anywhere
 D.addEventListener('click',function(e){var b=e.target.closest('.qty button');if(b){var w=b.closest('.qty'),id=w.dataset.id;setQ(id,(cart[id]||0)+(b.classList.contains('p')?1:-1));if(b.classList.contains('p'))bump();return}
  var a=e.target.closest('.add[data-id]');if(a){var id2=a.dataset.id;setQ(id2,(cart[id2]||0)+1);bump();a.classList.add('ok');clearTimeout(a._t);a._t=setTimeout(function(){a.classList.remove('ok')},900)}});
