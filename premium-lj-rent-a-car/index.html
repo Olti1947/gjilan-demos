@@ -165,17 +165,20 @@ dialog .x{float:right;background:none;border:0;font-size:1.5rem;cursor:pointer;c
 .xc p{color:var(--muted);font-size:.9rem;flex:1}
 .xc .btn{align-self:flex-start;margin-top:.4rem}
 .xc.on .btn{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.xg.one{grid-template-columns:minmax(0,760px)}.xg.one .xc{flex-direction:row}.xg.one .xp{flex:0 0 44%;aspect-ratio:auto;min-height:250px}.xg.one .xb{padding:1.6rem;justify-content:center}.xg.one .xc h3{font-size:1.35rem}.xg.one .xc p{flex:0}
+@media(max-width:600px){.xg.one .xc{flex-direction:column}.xg.one .xp{aspect-ratio:4/3;min-height:0}}
 .bkx{border:1px solid var(--line-strong);border-radius:10px;padding:.8rem 1rem;display:grid;gap:.55rem}
 .bkx legend{padding:0 .35rem;font-size:.9rem;color:var(--muted)}
 .bkx label{display:flex!important;align-items:center;gap:.6rem;color:var(--ink)!important;font-size:.92rem!important}
 .bkx label small{margin-left:auto;color:var(--muted)}
 .bkx input{accent-color:var(--accent)}
+.nav .brand img{display:block;height:46px;width:auto}@media(max-width:600px){.nav .brand img{height:30px}}
 .btn[disabled]{cursor:not-allowed;opacity:.55}
 :root{color-scheme:dark}.plan,.inq,dialog{color-scheme:dark}.qbar label,.dbar label{min-width:0}</style>
 </head>
 <body>
 <div class="demo"><span class="l-sq">Demo falas nga Olt Bajrami për Premium LJ Rent a Car. Çmimet, ofertat dhe fotot me nënvizim me pika janë shembuj.</span><span class="l-en" lang="en">Free demo by Olt Bajrami for Premium LJ Rent a Car. Prices, offers and photos underlined with dots are examples.</span></div>
-<header class="nav"><div class="wrap row"><a class="brand" href="#">Premium LJ Rent a Car</a><nav class="links"><a href="#flota"><span class="l-sq">Flota</span><span class="l-en" lang="en">Fleet</span></a><a href="#ekstra"><span class="l-sq">Ekstra</span><span class="l-en" lang="en">Extras</span></a><a href="#pyetje"><span class="l-sq">Pyetje</span><span class="l-en" lang="en">FAQ</span></a><a href="#24-7">24/7</a><button class="btn btn-primary btn-sm" data-open><span class="l-sq">Rezervo tani</span><span class="l-en" lang="en">Book now</span></button><div class="lang" role="group" aria-label="Gjuha / Language"><button data-l="sq" aria-pressed="true">SQ</button><button data-l="en" aria-pressed="false">EN</button></div></nav></div></header>
+<header class="nav"><div class="wrap row"><a class="brand" href="#" aria-label="Premium LJ Rent a Car"><img src="img/logo.png" alt="Premium Rent a Car" width="900" height="188"></a><nav class="links"><a href="#flota"><span class="l-sq">Flota</span><span class="l-en" lang="en">Fleet</span></a><a href="#ekstra"><span class="l-sq">Ekstra</span><span class="l-en" lang="en">Extras</span></a><a href="#pyetje"><span class="l-sq">Pyetje</span><span class="l-en" lang="en">FAQ</span></a><a href="#24-7">24/7</a><button class="btn btn-primary btn-sm" data-open><span class="l-sq">Rezervo tani</span><span class="l-en" lang="en">Book now</span></button><div class="lang" role="group" aria-label="Gjuha / Language"><button data-l="sq" aria-pressed="true">SQ</button><button data-l="en" aria-pressed="false">EN</button></div></nav></div></header>
 <section class="hero"><img src="img/banner.jpg" alt="Vetura të Premium LJ në perëndim të diellit mes pishave" fetchpriority="high">
 <div class="wrap"><p class="eyebrow"><span class="l-sq">Rent a Car · Gjilan</span><span class="l-en" lang="en">Rent a Car · Gjilan</span></p>
 <h1><span class="l-sq">Komoditet, siguri,</span><span class="l-en" lang="en">Comfort, safety,</span> <span><span class="l-sq">besueshmëri.</span><span class="l-en" lang="en">reliability.</span></span></h1>
@@ -342,13 +345,10 @@ d.querySelector('.x').addEventListener('click',function(){d.close()});})();
 })();
 // Extras: from the Google Sheet "Premium LJ – Ekstrat" (tab "Ekstrat"); built-in list if it can't be read.
 (function(){
-  var SHEET_ID='1djhGeFBu1ygKugqhfWCXOFR_ZcDFqWBlxUgWGcM8Hkc',TAB='Ekstrat';
+  var SHEET_ID='1sy4UhyRu7Ko9in4ZcNhxGp1Jr0xhIKw0e9VKPBlpSqA',TAB='Ekstrat';
   var grid=document.getElementById('xgrid'),box=document.getElementById('bkx'),hidden=document.getElementById('bkxv');if(!grid)return;
   var IMG='img/ulese-femije.jpg';
-  var list=[{sq:'Ulëse për fëmijë',en:'Child seat',price:'5',daily:true,dsq:'Ulëse e sigurt për bebe dhe fëmijë të vegjël.',den:'A safe seat for babies and small children.',photo:{src:IMG}},
-    {sq:'Shofer shtesë',en:'Additional driver',price:'5',daily:true,dsq:'Një person tjetër mund ta ngasë veturën.',den:'Another person can drive the car.'},
-    {sq:'Navigacion GPS',en:'GPS navigation',price:'3',daily:true,dsq:'Pajisje GPS me harta të Kosovës dhe rajonit.',den:'GPS device with maps of Kosovo and the region.'},
-    {sq:'Dorëzim në adresë',en:'Delivery to your address',price:'10',daily:false,dsq:'E sjellim veturën te shtëpia ose hoteli juaj.',den:'We bring the car to your home or hotel.'}];
+  var list=[{sq:'Ulëse për fëmijë',en:'Child seat',price:'5',daily:true,dsq:'Ulëse e sigurt për bebe dhe fëmijë të vegjël.',den:'A safe seat for babies and small children.',photo:{src:IMG}}];
   var picked={};
   function esc(x){return String(x==null?'':x).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
   function bi(a,b){return '<span class="l-sq">'+a+'</span><span class="l-en" lang="en">'+b+'</span>'}
@@ -374,7 +374,7 @@ d.querySelector('.x').addEventListener('click',function(){d.close()});})();
       l.querySelector('input').addEventListener('change',function(e){if(e.target.checked)picked[x.sq]=1;else delete picked[x.sq];
         var c=grid.querySelector('.xc[data-k="'+CSS.escape(x.sq)+'"]');if(c){c.querySelector('.add').hidden=!!picked[x.sq];c.querySelector('.rm').hidden=!picked[x.sq]}sync()});
       box.appendChild(l)});
-    box.hidden=!list.length;
+    box.hidden=!list.length;grid.classList.toggle('one',list.length===1);
     Object.keys(picked).forEach(function(k){if(!list.some(function(x){return x.sq===k}))delete picked[k]});
     sync();
   }
