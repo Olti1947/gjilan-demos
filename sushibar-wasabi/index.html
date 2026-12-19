@@ -388,6 +388,13 @@ section{padding:clamp(4.5rem,9vw,7.5rem) 0}
 .cform .two{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
 .cacts{display:grid;grid-template-columns:1fr auto;gap:.5rem}
 .cacts .btn{text-align:center;padding:.85rem 1rem}
+/* one scrolling panel: items get their full height, the form follows, send stays reachable */
+.cart>aside{overflow-y:auto;overscroll-behavior:contain}
+.cart .ch{position:sticky;top:0;z-index:2;background:#fff}
+.cart .cb{flex:none;overflow:visible;padding-bottom:1.4rem}
+.cart .cf{flex:1 0 auto;align-content:start;padding-top:1.3rem;box-shadow:inset 0 10px 12px -12px rgba(0,0,0,.25)}
+.cart .cacts{position:sticky;bottom:0;margin:0 -1.2rem calc(-1rem - env(safe-area-inset-bottom));padding:.75rem 1.2rem calc(.75rem + env(safe-area-inset-bottom));background:var(--paper);border-top:1px solid var(--line)}
+.cart.empty .cf{display:none}
 .cerr{color:var(--red2);font-size:.85rem;min-height:1em}
 .mbar{display:none}
 @media(max-width:1080px){.hl{display:none}.burger{display:grid}}
@@ -617,6 +624,7 @@ cw.addEventListener('click',function(e){if(e.target===cw)openC(false)});cw.query
 D.addEventListener('keydown',function(e){if(e.key==='Escape'&&cw.classList.contains('on'))openC(false)});
 seg.forEach(function(b){b.addEventListener('click',function(){mode=b.dataset.m;save();sync()})});
 function sync(){var n=count(),t=total();
+ cw.classList.toggle('empty',!n);
  clrB.hidden=!n;if(!n)disarm();
  D.querySelectorAll('.cartb .cnt').forEach(function(c){c.textContent=n});
  D.querySelectorAll('.mbar .ctot').forEach(function(c){c.textContent=n?eur(t):''});
