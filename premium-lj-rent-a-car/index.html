@@ -155,12 +155,27 @@ dialog .x{float:right;background:none;border:0;font-size:1.5rem;cursor:pointer;c
 @media (prefers-reduced-motion:reduce){.hero>img{animation:none}}
 .fc.busy .ph img{filter:grayscale(1) brightness(.55)}.fc.busy .fb{opacity:.6}.fc.busy:hover{transform:none;border-color:var(--line)}
 .busy-tag{position:absolute;top:.75rem;left:.75rem;z-index:2;background:#18181B;color:var(--accent);border:1px solid var(--accent);font-size:.78rem;font-weight:600;padding:.3rem .7rem;border-radius:999px}
-.ph{min-height:1px}.fc .ph{background:linear-gradient(135deg,#202024,#2a2a2f)}.btn[disabled]{cursor:not-allowed;opacity:.55}
+.ph{min-height:1px}.fc .ph{background:linear-gradient(135deg,#202024,#2a2a2f)}.xg{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:1.25rem}
+.xc{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;transition:border-color .2s}
+.xc.on{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}
+.xc .xp{position:relative;aspect-ratio:4/3;background:#fff;display:grid;place-items:center;overflow:hidden}
+.xc .xp img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:1rem}.xc .xp.ic{background:radial-gradient(circle at 50% 40%,rgba(212,175,55,.18),transparent 65%),#1d1d21;color:var(--accent)}.xc .xp.ic svg{width:3.2rem;height:3.2rem}
+.xc .xb{padding:1.2rem;display:flex;flex-direction:column;gap:.45rem;flex:1}
+.xc h3{font-size:1.1rem}.xc .xpr{color:var(--accent);font-weight:600}.xc .xpr small{color:var(--muted);font-weight:400}
+.xc p{color:var(--muted);font-size:.9rem;flex:1}
+.xc .btn{align-self:flex-start;margin-top:.4rem}
+.xc.on .btn{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.bkx{border:1px solid var(--line-strong);border-radius:10px;padding:.8rem 1rem;display:grid;gap:.55rem}
+.bkx legend{padding:0 .35rem;font-size:.9rem;color:var(--muted)}
+.bkx label{display:flex!important;align-items:center;gap:.6rem;color:var(--ink)!important;font-size:.92rem!important}
+.bkx label small{margin-left:auto;color:var(--muted)}
+.bkx input{accent-color:var(--accent)}
+.btn[disabled]{cursor:not-allowed;opacity:.55}
 :root{color-scheme:dark}.plan,.inq,dialog{color-scheme:dark}.qbar label,.dbar label{min-width:0}</style>
 </head>
 <body>
 <div class="demo"><span class="l-sq">Demo falas nga Olt Bajrami për Premium LJ Rent a Car. Çmimet, ofertat dhe fotot me nënvizim me pika janë shembuj.</span><span class="l-en" lang="en">Free demo by Olt Bajrami for Premium LJ Rent a Car. Prices, offers and photos underlined with dots are examples.</span></div>
-<header class="nav"><div class="wrap row"><a class="brand" href="#">Premium LJ Rent a Car</a><nav class="links"><a href="#flota"><span class="l-sq">Flota</span><span class="l-en" lang="en">Fleet</span></a><a href="#pyetje"><span class="l-sq">Pyetje</span><span class="l-en" lang="en">FAQ</span></a><a href="#24-7">24/7</a><button class="btn btn-primary btn-sm" data-open><span class="l-sq">Rezervo tani</span><span class="l-en" lang="en">Book now</span></button><div class="lang" role="group" aria-label="Gjuha / Language"><button data-l="sq" aria-pressed="true">SQ</button><button data-l="en" aria-pressed="false">EN</button></div></nav></div></header>
+<header class="nav"><div class="wrap row"><a class="brand" href="#">Premium LJ Rent a Car</a><nav class="links"><a href="#flota"><span class="l-sq">Flota</span><span class="l-en" lang="en">Fleet</span></a><a href="#ekstra"><span class="l-sq">Ekstra</span><span class="l-en" lang="en">Extras</span></a><a href="#pyetje"><span class="l-sq">Pyetje</span><span class="l-en" lang="en">FAQ</span></a><a href="#24-7">24/7</a><button class="btn btn-primary btn-sm" data-open><span class="l-sq">Rezervo tani</span><span class="l-en" lang="en">Book now</span></button><div class="lang" role="group" aria-label="Gjuha / Language"><button data-l="sq" aria-pressed="true">SQ</button><button data-l="en" aria-pressed="false">EN</button></div></nav></div></header>
 <section class="hero"><img src="https://images.unsplash.com/photo-1767949374162-5cbb31071b8f?auto=format&fit=crop&w=2000&q=75" alt="Volkswagen i bardhë në rrugë">
 <div class="wrap"><p class="eyebrow"><span class="l-sq">Rent a Car · Gjilan</span><span class="l-en" lang="en">Rent a Car · Gjilan</span></p>
 <h1><span class="l-sq">Komoditet, siguri,</span><span class="l-en" lang="en">Comfort, safety,</span> <span><span class="l-sq">besueshmëri.</span><span class="l-en" lang="en">reliability.</span></span></h1>
@@ -176,6 +191,7 @@ dialog .x{float:right;background:none;border:0;font-size:1.5rem;cursor:pointer;c
 <p><span class="l-sq">Sedan elegant me konsum të ulët.</span><span class="l-en" lang="en">An elegant, fuel-efficient saloon.</span></p><button class="btn btn-line btn-sm" data-open data-car="Audi A4"><span class="l-sq">Rezervo</span><span class="l-en" lang="en">Book</span></button></div></article><article class="fc" data-cat="suv"><figure class="ph " style="aspect-ratio:3/2"><img src="https://images.unsplash.com/photo-1758228703180-53284febded6?auto=format&fit=crop&w=900&q=75" alt="VW Tiguan i zi" loading="lazy"><span class="tag"><span class="l-sq">Foto ilustruese</span><span class="l-en" lang="en">Illustrative photo</span></span></figure><div class="fb"><div class="top"><h3><span class="mock" title="Shembull / Example">VW Tiguan</span></h3><span class="pr"><span class="mock" title="Shembull / Example">60 €</span><small><span class="l-sq">/ditë</span><span class="l-en" lang="en">/day</span></small></span></div>
 <p><span class="l-sq">SUV i gjerë për familje dhe bagazh.</span><span class="l-en" lang="en">A roomy SUV for families and luggage.</span></p><button class="btn btn-line btn-sm" data-open data-car="VW Tiguan"><span class="l-sq">Rezervo</span><span class="l-en" lang="en">Book</span></button></div></article><article class="fc" data-cat="premium"><figure class="ph " style="aspect-ratio:3/2"><img src="https://images.unsplash.com/photo-1622198750361-6e94cb857945?auto=format&fit=crop&w=900&q=75" alt="Mercedes-Benz C-Class i zi" loading="lazy"><span class="tag"><span class="l-sq">Foto ilustruese</span><span class="l-en" lang="en">Illustrative photo</span></span></figure><div class="fb"><div class="top"><h3><span class="mock" title="Shembull / Example">Mercedes C-Class</span></h3><span class="pr"><span class="mock" title="Shembull / Example">70 €</span><small><span class="l-sq">/ditë</span><span class="l-en" lang="en">/day</span></small></span></div>
 <p><span class="l-sq">Për dasma, biznes dhe raste të veçanta.</span><span class="l-en" lang="en">For weddings, business and special occasions.</span></p><button class="btn btn-line btn-sm" data-open data-car="Mercedes C-Class"><span class="l-sq">Rezervo</span><span class="l-en" lang="en">Book</span></button></div></article></div></div></section>
+<section id="ekstra" style="padding-top:0"><div class="wrap"><div class="head"><p class="eyebrow"><span class="l-sq">Ekstra</span><span class="l-en" lang="en">Extras</span></p><h2><span class="l-sq">Shtoni çfarë ju nevojitet</span><span class="l-en" lang="en">Add what you need</span></h2><p style="color:var(--muted);margin-top:.6rem"><span class="l-sq">Zgjidhni ekstrat dhe ato shtohen në mesazhin e rezervimit.</span><span class="l-en" lang="en">Pick your extras and they are added to your booking message.</span></p></div><div class="xg" id="xgrid"></div></div></section>
 <section id="si" style="padding-top:0"><div class="wrap"><div class="head"><p class="eyebrow"><span class="l-sq">Si funksionon</span><span class="l-en" lang="en">How it works</span></p><h2><span class="l-sq">Rezervimi në tre hapa</span><span class="l-en" lang="en">Booking in three steps</span></h2></div><ol class="steps"><li><b><span class="l-sq">Zgjidhni veturën</span><span class="l-en" lang="en">Pick a car</span></b><span style="color:var(--muted)"><span class="l-sq">Shfletoni flotën dhe zgjidhni datat.</span><span class="l-en" lang="en">Browse the fleet and choose your dates.</span></span></li><li><b><span class="l-sq">Na shkruani</span><span class="l-en" lang="en">Message us</span></b><span style="color:var(--muted)"><span class="l-sq">Kërkesa vjen te ne në WhatsApp, ne ju konfirmojmë.</span><span class="l-en" lang="en">Your request reaches us on WhatsApp and we confirm it.</span></span></li><li><b><span class="l-sq">Merrni çelësat</span><span class="l-en" lang="en">Collect the keys</span></b><span style="color:var(--muted)"><span class="l-sq">Merreni veturën në Gjilan, ose </span><span class="l-en" lang="en">Pick the car up in Gjilan, or </span><span class="mock" title="Shembull / Example"><span class="l-sq">ua sjellim në adresë</span><span class="l-en" lang="en">we bring it to you</span></span>.</span></li></ol></div></section>
 <section id="pyetje" style="padding-top:0"><div class="wrap" style="max-width:860px"><div class="head"><p class="eyebrow"><span class="l-sq">Pyetje</span><span class="l-en" lang="en">FAQ</span></p><h2><span class="l-sq">Para se të niseni</span><span class="l-en" lang="en">Before you set off</span></h2></div><div class="faq"><details><summary><span class="l-sq">Çfarë dokumentesh duhen?</span><span class="l-en" lang="en">What documents do I need?</span></summary><p><span class="l-sq">Letërnjoftim ose pasaportë dhe patentë shoferi të vlefshme.</span><span class="l-en" lang="en">An ID card or passport and a valid driving licence.</span></p></details><details><summary><span class="l-sq">A ka depozitë?</span><span class="l-en" lang="en">Is there a deposit?</span></summary><p><span class="l-sq"><span class="mock" title="Shembull / Example">Po, një depozitë e vogël që kthehet në dorëzim të veturës.</span></span><span class="l-en" lang="en"><span class="mock" title="Shembull / Example">Yes, a small deposit refunded when you return the car.</span></span></p></details><details><summary><span class="l-sq">A mund ta marr veturën në aeroport?</span><span class="l-en" lang="en">Can I collect the car at the airport?</span></summary><p><span class="l-sq"><span class="mock" title="Shembull / Example">Po, e sjellim veturën në Aeroportin e Prishtinës me marrëveshje.</span></span><span class="l-en" lang="en"><span class="mock" title="Shembull / Example">Yes, we can bring the car to Prishtina Airport by arrangement.</span></span></p></details><details><summary><span class="l-sq">Po nëse kam problem gjatë rrugës?</span><span class="l-en" lang="en">What if something goes wrong on the road?</span></summary><p><span class="l-sq">Na telefononi në çdo orë në +383 49 895 055. Asistenca jonë është 24/7.</span><span class="l-en" lang="en">Call us any time on +383 49 895 055. Our assistance runs 24/7.</span></p></details></div></div></section>
 <section id="24-7" style="padding-top:0"><div class="wrap"><div class="dispatch">
@@ -186,6 +202,7 @@ dialog .x{float:right;background:none;border:0;font-size:1.5rem;cursor:pointer;c
 <dialog id="bk"><button class="x" aria-label="Mbyll">×</button><h3 style="margin-bottom:1.25rem"><span class="l-sq">Rezervo veturën</span><span class="l-en" lang="en">Book the car</span></h3>
 <form class="form" data-wa="38349895055" data-title="Rezervim – Premium LJ Rent a Car">
 <label><span class="l-sq">Vetura</span><span class="l-en" lang="en">Car</span><select id="bkcar" name="Vetura" data-label="Vetura"><option>VW Polo R-Line</option><option>VW Golf 8</option><option>Škoda Superb</option><option>Audi A4</option><option>VW Tiguan</option><option>Mercedes C-Class</option></select></label>
+<fieldset class="bkx" id="bkx" hidden><legend><span class="l-sq">Ekstra</span><span class="l-en" lang="en">Extras</span></legend></fieldset><input type="hidden" name="Ekstra" data-label="Ekstra" id="bkxv">
 <div class="two"><label><span class="l-sq">Nga</span><span class="l-en" lang="en">From</span><input type="date" name="Nga" data-label="Nga" required></label><label><span class="l-sq">Deri</span><span class="l-en" lang="en">To</span><input type="date" name="Deri" data-label="Deri" required></label></div>
 <label><span class="l-sq">Emri</span><span class="l-en" lang="en">Name</span><input name="Emri" data-label="Emri" required></label>
 <button class="btn btn-primary" type="submit"><span class="l-sq">Dërgo në WhatsApp</span><span class="l-en" lang="en">Send on WhatsApp</span></button><p class="note"><span class="l-sq">Rezervimi konfirmohet nga ne me mesazh.</span><span class="l-en" lang="en">We confirm your booking by message.</span></p></form></dialog>
@@ -314,6 +331,65 @@ d.querySelector('.x').addEventListener('click',function(){d.close()});})();
     var have={};cars.forEach(function(c){have[c.cat]=1});
     chips.querySelectorAll('.chip').forEach(function(x){x.hidden=x.dataset.f!=='all'&&!have[x.dataset.f]});
     filter('all');
+  }).catch(function(){});
+})();
+// Extras: from the Google Sheet "Premium LJ – Ekstrat" (tab "Ekstrat"); built-in list if it can't be read.
+(function(){
+  var SHEET_ID='1djhGeFBu1ygKugqhfWCXOFR_ZcDFqWBlxUgWGcM8Hkc',TAB='Ekstrat';
+  var grid=document.getElementById('xgrid'),box=document.getElementById('bkx'),hidden=document.getElementById('bkxv');if(!grid)return;
+  var IMG='img/ulese-femije.jpg';
+  var list=[{sq:'Ulëse për fëmijë',en:'Child seat',price:'5',daily:true,dsq:'Ulëse e sigurt për bebe dhe fëmijë të vegjël.',den:'A safe seat for babies and small children.',photo:{src:IMG}},
+    {sq:'Shofer shtesë',en:'Additional driver',price:'5',daily:true,dsq:'Një person tjetër mund ta ngasë veturën.',den:'Another person can drive the car.'},
+    {sq:'Navigacion GPS',en:'GPS navigation',price:'3',daily:true,dsq:'Pajisje GPS me harta të Kosovës dhe rajonit.',den:'GPS device with maps of Kosovo and the region.'},
+    {sq:'Dorëzim në adresë',en:'Delivery to your address',price:'10',daily:false,dsq:'E sjellim veturën te shtëpia ose hoteli juaj.',den:'We bring the car to your home or hotel.'}];
+  var picked={};
+  function esc(x){return String(x==null?'':x).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+  function bi(a,b){return '<span class="l-sq">'+a+'</span><span class="l-en" lang="en">'+b+'</span>'}
+  function unit(x){return x.daily?bi(' / ditë',' / day'):bi(' / një herë',' / one-off')}
+  function label(x){return x.sq+' ('+x.price+' €'+(x.daily?'/ditë':', një herë')+')'}
+  function sync(){
+    grid.querySelectorAll('.xc').forEach(function(c){var on=!!picked[c.dataset.k];c.classList.toggle('on',on);c.querySelector('.add').hidden=on;c.querySelector('.rm').hidden=!on;c.querySelector('.btn').setAttribute('aria-pressed',on)});
+    box.querySelectorAll('input').forEach(function(i){i.checked=!!picked[i.value]});
+    hidden.value=list.filter(function(x){return picked[x.sq]}).map(label).join(', ');
+  }
+  function render(){
+    grid.innerHTML=list.map(function(x){var k=esc(x.sq);
+      return '<article class="xc" data-k="'+k+'">'+(x.photo?'<div class="xp"><img src="'+esc(x.photo.src)+'"'+(x.photo.alt?' data-alt="'+esc(x.photo.alt)+'"':'')+' alt="'+k+'" loading="lazy"></div>':'<div class="xp ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg></div>')
+        +'<div class="xb"><h3>'+bi(k,esc(x.en))+'</h3><span class="xpr">'+esc(x.price)+' €<small>'+unit(x)+'</small></span><p>'+bi(esc(x.dsq),esc(x.den))+'</p>'
+        +'<button class="btn btn-line btn-sm" type="button" aria-pressed="false"><span class="add">'+bi('+ Shto','+ Add')+'</span><span class="rm" hidden>'+bi('✓ Shtuar','✓ Added')+'</span></button></div></article>'}).join('');
+    grid.querySelectorAll('.xc').forEach(function(c){var b=c.querySelector('.btn');b.addEventListener('click',function(){
+      var k=c.dataset.k;if(picked[k])delete picked[k];else picked[k]=1;
+      b.querySelector('.add').hidden=!!picked[k];b.querySelector('.rm').hidden=!picked[k];sync()});
+      var im=c.querySelector('img');if(im)im.addEventListener('error',function f(){if(im.dataset.alt){im.src=im.dataset.alt;im.dataset.alt=''}else{im.removeEventListener('error',f);im.parentNode.outerHTML='<div class="xp ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg></div>'}})});
+    box.querySelectorAll('label').forEach(function(l){l.remove()});
+    list.forEach(function(x){var l=document.createElement('label');
+      l.innerHTML='<input type="checkbox" value="'+esc(x.sq)+'">'+bi(esc(x.sq),esc(x.en))+'<small>'+esc(x.price)+' €'+unit(x)+'</small>';
+      l.querySelector('input').addEventListener('change',function(e){if(e.target.checked)picked[x.sq]=1;else delete picked[x.sq];
+        var c=grid.querySelector('.xc[data-k="'+CSS.escape(x.sq)+'"]');if(c){c.querySelector('.add').hidden=!!picked[x.sq];c.querySelector('.rm').hidden=!picked[x.sq]}sync()});
+      box.appendChild(l)});
+    box.hidden=!list.length;
+    Object.keys(picked).forEach(function(k){if(!list.some(function(x){return x.sq===k}))delete picked[k]});
+    sync();
+  }
+  render();
+  function csv(t){var rows=[],r=[],f='',q=false;for(var i=0;i<t.length;i++){var c=t[i];
+    if(q){if(c=='"'){if(t[i+1]=='"'){f+='"';i++}else q=false}else f+=c}
+    else if(c=='"')q=true;else if(c==','){r.push(f);f=''}else if(c=='\n'){r.push(f);rows.push(r);r=[];f=''}else if(c!='\r')f+=c}
+    if(f||r.length){r.push(f);rows.push(r)}return rows}
+  function img(u){u=(u||'').trim();var m=u.match(/\/d\/([\w-]{20,})/)||u.match(/[?&]id=([\w-]{20,})/);
+    if(m)return{src:'https://lh3.googleusercontent.com/d/'+m[1]+'=w800',alt:'https://drive.google.com/thumbnail?id='+m[1]+'&sz=w800'};
+    return /^https?:\/\//.test(u)||/^[\w\/.-]+\.(jpe?g|png|webp)$/i.test(u)?{src:u}:null}
+  function norm(x){return (x||'').toLowerCase().trim()}
+  fetch('https://docs.google.com/spreadsheets/d/'+SHEET_ID+'/gviz/tq?tqx=out:csv&headers=1&sheet='+encodeURIComponent(TAB),{cache:'no-store'})
+  .then(function(r){return r.ok?r.text():''}).then(function(t){
+    if(!t||t.trim().charAt(0)=='<')return;
+    var rows=csv(t),h=(rows.shift()||[]).map(norm);
+    function col(re,d){for(var i=0;i<h.length;i++)if(re.test(h[i]))return i;return d}
+    var C={sq:col(/^ekstra/,0),en:col(/^extra/,1),price:col(/çmim|cmim|price/,2),how:col(/llogarit|per/,3),dsq:col(/përshkrim|pershkrim/,4),den:col(/descr/,5),photo:col(/foto|photo/,6),on:col(/aktiv|active/,7)};
+    var l=rows.map(function(r){return{sq:(r[C.sq]||'').trim(),en:(r[C.en]||r[C.sq]||'').trim(),price:(r[C.price]||'').replace(/[^\d.,]/g,''),
+      daily:!/herë|here|once|one/.test(norm(r[C.how])),dsq:(r[C.dsq]||'').trim(),den:(r[C.den]||r[C.dsq]||'').trim(),photo:img(r[C.photo]),off:/^(jo|no)$/.test(norm(r[C.on]))}})
+      .filter(function(x){return x.sq&&!x.off});
+    list=l;render();document.getElementById('ekstra').hidden=!l.length;
   }).catch(function(){});
 })();
 </script>
