@@ -351,7 +351,7 @@ section{padding:clamp(4.5rem,9vw,7.5rem) 0}
 .cart>aside{position:absolute;top:0;right:0;bottom:0;width:min(440px,100vw);background:#fff;color:var(--ink);display:flex;flex-direction:column;transform:translateX(100%);transition:transform .5s var(--e)}
 .cart.on>aside{transform:none}
 .ch{display:flex;align-items:center;justify-content:space-between;padding:1rem 1.2rem;border-bottom:1px solid var(--line)}
-.ch h3{font-size:1.4rem}
+.ch h3{font-size:1.4rem;white-space:nowrap}
 .chr{display:flex;align-items:center;gap:.5rem}
 .clr{white-space:nowrap;display:inline-flex;align-items:center;gap:.35rem;font:inherit;font-size:.85rem;font-weight:600;padding:.45rem .8rem;border-radius:99px;border:1px solid var(--line);background:none;color:#555;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
 .clr:hover{border-color:var(--red);color:var(--red2)}
@@ -612,7 +612,7 @@ D.addEventListener('click',function(e){var b=e.target.closest('.qty button');if(
 var rail=D.querySelector('.rail');D.querySelectorAll('.railnav button').forEach(function(b){b.addEventListener('click',function(){rail.scrollBy({left:(+b.dataset.d)*320,behavior:RM?'auto':'smooth'})})});
 // ---- cart drawer ----
 var loc=null,locBusy=false,clrB=D.querySelector('.clr'),clrT=null;
-function clrLabel(){clrB.querySelector('.clt').textContent=clrB.classList.contains('arm')?T('Po, pastroje','Yes, clear'):T('Pastro','Clear')}
+function clrLabel(){clrB.querySelector('.clt').textContent=clrB.classList.contains('arm')?T('Po, pastroje','Yes, clear it'):T('Pastro shportën','Clear cart')}
 function disarm(){clearTimeout(clrT);clrB.classList.remove('arm');clrLabel()}
 clrB.addEventListener('click',function(){
  if(!clrB.classList.contains('arm')){clrB.classList.add('arm');clrLabel();clrT=setTimeout(disarm,3000);return}
