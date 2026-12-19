@@ -173,6 +173,7 @@ dialog .x{float:right;background:none;border:0;font-size:1.5rem;cursor:pointer;c
 .bkx label small{margin-left:auto;color:var(--muted)}
 .bkx input{accent-color:var(--accent)}
 .nav .brand img{display:block;height:46px;width:auto}@media(max-width:600px){.nav .brand img{height:30px}}
+.fc .pr,.xc .xpr{white-space:nowrap}
 .btn[disabled]{cursor:not-allowed;opacity:.55}
 :root{color-scheme:dark}.plan,.inq,dialog{color-scheme:dark}.qbar label,.dbar label{min-width:0}</style>
 </head>
@@ -322,7 +323,7 @@ d.querySelector('.x').addEventListener('click',function(){d.close()});})();
     var C={name:col(/^vetur|^car/,0),cat:col(/kategor|categ/,1),price:col(/çmim|cmim|price/,2),sq:col(/përshkrim|pershkrim/,3),en:col(/descr|english/,4),
            photo:col(/foto|photo/,5),status:col(/status/,6),until:col(/lirë nga|lire nga|from/,7)};
     var today=new Date();today.setHours(0,0,0,0);
-    var cars=rows.map(function(r){return{name:(r[C.name]||'').trim(),cat:CAT[norm(r[C.cat])]||'other',price:(r[C.price]||'').replace(/[^\d.,]/g,''),
+    var cars=rows.map(function(r){return{name:(r[C.name]||'').trim(),cat:CAT[norm(r[C.cat])]||'other',price:(r[C.price]||'').replace(/[^\d.,]/g,'').replace(/[.,]+$/,''),
       sq:(r[C.sq]||'').trim(),en:(r[C.en]||r[C.sq]||'').trim(),photo:img(r[C.photo]),busy:isBusy(r[C.status]),until:date(r[C.until])}})
       .filter(function(c){return c.name});
     if(!cars.length)return;
@@ -393,7 +394,7 @@ d.querySelector('.x').addEventListener('click',function(){d.close()});})();
     var rows=csv(t),h=(rows.shift()||[]).map(norm);
     function col(re,d){for(var i=0;i<h.length;i++)if(re.test(h[i]))return i;return d}
     var C={sq:col(/^ekstra/,0),en:col(/^extra/,1),price:col(/çmim|cmim|price/,2),how:col(/llogarit|per/,3),dsq:col(/përshkrim|pershkrim/,4),den:col(/descr/,5),photo:col(/foto|photo/,6),on:col(/aktiv|active/,7)};
-    var l=rows.map(function(r){return{sq:(r[C.sq]||'').trim(),en:(r[C.en]||r[C.sq]||'').trim(),price:(r[C.price]||'').replace(/[^\d.,]/g,''),
+    var l=rows.map(function(r){return{sq:(r[C.sq]||'').trim(),en:(r[C.en]||r[C.sq]||'').trim(),price:(r[C.price]||'').replace(/[^\d.,]/g,'').replace(/[.,]+$/,''),
       daily:!/herë|here|once|one/.test(norm(r[C.how])),dsq:(r[C.dsq]||'').trim(),den:(r[C.den]||r[C.dsq]||'').trim(),photo:img(r[C.photo]),off:/^(jo|no)$/.test(norm(r[C.on]))}})
       .filter(function(x){return x.sq&&!x.off});
     list=l;render();document.getElementById('ekstra').hidden=!l.length;
