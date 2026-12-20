@@ -148,7 +148,7 @@ section{padding:clamp(4.5rem,9vw,7.5rem) 0}
 .mnav.on{opacity:1;pointer-events:auto}
 .mnav>div{position:absolute;top:0;right:0;bottom:0;width:min(340px,86vw);background:var(--ink);color:#fff;padding:1.2rem 1.4rem;display:flex;flex-direction:column;transform:translateX(100%);transition:transform .5s var(--e)}
 .mnav.on>div{transform:none}
-.mnav .x{align-self:flex-end;width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:none;color:#fff;font-size:1.3rem;cursor:pointer}
+.mnav .x{align-self:flex-end;width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:none;color:#fff;font-size:1.3rem;cursor:pointer;padding:0;display:inline-grid;place-items:center;flex:none}
 .mnav nav a{display:block;padding:.85rem 0;border-bottom:1px solid rgba(255,255,255,.1);color:#fff;text-decoration:none;font-family:'Plus Jakarta Sans',sans-serif;font-size:1.35rem;font-weight:800}
 /* hero */
 .hero{position:relative;overflow:hidden;background:var(--ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='28' viewBox='0 0 56 28'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.07' stroke-width='1.2'%3E%3Ccircle cx='28' cy='28' r='26'/%3E%3Ccircle cx='28' cy='28' r='19'/%3E%3Ccircle cx='28' cy='28' r='12'/%3E%3Ccircle cx='0' cy='14' r='26'/%3E%3Ccircle cx='0' cy='14' r='19'/%3E%3Ccircle cx='0' cy='14' r='12'/%3E%3Ccircle cx='56' cy='14' r='26'/%3E%3Ccircle cx='56' cy='14' r='19'/%3E%3Ccircle cx='56' cy='14' r='12'/%3E%3C/g%3E%3C/svg%3E") repeat;color:#fff;padding:clamp(2.5rem,6vw,4.5rem) 0 clamp(3rem,7vw,5.5rem)}
@@ -368,7 +368,7 @@ section{padding:clamp(4.5rem,9vw,7.5rem) 0}
 .clr:hover{border-color:var(--red);color:var(--red2)}
 .clr.arm{background:var(--red);border-color:var(--red);color:#fff}
 .clr[hidden]{display:none}
-.ch .x{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:none;font-size:1.3rem;cursor:pointer}
+.ch .x{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:none;font-size:1.3rem;cursor:pointer;padding:0;display:inline-grid;place-items:center;flex:none;color:inherit}
 .cb{flex:1;overflow:auto;padding:1rem 1.2rem;display:grid;gap:.2rem;align-content:start}
 .cl{display:grid;grid-template-columns:1fr auto;gap:.3rem .8rem;padding:.75rem 0;border-bottom:1px dashed var(--line)}
 .cl b{font-weight:600}.cl>.num{font-weight:700;text-align:right}
@@ -454,7 +454,8 @@ section{padding:clamp(4.5rem,9vw,7.5rem) 0}
 .bump{animation:bump .45s cubic-bezier(.3,1.6,.5,1)}
 @keyframes bump{0%{transform:scale(1)}40%{transform:scale(1.12)}100%{transform:scale(1)}}
 @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}.hero>img{animation:none}.ph:hover img{transform:none}}
-.plan,.inq,dialog{color-scheme:dark}.qbar label,.dbar label{min-width:0}</style>
+.plan,.inq,dialog{color-scheme:dark}.qbar label,.dbar label{min-width:0}.x .xi{width:16px;height:16px;display:block}
+</style>
 </head>
 <body>
 <div class="demo"><span class="l-sq">Demo falas nga Olt Bajrami për Sushi Bar Wasabi. Çmimet, ofertat dhe fotot me nënvizim me pika janë shembuj.</span><span class="l-en" lang="en">Free demo by Olt Bajrami for Sushi Bar Wasabi. Prices, offers and photos underlined with dots are examples.</span></div>
@@ -462,7 +463,7 @@ section{padding:clamp(4.5rem,9vw,7.5rem) 0}
 <nav class="hl" aria-label="Kryesore"><a href="#menyja"><span class="l-sq">Menyja</span><span class="l-en" lang="en">Menu</span></a><a href="#ofertat"><span class="l-sq">Ofertat</span><span class="l-en" lang="en">Offers</span></a><a href="#historia"><span class="l-sq">Historia</span><span class="l-en" lang="en">Our story</span></a><a href="#galeria"><span class="l-sq">Galeria</span><span class="l-en" lang="en">Gallery</span></a><a href="#kontakti"><span class="l-sq">Kontakti</span><span class="l-en" lang="en">Contact</span></a></nav>
 <div class="hact"><div class="lang" role="group" aria-label="Gjuha / Language"><button data-l="sq" aria-pressed="true">SQ</button><button data-l="en" aria-pressed="false">EN</button></div><button type="button" class="btn btn-primary cartb" data-cart><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 8h14l-1 12H6zM9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="lbl"><span class="l-sq">Shporta</span><span class="l-en" lang="en">Cart</span></span><span class="cnt num">0</span></button>
 <button type="button" class="burger" aria-label="Menyja / Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div></div></header>
-<div class="mnav" aria-hidden="true"><div><button type="button" class="x" aria-label="Mbyll / Close">×</button><nav><a href="#menyja"><span class="l-sq">Menyja</span><span class="l-en" lang="en">Menu</span></a><a href="#ofertat"><span class="l-sq">Ofertat</span><span class="l-en" lang="en">Offers</span></a><a href="#historia"><span class="l-sq">Historia</span><span class="l-en" lang="en">Our story</span></a><a href="#galeria"><span class="l-sq">Galeria</span><span class="l-en" lang="en">Gallery</span></a><a href="#kontakti"><span class="l-sq">Kontakti</span><span class="l-en" lang="en">Contact</span></a></nav></div></div>
+<div class="mnav" aria-hidden="true"><div><button type="button" class="x" aria-label="Mbyll / Close"><svg class="xi" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></button><nav><a href="#menyja"><span class="l-sq">Menyja</span><span class="l-en" lang="en">Menu</span></a><a href="#ofertat"><span class="l-sq">Ofertat</span><span class="l-en" lang="en">Offers</span></a><a href="#historia"><span class="l-sq">Historia</span><span class="l-en" lang="en">Our story</span></a><a href="#galeria"><span class="l-sq">Galeria</span><span class="l-en" lang="en">Gallery</span></a><a href="#kontakti"><span class="l-sq">Kontakti</span><span class="l-en" lang="en">Contact</span></a></nav></div></div>
 <main>
 <section class="hero" id="top"><div class="wrap hg"><div>
 <span class="kicker"><i></i><span class="hrs"><span class="l-sq">E hënë–e premte 15:00–23:00 · Fundjavë 11:30–23:00</span><span class="l-en" lang="en">Mon–Fri 15:00–23:00 · Weekends 11:30–23:00</span></span></span>
@@ -526,7 +527,7 @@ section{padding:clamp(4.5rem,9vw,7.5rem) 0}
 <div><h4><span class="l-sq">Kontakti</span><span class="l-en" lang="en">Contact</span></h4><ul><li><a href="tel:+38346250872">(+383) 46 250 872</a></li><li><span class="l-sq">Rruga Abdullah Tahiri nr. 109, Gjilan</span><span class="l-en" lang="en">109 Abdullah Tahiri St, Gjilan</span></li><li><a href="https://www.instagram.com/sushibar.wasabi/" target="_blank" rel="noopener">Instagram</a></li></ul></div></div>
 <div class="wrap fb"><span>© 2026 Sushi Bar Wasabi</span><span><span class="l-sq">Demo nga Olt Bajrami. Fotot: Unsplash dhe sushibar-wasabi.com.</span><span class="l-en" lang="en">Demo by Olt Bajrami. Photos: Unsplash and sushibar-wasabi.com.</span></span></div></footer>
 
-<div class="cart" aria-hidden="true"><aside role="dialog" aria-label="Shporta / Cart"><div class="ch"><h3><span class="l-sq">Porosia jote</span><span class="l-en" lang="en">Your order</span></h3><div class="chr"><button type="button" class="clr" hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg><span class="clt"></span></button><button type="button" class="x" aria-label="Mbyll / Close">×</button></div></div>
+<div class="cart" aria-hidden="true"><aside role="dialog" aria-label="Shporta / Cart"><div class="ch"><h3><span class="l-sq">Porosia jote</span><span class="l-en" lang="en">Your order</span></h3><div class="chr"><button type="button" class="clr" hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg><span class="clt"></span></button><button type="button" class="x" aria-label="Mbyll / Close"><svg class="xi" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></button></div></div>
 <div class="cb"></div>
 <div class="cf"><div class="seg" role="group"><button type="button" data-m="delivery"><span class="l-sq">Dërgesë</span><span class="l-en" lang="en">Delivery</span></button><button type="button" data-m="pickup"><span class="l-sq">E marr vetë</span><span class="l-en" lang="en">Pick-up</span></button></div>
 <div class="bar"><i></i></div><p class="dv"></p>
