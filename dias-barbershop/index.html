@@ -159,7 +159,7 @@ section{padding:clamp(5rem,11vw,9rem) 0;position:relative}
   radial-gradient(80% 60% at 70% 20%,rgba(201,164,92,.10),transparent 60%),
   linear-gradient(155deg,#1B1A17,#101011 60%,#0C0C0D);border:1px solid var(--line2);overflow:hidden;display:grid;place-items:center}
 .ph::before{content:"";position:absolute;inset:10px;border:1px solid rgba(201,164,92,.14);pointer-events:none;z-index:2}
-.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.85) contrast(1.03);transition:transform 1.2s var(--e),filter .8s}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:contrast(1.02);transition:transform 1.2s var(--e),filter .8s}
 .ph:hover img{transform:scale(1.04)}
 .ph .lbl{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:.7rem;color:var(--dim);font-size:.68rem;letter-spacing:.24em;text-transform:uppercase;text-align:center;padding:1rem}
 .ph .lbl svg{width:26px;height:26px;color:rgba(201,164,92,.45)}
@@ -274,7 +274,7 @@ footer a:hover{color:var(--gold-hi)}
   <symbol id="i-arl" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.5" d="M19 12H5M11 6l-6 6 6 6"/></symbol>
 </svg>
 
-<div class="demo"><span class="hr">Besplatni demo od Rari Design za DIAS Barbershop. Cijene i fotografije s točkastim podcrtavanjem su primjeri.</span><span class="en" lang="en">Free demo by Rari Design for DIAS Barbershop. Prices and photos underlined with dots are examples.</span></div>
+<div class="demo"><span class="hr">Besplatni demo od Rari Design za DIAS Barbershop. Cijene s točkastim podcrtavanjem su primjeri. Fotografije: @diasbarberstudio.</span><span class="en" lang="en">Free demo by Rari Design for DIAS Barbershop. Prices underlined with dots are examples. Photos: @diasbarberstudio.</span></div>
 
 <!-- ============ NAVBAR ============ -->
 <header class="nav" id="nav">
@@ -313,7 +313,7 @@ footer a:hover{color:var(--gold-hi)}
   <div class="hero-bg">
     <div class="ph-hero"></div>
     <!-- PHOTO SLOT — HERO BACKGROUND: interior / chairs from Google Maps → media/hero.jpg -->
-    <img src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?auto=format&fit=crop&w=2000&q=75" alt="Barber chairs under warm lights (demo photo)" fetchpriority="high">
+    <img style="object-position:center 35%" src="media/studio-cut.jpg" alt="Barber at work under the hexagon lights at DIAS" fetchpriority="high">
   </div>
   <svg class="hero-mark" viewBox="0 0 64 64" aria-hidden="true"><use href="#mark"/></svg>
     <div class="wrap">
@@ -386,17 +386,17 @@ footer a:hover{color:var(--gold-hi)}
     <h2 class="rv d1" style="margin-top:1.2rem"><span class="hr">Ruke iza <em>reza</em></span><span class="en">The hands behind <em>the cut</em></span></h2>
     <div class="grid">
       <!-- PHOTO SLOT — BARBER: Ardit portrait (from Instagram) → media/ardit.jpg -->
-      <div class="barber rv"><div class="ph"><img src="https://images.unsplash.com/photo-1605497788044-5a32c7078486?auto=format&fit=crop&w=900&q=75" alt="Barber at work (demo photo)" loading="lazy" style="object-position:center 30%"></div><h3>Ardit</h3><p>Barber · DIAS</p></div>
+      <div class="barber rv"><div class="ph"><img style="object-position:center 20%" src="media/barber-back.jpg" alt="DIAS barber" loading="lazy"></div><h3>Ardit</h3><p>Barber · DIAS</p></div>
       <!-- PHOTO SLOTS — remaining barbers: copy the block above, replace name, role and photo -->
-      <div class="barber open rv d1"><div class="ph"><img src="https://images.unsplash.com/photo-1647140655214-e4a2d914971f?auto=format&fit=crop&w=900&q=75" alt="Barber at work (demo photo)" loading="lazy" style="object-position:center"></div><h3 class="mock" title="Primjer / Placeholder"><span class="hr">Ime brijača</span><span class="en">Barber name</span></h3><p>Šibenik</p></div>
-      <div class="barber open rv d2"><div class="ph"><img src="https://images.pexels.com/photos/3998429/pexels-photo-3998429.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Barber at work (demo photo)" loading="lazy" style="object-position:center 35%"></div><h3 class="mock" title="Primjer / Placeholder"><span class="hr">Ime brijača</span><span class="en">Barber name</span></h3><p>Trogir</p></div>
-      <div class="barber open rv d3"><div class="ph"><img src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?auto=format&fit=crop&w=900&q=75" alt="Barber at work (demo photo)" loading="lazy" style="object-position:center"></div><h3 class="mock" title="Primjer / Placeholder"><span class="hr">Ime brijača</span><span class="en">Barber name</span></h3><p>Trogir</p></div>
+      <div class="barber open rv d1"><div class="ph"><img style="object-position:center 30%" src="media/beard-razor.jpg" alt="Barber shaping a beard with a straight razor" loading="lazy"></div><h3 class="mock" title="Primjer / Placeholder"><span class="hr">Ime brijača</span><span class="en">Barber name</span></h3><p>Šibenik</p></div>
+      <div class="barber open rv d2"><div class="ph"><img style="object-position:center 30%" src="media/taper-bw.jpg" alt="Barber finishing a taper fade" loading="lazy"></div><h3 class="mock" title="Primjer / Placeholder"><span class="hr">Ime brijača</span><span class="en">Barber name</span></h3><p>Trogir</p></div>
+      <div class="barber open rv d3"><div class="ph"><img style="object-position:60% 40%" src="media/studio-cut.jpg" alt="Barber cutting a skin fade" loading="lazy"></div><h3 class="mock" title="Primjer / Placeholder"><span class="hr">Ime brijača</span><span class="en">Barber name</span></h3><p>Trogir</p></div>
     </div>
   </div>
 </section>
 
 <!-- ============ GALLERY ============ -->
-<!-- PHOTO SLOTS — GALLERY: demo stock photos (Unsplash/Pexels) for now; swap each src for their own Google Maps / Instagram shots. Keep the class (t/s/w/x) to keep the masonry rhythm:
+<!-- PHOTO SLOTS — GALLERY: photos from @diasbarberstudio (screenshots, cropped) in media/. Swap in originals from the shop for sharper versions. Keep the class (t/s/w/x) to keep the masonry rhythm:
      t = tall 3:4, s = square, w = wide 4:3, x = portrait 4:5 -->
 <section class="gallery" id="gallery">
   <div class="wrap">
@@ -405,15 +405,15 @@ footer a:hover{color:var(--gold-hi)}
       <a href="https://www.instagram.com/diasbarberstudio" target="_blank" rel="noopener" class="btn btn-line rv d2"><svg><use href="#i-ig"/></svg>@diasbarberstudio</a>
     </div>
     <div class="masonry">
-      <figure class="ph t rv"><img src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?auto=format&fit=crop&w=900&q=75" alt="Skin Fade (demo photo)" loading="lazy"><figcaption>Skin Fade</figcaption></figure>
-      <figure class="ph w rv d1"><img src="https://images.pexels.com/photos/1813272/pexels-photo-1813272.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Studio (demo photo)" loading="lazy"><figcaption>Studio</figcaption></figure>
-      <figure class="ph s rv d2"><img src="https://images.pexels.com/photos/897262/pexels-photo-897262.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Line-up (demo photo)" loading="lazy"><figcaption>Line-up</figcaption></figure>
-      <figure class="ph x rv"><img src="https://images.unsplash.com/photo-1605497788044-5a32c7078486?auto=format&fit=crop&w=900&q=75" alt="Styling (demo photo)" loading="lazy"><figcaption>Styling</figcaption></figure>
-      <figure class="ph t rv d1"><img src="https://images.unsplash.com/photo-1647140655214-e4a2d914971f?auto=format&fit=crop&w=900&q=75" alt="Scissor Cut (demo photo)" loading="lazy"><figcaption>Scissor Cut</figcaption></figure>
-      <figure class="ph w rv d2"><img src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&w=1200&q=75" alt="Tools (demo photo)" loading="lazy"><figcaption>Tools</figcaption></figure>
-      <figure class="ph s rv"><img src="https://images.pexels.com/photos/1319460/pexels-photo-1319460.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Detail (demo photo)" loading="lazy"><figcaption>Detail</figcaption></figure>
-      <figure class="ph x rv d1"><img src="https://images.pexels.com/photos/3998429/pexels-photo-3998429.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Beard Sculpt (demo photo)" loading="lazy"><figcaption>Beard Sculpt</figcaption></figure>
-      <figure class="ph t rv d2"><img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=1200&q=75" alt="Hot Razor (demo photo)" loading="lazy"><figcaption>Hot Razor</figcaption></figure>
+      <figure class="ph t rv"><img src="media/taper-fade.jpg" alt="Taper fade" loading="lazy"><figcaption>Taper Fade</figcaption></figure>
+      <figure class="ph w rv d1"><img src="media/mullet.jpg" alt="Textured mullet with low taper" loading="lazy"><figcaption>Mullet</figcaption></figure>
+      <figure class="ph s rv d2"><img src="media/beard-fade.jpg" alt="Low fade with full beard" loading="lazy"><figcaption>Beard &amp; Fade</figcaption></figure>
+      <figure class="ph x rv"><img src="media/buzz-cut.jpg" alt="Buzz cut with skin fade" loading="lazy"><figcaption>Buzz Cut</figcaption></figure>
+      <figure class="ph t rv d1"><img src="media/low-fade.jpg" alt="Low skin fade" loading="lazy"><figcaption>Low Fade</figcaption></figure>
+      <figure class="ph w rv d2"><img src="media/taper-bw.jpg" alt="Taper fade in progress" loading="lazy"><figcaption>Taper</figcaption></figure>
+      <figure class="ph s rv"><img src="media/textured-fade.jpg" alt="Textured crop with mid fade" loading="lazy"><figcaption>Textured Crop</figcaption></figure>
+      <figure class="ph x rv d1"><img src="media/beard-razor.jpg" alt="Straight razor beard line-up" loading="lazy"><figcaption>Razor Line-up</figcaption></figure>
+      <figure class="ph t rv d2"><img src="media/studio-cut.jpg" alt="In the chair at DIAS" loading="lazy"><figcaption>Studio</figcaption></figure>
     </div>
   </div>
 </section>
@@ -430,7 +430,7 @@ footer a:hover{color:var(--gold-hi)}
     <div class="cards">
       <!-- ŠIBENIK -->
       <article class="card rv">
-        <!-- PHOTO SLOT — replace with the real Šibenik storefront from Google Maps --><div class="ph"><img src="https://images.pexels.com/photos/1813272/pexels-photo-1813272.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="DIAS Barbershop Šibenik (demo photo)" loading="lazy"></div>
+        <!-- PHOTO SLOT — replace with the real Šibenik storefront from Google Maps --><div class="ph"><img style="object-position:center 30%" src="media/beard-razor.jpg" alt="DIAS Barbershop Šibenik" loading="lazy"></div>
         <div class="body">
           <div class="kicker">
             <span class="rating"><b>4.8</b><span class="stars">★★★★★</span><small>105+ Google</small></span>
@@ -450,7 +450,7 @@ footer a:hover{color:var(--gold-hi)}
       </article>
       <!-- TROGIR -->
       <article class="card rv d1">
-        <!-- PHOTO SLOT — replace with the real Trogir storefront from Google Maps --><div class="ph"><img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=1200&q=75" alt="DIAS Barbershop Trogir (demo photo)" loading="lazy"></div>
+        <!-- PHOTO SLOT — replace with the real Trogir storefront from Google Maps --><div class="ph"><img style="object-position:center 30%" src="media/mullet.jpg" alt="DIAS Barbershop Trogir" loading="lazy"></div>
         <div class="body">
           <div class="kicker">
             <span class="rating"><b>4.8</b><span class="stars">★★★★★</span><small>166+ Google</small></span>
@@ -523,7 +523,7 @@ footer a:hover{color:var(--gold-hi)}
         <a href="https://www.tiktok.com/@diasbarbershop1" target="_blank" rel="noopener"><svg><use href="#i-tt"/></svg>@diasbarbershop1</a>
       </div></div>
     </div>
-    <div class="fbot"><span>© 2026 DIAS Barbershop · Šibenik · Trogir</span><span><span class="hr">Demo od Rari Design. Fotografije: Unsplash, Pexels.</span><span class="en">Demo by Rari Design. Photos: Unsplash, Pexels.</span></span></div>
+    <div class="fbot"><span>© 2026 DIAS Barbershop · Šibenik · Trogir</span><span><span class="hr">Demo od Rari Design. Fotografije: @diasbarberstudio.</span><span class="en">Demo by Rari Design. Photos: @diasbarberstudio.</span></span></div>
   </div>
 </footer>
 
