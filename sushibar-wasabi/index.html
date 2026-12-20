@@ -650,7 +650,7 @@ function locUI(msg,isErr){var t=locB.querySelector('.lt');
  locB.classList.toggle('ok',!!loc);
  if(msg!=null){locS.innerHTML=msg;locS.classList.toggle('err',!!isErr)}
  else if(loc){locS.classList.remove('err');locS.innerHTML=T('Saktësia ±','Accuracy ±')+Math.round(loc.acc)+' m · <a href="'+mapsUrl()+'" target="_blank" rel="noopener">'+T('Shiko në hartë','View on map')+'</a> · '+T('Prek butonin për ta rifreskuar.','Tap the button to refresh it.')}
- else{locS.classList.remove('err');locS.textContent=T('Korrieri të gjen me pinin e saktë në hartë. Shkruaj edhe hyrjen dhe katin.','The courier finds you by the exact map pin. Add your entrance and floor too.')}}
+ else{locS.classList.remove('err');locS.textContent=T('Korrieri të gjen me pinin e saktë në hartë. Vendos detaje rreth lokacionit, ndihmesa për korrierin.','The courier finds you by the exact map pin. Add details about your location to help the courier.')}}
 function mapsUrl(){return 'https://maps.google.com/?q='+loc.lat.toFixed(6)+','+loc.lng.toFixed(6)}
 function getLoc(){
  if(!navigator.geolocation||!W.isSecureContext){locUI(T('Ky shfletues nuk e jep vendndodhjen. Na thirr në 046 250 872 për ta porositur.','This browser can’t share your location. Call us on 046 250 872 to order.'),true);return}
