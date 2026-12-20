@@ -47,6 +47,19 @@ h2 .count{color:var(--muted);font-weight:500;font-size:.92rem}
 .msgrow{display:grid;gap:8px}
 .msgrow .btns{justify-content:flex-end}
 
+/* tabs */
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px}
+.tab{border:0;border-radius:10px;padding:10px;background:none;font-weight:700;cursor:pointer;color:var(--muted)}
+.tab[aria-selected=true]{background:var(--ink);color:#111}
+.ord{display:flex;flex-direction:column;gap:2px;flex:none}
+.ord button{width:30px;height:24px;border-radius:7px;border:1px solid var(--line);background:var(--card2);color:var(--ink);cursor:pointer;display:grid;place-items:center;padding:0}
+.ord button:disabled{opacity:.3;cursor:default}
+.ord svg{width:14px;height:14px}
+.ti .badge{display:inline-block;font-style:normal;white-space:nowrap;line-height:1.3;font-size:.68rem;letter-spacing:.04em;font-weight:800;background:var(--warn);color:#111;border-radius:6px;padding:2px 7px;margin-bottom:3px}
+.hint{font-size:.78rem;color:var(--muted);margin-top:-4px}
+.card.big{border-color:rgba(234,179,8,.45)}
+.card.big .thumb{width:76px}
+
 /* toolbar */
 .tools{position:sticky;top:53px;z-index:4;background:var(--bg);padding:10px 0 8px;display:grid;gap:8px}
 .search{position:relative}
@@ -67,7 +80,7 @@ h2 .count{color:var(--muted);font-weight:500;font-size:.92rem}
 .thumb.none{background:var(--card2);display:grid;place-items:center;color:var(--muted);font-size:.65rem;text-align:center}
 .ti{flex:1;min-width:0}
 .ti b{display:block;font-size:.98rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ti span{color:var(--muted);font-size:.86rem}
+.ti span{color:var(--muted);font-size:.86rem;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ti s{color:#777;margin-right:4px}
 .vis{flex:none;border:1px solid var(--line);background:var(--card2);border-radius:999px;padding:7px 11px;font-size:.78rem;font-weight:700;cursor:pointer;white-space:nowrap}
 .vis.on{color:var(--ok);border-color:rgba(34,197,94,.35);background:rgba(34,197,94,.1)}
@@ -145,6 +158,11 @@ legend{font-size:.8rem;color:var(--muted);margin-bottom:6px;padding:0}
       </div>
     </section>
 
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" aria-selected="true" data-tab="menu">Menyja</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="offers">Ofertat</button>
+    </div>
+    <section id="tab-menu">
     <h2>Menyja <span class="count" id="count"></span></h2>
     <p class="muted" style="margin-top:-6px">Prekni një pjatë për ta ndryshuar dhe shtypni <b>Ruaj</b>. Me butonin <b>Në meny / E fshehur</b> e hiqni një pjatë nga faqja kur mbaron. Faqja përditësohet brenda një minute.</p>
     <div class="tools">
@@ -153,6 +171,16 @@ legend{font-size:.8rem;color:var(--muted);margin-bottom:6px;padding:0}
     </div>
     <button class="add" type="button" id="addItem">+ Shto pjatë</button>
     <div id="items"><div class="loading"><span class="spin"></span> Duke ngarkuar…</div></div>
+    </section>
+    <section id="tab-offers" hidden>
+      <h2>Oferta e rekomanduar</h2>
+      <p class="muted" style="margin-top:-6px">Karta e madhe me foto në krye të seksionit "Ofertat".</p>
+      <div id="bigOffer"></div>
+      <h2>Ofertat e tjera <span class="count" id="offerCount"></span></h2>
+      <p class="muted" style="margin-top:-6px">Kartat e zeza poshtë saj. Me shigjetat ndryshoni renditjen. Çmimi ndryshohet edhe te pjata në meny.</p>
+      <button class="add" type="button" id="addOffer">+ Shto ofertë</button>
+      <div id="offers"></div>
+    </section>
   </main>
 </div>
 
@@ -169,7 +197,7 @@ var ALLERGENS = ['Peshk', 'Krustace', 'Molusqe', 'Soje', 'Qumësht', 'Gluten', '
 
 var pin = '';
 try { pin = localStorage.getItem('wasabi_pin') || ''; } catch (e) {}
-var data = { items: [], cats: [], open: true, msg: '' };
+var data = { items: [], offers: [], cats: [], open: true, msg: '' };
 var filter = { cat: 'all', q: '' };
 var openRows = {};
 
@@ -196,7 +224,7 @@ function api(action, extra) {
     .then(function (r) { if (!r.ok) throw new Error('Gabim lidhjeje (' + r.status + ').'); return r.json(); })
     .then(function (j) {
       if (!j.ok) { if (j.badPin) logout(true); throw new Error(j.error || 'Diçka shkoi keq.'); }
-      if (j.items) { data.items = j.items; data.cats = j.cats || []; data.open = j.open !== false; data.msg = j.msg || ''; }
+      if (j.items) { data.items = j.items; data.offers = j.offers || []; data.cats = j.cats || []; data.open = j.open !== false; data.msg = j.msg || ''; }
       return j;
     });
 }
@@ -226,7 +254,14 @@ function load() {
     $('#items').innerHTML = '<div class="loading">' + esc(err.message) + '<br><br><button class="btn" type="button" onclick="load()">Provo përsëri</button></div>';
   });
 }
-function render() { renderStatus(); renderChips(); renderItems(); }
+function render() { renderStatus(); renderChips(); renderItems(); renderOffers(); }
+document.querySelectorAll('.tab').forEach(function (t) {
+  t.addEventListener('click', function () {
+    document.querySelectorAll('.tab').forEach(function (x) { x.setAttribute('aria-selected', x === t); });
+    $('#tab-menu').hidden = t.dataset.tab !== 'menu'; $('#tab-offers').hidden = t.dataset.tab !== 'offers';
+    window.scrollTo(0, $('.tabs').offsetTop - 60);
+  });
+});
 
 // ---------- store status ----------
 function renderStatus() {
@@ -407,6 +442,138 @@ $('#addItem').addEventListener('click', function () {
   var cat = filter.cat !== 'all' && filter.cat !== 'hidden' ? filter.cat : (catsInUse()[0] || '');
   var el = itemCard({ cat: cat, show: 'Po', feat: 'Jo' }, true);
   $('#items').prepend(el); el.querySelector('[name=name]').focus();
+});
+
+// ---------- offers ----------
+var UP = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>';
+var DOWN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+function dishOf(name) { var n = norm(name); return data.items.filter(function (i) { return norm(i.name) === n; })[0] || null; }
+function offerCard(o, isNew, pos, total) {
+  var el = document.createElement('article'); el.className = 'card' + (o.big ? ' big' : '') + (isNew || o.big ? ' open' : '');
+  var st = { photo: o.photo || '', show: norm(o.show) === 'jo' ? 'Jo' : 'Po' };
+  var d0 = dishOf(o.dish);
+  var dishes = data.items.map(function (i) { return '<option value="' + esc(i.name) + '">' + esc(i.name) + ' · ' + esc(eur(i.price)) + (norm(i.show) === 'jo' ? ' (e fshehur)' : '') + '</option>'; }).join('');
+  el.innerHTML =
+    '<div class="top" role="button" tabindex="0" aria-expanded="' + (isNew || !!o.big) + '">' +
+      (!o.big && !isNew ? '<div class="ord"><button type="button" class="up" aria-label="Lart"' + (pos === 0 ? ' disabled' : '') + '>' + UP + '</button><button type="button" class="dn" aria-label="Poshtë"' + (pos === total - 1 ? ' disabled' : '') + '>' + DOWN + '</button></div>' : '') +
+      '<div class="thumb"></div><div class="ti">' + (o.big ? '<em class="badge">E REKOMANDUAR</em>' : '') + '<b></b><span></span></div>' +
+      (isNew ? '' : '<button type="button" class="vis"></button>') + CHEV + '</div>' +
+    '<div class="body">' +
+      '<label>Pjata<select name="dish">' + (d0 || !o.dish ? '' : '<option value="' + esc(o.dish) + '">' + esc(o.dish) + ' (nuk gjendet te menyja)</option>') + dishes + '</select></label>' +
+      '<div class="row2"><label>Etiketa (shqip)<input name="sq" placeholder="p.sh. Për dy"></label><label>Label (English)<input name="en" placeholder="e.g. For two"></label></div>' +
+      '<div class="row2"><label>Çmimi (€)<input name="price" inputmode="decimal"></label><label>Çmimi i vjetër (€)<input name="old" inputmode="decimal" placeholder="për zbritje"></label></div>' +
+      '<p class="hint">Çmimi ruhet te pjata, kështu del njësoj edhe në meny.</p>' +
+      '<label>Përshkrimi (shqip)<textarea name="dsq"></textarea></label>' +
+      '<label>Description (English)<textarea name="den"></textarea></label>' +
+      '<div class="btns"><button type="button" class="btn photo">📷 ' + (o.photo ? 'Ndrysho foton' : 'Foto e veçantë') + '</button>' +
+        (o.photo ? '<button type="button" class="btn nophoto">Përdor foton e pjatës</button>' : '') +
+        (!o.big && !isNew ? '<button type="button" class="btn mkbig">★ Bëje të rekomanduar</button>' : '') +
+        (isNew ? '' : '<button type="button" class="btn del">Fshi ofertën</button>') + '</div>' +
+      (o.big ? '<p class="hint">Foto: 1600 × 1000 px, horizontale. Nëse s’ka foto të veçantë, përdoret foto e pjatës.</p>' : '') +
+      '<div class="btns"><button type="button" class="btn save"' + (isNew ? '' : ' disabled') + '>Ruaj</button>' + (isNew ? '<button type="button" class="btn cancel">Anulo</button>' : '') + '</div>' +
+    '</div>';
+  var f = function (n) { return el.querySelector('[name=' + n + ']'); };
+  f('dish').value = o.dish || (data.items[0] && data.items[0].name) || '';
+  f('sq').value = o.sq || ''; f('en').value = o.en || ''; f('dsq').value = o.dsq || ''; f('den').value = o.den || '';
+  function fillPrice() { var d = dishOf(f('dish').value); f('price').value = d ? clean(d.price) : ''; f('old').value = d ? clean(d.old) : ''; }
+  fillPrice();
+  var saveBtn = el.querySelector('.save'), top = el.querySelector('.top');
+  function paint() {
+    var d = dishOf(f('dish').value);
+    el.classList.toggle('off', st.show === 'Jo');
+    el.querySelector('.ti b').textContent = f('dish').value || 'Ofertë e re';
+    var o2 = clean(f('old').value), p = clean(f('price').value);
+    el.querySelector('.ti>span:last-child').innerHTML = (f('sq').value && !o.big ? esc(f('sq').value) + ' · ' : '') + (o2 && parseFloat(o2.replace(',', '.')) > parseFloat(p.replace(',', '.')) ? '<s>' + esc(eur(o2)) + '</s>' : '') + esc(eur(p));
+    var v = el.querySelector('.vis');
+    if (v) { var on = st.show === 'Po'; v.className = 'vis ' + (on ? 'on' : 'offb'); v.textContent = on ? 'Në faqe' : 'E fshehur'; }
+    var t = el.querySelector('.thumb'), u = imgUrl(st.photo || (d && d.photo));
+    t.className = 'thumb' + (u ? '' : ' none'); t.style.backgroundImage = u ? 'url("' + u + '")' : ''; t.textContent = u ? '' : 'Pa foto';
+  }
+  function dirty() { el.classList.add('dirty'); saveBtn.disabled = false; paint(); }
+  function toggle() { var op = !el.classList.contains('open'); el.classList.toggle('open', op); top.setAttribute('aria-expanded', op); }
+  top.addEventListener('click', function (e) { if (!e.target.closest('.vis,.ord')) toggle(); });
+  top.addEventListener('keydown', function (e) { if ((e.key === 'Enter' || e.key === ' ') && e.target === top) { e.preventDefault(); toggle(); } });
+  el.querySelectorAll('input,textarea').forEach(function (i) { i.addEventListener('input', dirty); });
+  f('dish').addEventListener('change', function () { fillPrice(); dirty(); });
+  function payload(extra) {
+    return Object.assign({ dish: f('dish').value, sq: f('sq').value.trim(), en: f('en').value.trim(), dsq: f('dsq').value.trim(), den: f('den').value.trim(),
+      photo: st.photo, show: st.show, big: !!o.big, price: clean(f('price').value), old: clean(f('old').value) }, extra || {});
+  }
+  function send(item, okMsg, btn) {
+    if (btn) { btn.disabled = true; btn.innerHTML = '<span class="spin"></span>'; }
+    return api('saveOffer', { item: item, row: isNew ? null : o.row, orig: isNew ? '' : o.dish })
+      .then(function () { toast(okMsg); render(); })
+      .catch(function (err) { toast(err.message, true); if (btn) { btn.disabled = false; btn.textContent = btn === saveBtn ? 'Ruaj' : btn.dataset.l; } });
+  }
+  saveBtn.addEventListener('click', function () {
+    if (!f('dish').value) { toast('Zgjidhni pjatën.', true); return; }
+    if (!clean(f('price').value)) { f('price').focus(); toast('Shkruani çmimin.', true); return; }
+    send(payload(), 'U ruajt ✓', saveBtn);
+  });
+  var vis = el.querySelector('.vis');
+  if (vis) vis.addEventListener('click', function () {
+    var item = payload({ show: st.show === 'Po' ? 'Jo' : 'Po' }); delete item.price; delete item.old;
+    vis.disabled = true; vis.innerHTML = '<span class="spin"></span>';
+    send(item, item.show === 'Jo' ? 'Oferta u fsheh.' : 'Oferta u shfaq ✓');
+  });
+  var mk = el.querySelector('.mkbig');
+  if (mk) { mk.dataset.l = mk.textContent; mk.addEventListener('click', function () {
+    // the two offers swap their small labels, so "E rekomanduar" moves with the big card
+    var cur = data.offers.filter(function (x) { return x.big; })[0];
+    var item = payload({ big: true }); delete item.price; delete item.old;
+    mk.disabled = true; mk.innerHTML = '<span class="spin"></span>';
+    var first = cur ? api('saveOffer', { item: { dish: cur.dish, sq: item.sq, en: item.en, dsq: cur.dsq, den: cur.den, photo: cur.photo, show: cur.show, big: false }, row: cur.row, orig: cur.dish })
+                    : Promise.resolve();
+    first.then(function () {
+      if (cur) { item.sq = cur.sq; item.en = cur.en; }
+      return send(item, 'Tani kjo është oferta e rekomanduar ✓', mk);
+    }).catch(function (err) { toast(err.message, true); render(); });
+  }); }
+  el.querySelector('.photo').addEventListener('click', function () {
+    pickPhoto(function (b64) {
+      var b = el.querySelector('.photo'); b.disabled = true; b.innerHTML = '<span class="spin"></span> Duke ngarkuar…';
+      api('upload', { data: b64, name: 'oferta-' + (f('dish').value || '') })
+        .then(function (j) { st.photo = j.url; dirty(); toast('Fotoja u ngarkua. Shtypni Ruaj.'); })
+        .catch(function (err) { toast(err.message, true); })
+        .then(function () { b.disabled = false; b.textContent = '📷 Ndrysho foton'; });
+    });
+  });
+  var np = el.querySelector('.nophoto'); if (np) np.addEventListener('click', function () { st.photo = ''; np.remove(); dirty(); });
+  el.querySelectorAll('.ord button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      b.disabled = true;
+      api('moveOffer', { row: o.row, orig: o.dish, dir: b.classList.contains('up') ? -1 : 1 }).then(render)
+        .catch(function (err) { toast(err.message, true); b.disabled = false; });
+    });
+  });
+  var del = el.querySelector('.del');
+  if (del) del.addEventListener('click', function () {
+    if (!confirm('Ta fshij ofertën "' + (o.sq || o.dish) + '"? Pjata mbetet në meny.')) return;
+    del.disabled = true;
+    api('deleteOffer', { row: o.row, orig: o.dish }).then(function () { toast('Oferta u fshi.'); render(); })
+      .catch(function (err) { toast(err.message, true); del.disabled = false; });
+  });
+  var cancel = el.querySelector('.cancel'); if (cancel) cancel.addEventListener('click', function () { el.remove(); });
+  paint();
+  return el;
+}
+function renderOffers() {
+  var big = data.offers.filter(function (o) { return o.big; })[0];
+  var small = data.offers.filter(function (o) { return !o.big; });
+  var bb = $('#bigOffer'); bb.innerHTML = '';
+  if (big) bb.appendChild(offerCard(big, false));
+  else {
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'add'; b.textContent = '★ Zgjidh ofertën e rekomanduar';
+    b.addEventListener('click', function () { bb.innerHTML = ''; bb.appendChild(offerCard({ big: true, show: 'Po', sq: 'E rekomanduar', en: "Chef's pick" }, true)); });
+    bb.appendChild(b);
+  }
+  var box = $('#offers'); box.innerHTML = '';
+  small.forEach(function (o, i) { box.appendChild(offerCard(o, false, i, small.length)); });
+  $('#offerCount').textContent = small.length ? small.length + ' oferta' : '';
+  if (!small.length) box.innerHTML = '<div class="empty">Nuk ka oferta të tjera.</div>';
+}
+$('#addOffer').addEventListener('click', function () {
+  var el = offerCard({ big: false, show: 'Po' }, true); $('#offers').prepend(el); el.querySelector('[name=sq]').focus();
 });
 
 if (pin) showApp();
