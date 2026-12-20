@@ -8,7 +8,7 @@
 <meta name="description" content="DIAS Barbershop — walk-ins only. Šibenik Old Town & Trogir waterfront. Mon–Sat 09:00–19:00.">
 <meta name="theme-color" content="#0A0A0B">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..800;1,6..96,400..700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..800;1,6..96,400..800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#0A0A0B;--bg2:#111113;--bg3:#18181B;
@@ -32,9 +32,9 @@ html[data-lang=hr] .en, html[data-lang=en] .hr{display:none!important}
 .gold-text{background:var(--brushed);-webkit-background-clip:text;background-clip:text;color:transparent}
 .eyebrow{font-size:.72rem;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);font-weight:600;display:flex;align-items:center;gap:.9rem}
 .eyebrow::before{content:"";width:2.2rem;height:1px;background:var(--brushed)}
-h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.02;letter-spacing:-.01em}
+h1,h2,h3{font-family:var(--serif);font-weight:500;font-variation-settings:'opsz' 28;line-height:1.02;letter-spacing:-.01em}
 h2{font-size:clamp(2.3rem,6vw,4.2rem)}
-h2 em,h1 em{font-style:italic;font-weight:400}
+h2 em,h1 em{font-style:italic;font-weight:500}
 .rule{height:1px;background:linear-gradient(90deg,transparent,var(--gold) 20%,var(--gold-hi) 50%,var(--gold) 80%,transparent);opacity:.55;border:0}
 .diamond-rule{display:flex;align-items:center;gap:1rem;color:var(--gold)}
 .diamond-rule::before,.diamond-rule::after{content:"";flex:1;height:1px;background:var(--line)}
@@ -99,8 +99,8 @@ section{padding:clamp(5rem,11vw,9rem) 0;position:relative}
 .hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,10,11,.7) 0%,rgba(10,10,11,.35) 35%,rgba(10,10,11,.88) 72%,rgba(10,10,11,.97) 100%),linear-gradient(90deg,rgba(10,10,11,.75),rgba(10,10,11,.1) 70%)}
 .hero-mark{position:absolute;right:-6vw;top:50%;transform:translateY(-55%);width:min(62vw,640px);opacity:.06;z-index:-1;pointer-events:none}
 .hero .ph-tag{display:none;position:absolute;top:110px;right:1.25rem;font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:var(--dim);border:1px dashed var(--dim);padding:.35rem .6rem}
-.hero h1{font-size:clamp(3.2rem,11.5vw,8.6rem);margin:1.4rem 0 1.6rem;max-width:12ch}
-.hero h1 .l2{display:block;font-style:italic;font-weight:400}
+.hero h1{font-weight:600;font-size:clamp(3.2rem,11.5vw,8.6rem);margin:1.4rem 0 1.6rem;max-width:12ch}
+.hero h1 .l2{display:block;font-style:italic;font-weight:600}
 .hero p.lead{max-width:34rem;color:#E4DFD3;font-size:clamp(1rem,2.2vw,1.15rem)}
 .hero .ctas{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:2.2rem}
 .hero-meta{display:flex;flex-wrap:wrap;gap:1.4rem 2.6rem;margin-top:3.2rem;padding-top:1.6rem;border-top:1px solid var(--line2);font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
