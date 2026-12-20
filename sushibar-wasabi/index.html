@@ -275,15 +275,17 @@ section{padding:clamp(4.5rem,9vw,7.5rem) 0}
 .chipz>.t-spicy{color:var(--red2)}.chipz>.t-veg{color:var(--green)}.chipz>.t-top{color:#7A5B00}
 .mi .rt{display:flex;flex-direction:column;align-items:flex-end;gap:.4rem}
 .mi .rt .price{font-size:1.02rem}
-.qty{display:flex;align-items:center;gap:.35rem}
-.qty button{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:1.1rem;cursor:pointer;color:var(--ink)}
+.qty{display:flex;align-items:center;gap:.3rem}
+.qty button{width:34px;height:34px;padding:0;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:1.1rem;line-height:1;cursor:pointer;color:var(--ink);display:inline-grid;place-items:center;flex:none}
+.qty .qi{width:16px;height:16px;display:block}
 .qty button.p{background:var(--ink);border-color:var(--ink);color:#fff}.qty button.p:hover{background:var(--red);border-color:var(--red)}
-.qty span{min-width:1.2rem;text-align:center;font-weight:700}
+.qty>span{min-width:2rem;text-align:center;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
 .qty.zero .m,.qty.zero>span{display:none}
 .qty .p .ql{display:none}
 .qty.zero .p{width:auto;height:38px;padding:0 .95rem 0 .8rem;border-radius:99px;background:var(--red);border-color:var(--red);font-size:.88rem;font-weight:700;display:inline-flex;align-items:center;gap:.35rem}
 .qty.zero .p:hover{background:var(--red2);border-color:var(--red2)}
 .qty.zero .p .ql{display:inline}
+.qty.zero .p .qi{width:14px;height:14px}
 .cl .qty.zero .p{display:none}
 .al{font-size:.76rem;color:var(--mute);margin-top:.3rem}
 .empty{padding:2rem;text-align:center;color:var(--mute);border:1px dashed var(--line);border-radius:var(--radius)}
@@ -369,7 +371,7 @@ section{padding:clamp(4.5rem,9vw,7.5rem) 0}
 .ch .x{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:none;font-size:1.3rem;cursor:pointer}
 .cb{flex:1;overflow:auto;padding:1rem 1.2rem;display:grid;gap:.2rem;align-content:start}
 .cl{display:grid;grid-template-columns:1fr auto;gap:.3rem .8rem;padding:.75rem 0;border-bottom:1px dashed var(--line)}
-.cl b{font-weight:600}.cl .num{font-weight:700;text-align:right}
+.cl b{font-weight:600}.cl>.num{font-weight:700;text-align:right}
 .cl .qty{grid-column:1/-1}
 .cempty{padding:2.5rem 1rem;text-align:center;color:var(--mute)}
 .cempty .disp{font-family:'Plus Jakarta Sans',sans-serif;font-size:1.4rem;color:var(--ink);display:block;margin-bottom:.4rem;font-weight:800}
@@ -639,7 +641,7 @@ var list=D.querySelector('.mlist'),tfs=[].slice.call(D.querySelectorAll('.tf but
 function thumb(m){if(!m.img)return '<span class="th none" aria-hidden="true"><span>わ</span></span>';
  return '<span class="th'+(isCut(m.img)?' cutth':'')+'">'+imgT(m.img,200,'')+'</span>'}
 function priceH(m){return '<span class="price num">'+(m.old&&m.old>m.price?'<s>'+eur(m.old)+'</s>':'')+eur(m.price)+'</span>'}
-function qtyH(id){var n=cart[id]||0;return '<span class="qty'+(n?'':' zero')+'" data-id="'+id+'"><button type="button" class="m" aria-label="'+T('Hiq një','Remove one')+'">−</button><span class="num">'+n+'</span><button type="button" class="p" aria-label="'+T('Shto në shportë','Add to cart')+'">+<span class="ql">'+T('Shto','Add')+'</span></button></span>'}
+function qtyH(id){var n=cart[id]||0;return '<span class="qty'+(n?'':' zero')+'" data-id="'+id+'"><button type="button" class="m" aria-label="'+T('Hiq një','Remove one')+'"><svg class="qi" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8h9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><span class="num">'+n+'</span><button type="button" class="p" aria-label="'+T('Shto në shportë','Add to cart')+'"><svg class="qi" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8h9M8 3.5v9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="ql">'+T('Shto','Add')+'</span></button></span>'}
 function row(m){var tg=m.tags.map(function(t){return '<span class="t-'+t+'">'+T(DATA.tags[t][0],DATA.tags[t][1])+'</span>'}).join('');
  var al=m.al.length?'<div class="al">'+T('Alergjenë: ','Allergens: ')+m.al.map(function(a){return T(DATA.al[a][0],DATA.al[a][1])}).join(', ')+'</div>':'';
  return '<div class="mi" id="i-'+m.id+'">'+thumb(m)+'<div class="tx"><div class="nm"><b>'+esc(m.name)+'</b>'+(m.pcs?'<span class="pcs">'+m.pcs+' '+T('copë','pcs')+'</span>':'')+'</div><p>'+esc(en()?m.en:m.sq)+'</p>'+(tg?'<div class="chipz">'+tg+'</div>':'')+al+'</div><div class="rt">'+priceH(m)+qtyH(m.id)+'</div></div>'}
