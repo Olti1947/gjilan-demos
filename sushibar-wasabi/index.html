@@ -394,7 +394,11 @@ section{padding:clamp(4.5rem,9vw,7.5rem) 0}
 .cart .cb{flex:none;overflow:visible;padding-bottom:1.4rem}
 .cart .cf{flex:1 0 auto;align-content:start;padding-top:1.3rem;box-shadow:inset 0 10px 12px -12px rgba(0,0,0,.25)}
 .cart .cacts{position:sticky;bottom:0;margin:0 -1.2rem calc(-1rem - env(safe-area-inset-bottom));padding:.75rem 1.2rem calc(.75rem + env(safe-area-inset-bottom));background:var(--paper);border-top:1px solid var(--line)}
-.cart.empty .cf{display:none}
+.cart.is-empty .cf{display:none}
+.cempty{display:flex;flex-direction:column;align-items:center}
+.cempty p{margin:0;max-width:30ch;line-height:1.5}
+.cempty .btn{margin-top:1.4rem}
+.cart>aside:focus,.cart>aside:focus-visible{outline:none}
 .cacts .back{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:.35rem;font:inherit;font-size:.9rem;font-weight:600;padding:.6rem;border:0;border-radius:99px;background:none;color:var(--ink);cursor:pointer}
 .cacts .back:hover{background:#EDEAE5}
 .ch{gap:1rem}
@@ -629,13 +633,13 @@ cw.addEventListener('click',function(e){if(!e.target.closest('[data-back]'))retu
 D.addEventListener('keydown',function(e){if(e.key==='Escape'&&cw.classList.contains('on'))openC(false)});
 seg.forEach(function(b){b.addEventListener('click',function(){mode=b.dataset.m;save();sync()})});
 function sync(){var n=count(),t=total();
- cw.classList.toggle('empty',!n);
+ cw.classList.toggle('is-empty',!n);
  clrB.hidden=!n;if(!n)disarm();
  D.querySelectorAll('.cartb .cnt').forEach(function(c){c.textContent=n});
  D.querySelectorAll('.mbar .ctot').forEach(function(c){c.textContent=n?eur(t):''});
  D.querySelectorAll('.qty').forEach(function(w){var k=cart[w.dataset.id]||0;w.classList.toggle('zero',!k);w.querySelector('span').textContent=k});
  var ids=Object.keys(cart);
- cb.innerHTML=ids.length?ids.map(function(id){var m=BY[id];return '<div class="cl"><b>'+m.name+'</b><span class="num">'+eur(m.price*cart[id])+'</span>'+qtyH(id)+'</div>'}).join(''):'<div class="cempty"><span class="disp">'+T('Shporta është bosh','Your cart is empty')+'</span>'+T('Shto diçka nga menyja dhe porosia del gati për WhatsApp.','Add something from the menu and your order is ready for WhatsApp.')+'<button type="button" class="btn btn-primary" data-back style="margin-top:1.2rem">'+T('Shiko menynë','See the menu')+'</button></div>';
+ cb.innerHTML=ids.length?ids.map(function(id){var m=BY[id];return '<div class="cl"><b>'+m.name+'</b><span class="num">'+eur(m.price*cart[id])+'</span>'+qtyH(id)+'</div>'}).join(''):'<div class="cempty"><span class="disp">'+T('Shporta është bosh','Your cart is empty')+'</span><p>'+T('Shto diçka nga menyja dhe porosia del gati për WhatsApp.','Add something from the menu and your order is ready for WhatsApp.')+'</p><button type="button" class="btn btn-primary" data-back>'+T('Shiko menynë','See the menu')+'</button></div>';
  totE.textContent=eur(t);
  seg.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.m===mode)});
  addrE.parentElement.style.display=mode==='delivery'?'':'none';
