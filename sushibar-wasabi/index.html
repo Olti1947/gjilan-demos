@@ -126,7 +126,8 @@ section{padding:clamp(4.5rem,9vw,7.5rem) 0}
 .hrow{display:flex;align-items:center;justify-content:space-between;gap:1rem;height:72px}
 .logo{display:flex;align-items:center;gap:.6rem;color:#fff;text-decoration:none;flex:none}
 .logoimg{display:block;height:46px;width:auto}
-@media (max-width:520px){.logoimg{height:36px}}
+@media (max-width:600px){.hdr .logoimg{height:34px}}
+@media (max-width:360px){.hdr .logoimg{height:30px}}
 .ft .logoimg{height:56px}
 .hanko{width:38px;height:38px;border-radius:9px;background:var(--red);display:grid;place-items:center;font-family:'Dela Gothic One',sans-serif;font-size:1.15rem;color:#fff;transform:rotate(-4deg);box-shadow:inset 0 0 0 2px rgba(255,255,255,.25)}
 .logo b{font-family:'Kaushan Script',cursive;font-weight:400;font-size:1.9rem;line-height:1;letter-spacing:.01em}
@@ -436,6 +437,7 @@ section{padding:clamp(4.5rem,9vw,7.5rem) 0}
  body{padding-bottom:4.4rem}
 }
 @media(max-width:400px){.logo b{font-size:1.6rem}.hanko{width:34px;height:34px}.hact{gap:.4rem}}
+@media(max-width:350px){.hrow{gap:.5rem}.hact{gap:.3rem}.cartb{padding:.6rem .7rem}.lang button{padding-left:.55rem;padding-right:.55rem}}
 @media(prefers-reduced-motion:reduce){.plate img{animation:none}.sun,.plate,.cut{animation:none;opacity:1;transform:none}.js .rv{transition:none}}
 [hidden]{display:none!important}
 .reveal{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0ms)}
@@ -454,7 +456,7 @@ section{padding:clamp(4.5rem,9vw,7.5rem) 0}
 </head>
 <body>
 <div class="demo"><span class="l-sq">Demo falas nga Olt Bajrami për Sushi Bar Wasabi. Çmimet, ofertat dhe fotot me nënvizim me pika janë shembuj.</span><span class="l-en" lang="en">Free demo by Olt Bajrami for Sushi Bar Wasabi. Prices, offers and photos underlined with dots are examples.</span></div>
-<header class="hdr"><div class="wrap hrow"><a class="logo" href="#top" aria-label="Sushi Bar Wasabi"><img class="logoimg" src="img/logo.webp" width="477" height="120" alt="Sushi Bar Wasabi"></a>
+<header class="hdr"><div class="wrap hrow"><a class="logo" href="#top" aria-label="Sushi Bar Wasabi"><picture><source media="(max-width:600px)" srcset="img/logo-m.webp" width="349" height="120"><img class="logoimg" src="img/logo.webp" width="477" height="120" alt="Sushi Bar Wasabi"></picture></a>
 <nav class="hl" aria-label="Kryesore"><a href="#menyja"><span class="l-sq">Menyja</span><span class="l-en" lang="en">Menu</span></a><a href="#ofertat"><span class="l-sq">Ofertat</span><span class="l-en" lang="en">Offers</span></a><a href="#historia"><span class="l-sq">Historia</span><span class="l-en" lang="en">Our story</span></a><a href="#galeria"><span class="l-sq">Galeria</span><span class="l-en" lang="en">Gallery</span></a><a href="#kontakti"><span class="l-sq">Kontakti</span><span class="l-en" lang="en">Contact</span></a></nav>
 <div class="hact"><div class="lang" role="group" aria-label="Gjuha / Language"><button data-l="sq" aria-pressed="true">SQ</button><button data-l="en" aria-pressed="false">EN</button></div><button type="button" class="btn btn-primary cartb" data-cart><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 8h14l-1 12H6zM9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="lbl"><span class="l-sq">Shporta</span><span class="l-en" lang="en">Cart</span></span><span class="cnt num">0</span></button>
 <button type="button" class="burger" aria-label="Menyja / Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div></div></header>
