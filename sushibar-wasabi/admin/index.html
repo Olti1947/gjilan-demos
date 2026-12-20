@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Paneli – Sushi Bar Wasabi</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#111111">
+<link rel="icon" type="image/png" href="../img/icon.png">
+<link rel="apple-touch-icon" href="../img/icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Wasabi Paneli">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0e0e0e;--card:#181818;--card2:#222;--ink:#f5f5f5;--muted:#a3a3a3;--line:#2c2c2c;--red:#D91B24;--ok:#22c55e;--warn:#EAB308}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 'Plus Jakarta Sans',system-ui,sans-serif;-webkit-text-size-adjust:100%}
+button,input,select,textarea{font:inherit;color:inherit}
+.wrap{max-width:760px;margin:0 auto;padding:16px 16px 110px}
+header{position:sticky;top:0;z-index:5;background:rgba(14,14,14,.92);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .wrap{padding-top:10px;padding-bottom:10px;display:flex;align-items:center;gap:10px}
+header img{height:32px;width:auto}
+header .sp{flex:1}
+header a,header button{color:var(--muted);background:none;border:0;font-size:.9rem;cursor:pointer;text-decoration:none;padding:6px}
+h2{font-size:1.15rem;margin:28px 0 12px;display:flex;align-items:center;gap:10px}
+h2 .count{color:var(--muted);font-weight:500;font-size:.92rem}
+.muted{color:var(--muted);font-size:.86rem}
+
+/* store status */
+.status{border-radius:18px;padding:16px;border:1px solid var(--line);background:var(--card);display:grid;gap:12px;margin-top:8px;transition:background .25s,border-color .25s}
+.status.open{background:linear-gradient(160deg,rgba(34,197,94,.14),rgba(34,197,94,.04));border-color:rgba(34,197,94,.35)}
+.status.closed{background:linear-gradient(160deg,rgba(217,27,36,.22),rgba(217,27,36,.06));border-color:rgba(217,27,36,.5)}
+.st-top{display:flex;align-items:center;gap:14px}
+.st-dot{width:14px;height:14px;border-radius:50%;flex:none;background:var(--muted)}
+.open .st-dot{background:var(--ok);box-shadow:0 0 0 6px rgba(34,197,94,.18)}
+.closed .st-dot{background:var(--red);box-shadow:0 0 0 6px rgba(217,27,36,.2)}
+.st-txt{flex:1;min-width:0}
+.st-txt b{display:block;font-size:1.1rem}
+.st-txt span{color:var(--muted);font-size:.86rem}
+.switch{position:relative;width:62px;height:36px;border-radius:999px;border:0;background:#3a3a3a;cursor:pointer;flex:none;padding:0}
+.switch::after{content:"";position:absolute;top:4px;left:4px;width:28px;height:28px;border-radius:50%;background:#fff;transition:transform .2s}
+.switch[aria-checked=true]{background:var(--ok)}
+.switch[aria-checked=true]::after{transform:translateX(26px)}
+.switch:disabled{opacity:.6}
+.msgrow{display:grid;gap:8px}
+.msgrow .btns{justify-content:flex-end}
+
+/* toolbar */
+.tools{position:sticky;top:53px;z-index:4;background:var(--bg);padding:10px 0 8px;display:grid;gap:8px}
+.search{position:relative}
+.search input{padding-left:38px}
+.search svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:var(--muted)}
+.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 12px;font-size:.85rem;font-weight:600;cursor:pointer;white-space:nowrap;color:var(--muted)}
+.chip[aria-pressed=true]{background:var(--ink);color:#111;border-color:var(--ink)}
+
+/* items */
+.cathead{margin:22px 0 10px;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700;display:flex;justify-content:space-between}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;margin-bottom:10px;overflow:hidden}
+.card.dirty{border-color:var(--warn)}
+.card.off .thumb,.card.off .ti{opacity:.5}
+.top{display:flex;gap:12px;padding:10px 12px;align-items:center;cursor:pointer}
+.thumb{width:58px;height:58px;border-radius:12px;background:#fff center/contain no-repeat;flex:none}
+.thumb.none{background:var(--card2);display:grid;place-items:center;color:var(--muted);font-size:.65rem;text-align:center}
+.ti{flex:1;min-width:0}
+.ti b{display:block;font-size:.98rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ti span{color:var(--muted);font-size:.86rem}
+.ti s{color:#777;margin-right:4px}
+.vis{flex:none;border:1px solid var(--line);background:var(--card2);border-radius:999px;padding:7px 11px;font-size:.78rem;font-weight:700;cursor:pointer;white-space:nowrap}
+.vis.on{color:var(--ok);border-color:rgba(34,197,94,.35);background:rgba(34,197,94,.1)}
+.vis.offb{color:#f87171;border-color:rgba(239,68,68,.35);background:rgba(239,68,68,.1)}
+.chev{width:20px;height:20px;color:var(--muted);flex:none;transition:transform .2s}
+.card.open .chev{transform:rotate(180deg)}
+.body{padding:2px 12px 14px;display:grid;gap:10px}
+.card:not(.open) .body{display:none}
+label{display:grid;gap:5px;font-size:.8rem;color:var(--muted)}
+input,select,textarea{width:100%;background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:11px 12px;font-size:1rem;color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--red);outline-offset:0;border-color:transparent}
+textarea{resize:vertical;min-height:62px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+fieldset{border:0;padding:0;margin:0;display:grid;gap:6px}
+legend{font-size:.8rem;color:var(--muted);margin-bottom:6px;padding:0}
+.ticks{display:flex;flex-wrap:wrap;gap:6px}
+.tick{position:relative}
+.tick input{position:absolute;opacity:0;width:1px;height:1px}
+.tick span{display:inline-block;border:1px solid var(--line);background:var(--card2);border-radius:999px;padding:7px 11px;font-size:.84rem;cursor:pointer;color:var(--muted)}
+.tick input:checked+span{background:var(--ink);color:#111;border-color:var(--ink);font-weight:600}
+.tick input:focus-visible+span{outline:2px solid var(--red)}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+.btn{border:1px solid var(--line);background:var(--card2);border-radius:12px;padding:11px 14px;font-weight:600;cursor:pointer;color:var(--ink)}
+.btn.save{flex:1;background:var(--red);border-color:var(--red);color:#fff}
+.btn.save:disabled{opacity:.4;cursor:default}
+.btn.del{color:#f87171}
+.btn.photo{display:inline-flex;align-items:center;gap:6px}
+.add{width:100%;border:1px dashed #444;background:none;border-radius:16px;padding:14px;color:var(--ink);font-weight:700;cursor:pointer;margin:6px 0 4px}
+.login{min-height:100dvh;display:grid;place-items:center;padding:24px}
+.login form{width:100%;max-width:340px;display:grid;gap:14px;text-align:center}
+.login img{height:56px;margin:0 auto 8px}
+.login input{text-align:center;font-size:1.6rem;letter-spacing:.4em}
+.err{color:#f87171;font-size:.9rem;min-height:1.3em}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(20px);opacity:0;background:#f5f5f5;color:#111;padding:12px 18px;border-radius:12px;font-weight:600;transition:.2s;z-index:20;max-width:90vw;text-align:center;pointer-events:none}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.toast.bad{background:#ef4444;color:#fff}
+.spin{display:inline-block;width:16px;height:16px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:s .7s linear infinite;vertical-align:-3px}
+@keyframes s{to{transform:rotate(360deg)}}
+.loading{padding:40px 0;text-align:center;color:var(--muted)}
+.empty{padding:24px 0;text-align:center;color:var(--muted)}
+[hidden]{display:none!important}
+@media(max-width:420px){.row3{grid-template-columns:1fr 1fr}.row3 label:first-child{grid-column:1/-1}}
+</style>
+</head>
+<body>
+
+<section class="login" id="login">
+  <form id="loginForm" autocomplete="off">
+    <img src="../img/logo.webp" alt="Sushi Bar Wasabi">
+    <div style="font-weight:700;font-size:1.1rem">Paneli i menaxhimit</div>
+    <input id="pin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="12" placeholder="PIN" aria-label="PIN" required>
+    <button class="btn save" type="submit" id="loginBtn">Hyr</button>
+    <div class="err" id="loginErr"></div>
+  </form>
+</section>
+
+<div id="app" hidden>
+  <header><div class="wrap">
+    <img src="../img/logo-m.webp" alt="Sushi Bar Wasabi">
+    <span class="sp"></span>
+    <a href="../" target="_blank" rel="noopener">Shiko faqen ↗</a>
+    <button id="logout" type="button">Dil</button>
+  </div></header>
+  <main class="wrap">
+    <section class="status" id="status" aria-live="polite">
+      <div class="st-top">
+        <span class="st-dot" aria-hidden="true"></span>
+        <div class="st-txt"><b id="stTitle">Duke ngarkuar…</b><span id="stSub"></span></div>
+        <button type="button" class="switch" id="stSwitch" role="switch" aria-checked="true" aria-label="Pranojmë porosi online" disabled></button>
+      </div>
+      <div class="msgrow" id="msgRow" hidden>
+        <label>Mesazhi për klientët (opsional)<textarea id="stMsg" maxlength="200" placeholder="p.sh. Jemi mbyllur sot për pushim. Hapemi nesër në 15:00."></textarea></label>
+        <div class="btns"><button type="button" class="btn" id="stMsgSave" disabled>Ruaj mesazhin</button></div>
+      </div>
+    </section>
+
+    <h2>Menyja <span class="count" id="count"></span></h2>
+    <p class="muted" style="margin-top:-6px">Prekni një pjatë për ta ndryshuar dhe shtypni <b>Ruaj</b>. Me butonin <b>Në meny / E fshehur</b> e hiqni një pjatë nga faqja kur mbaron. Faqja përditësohet brenda një minute.</p>
+    <div class="tools">
+      <div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="q" type="search" placeholder="Kërko pjatën…" aria-label="Kërko pjatën"></div>
+      <div class="chips" id="chips"></div>
+    </div>
+    <button class="add" type="button" id="addItem">+ Shto pjatë</button>
+    <div id="items"><div class="loading"><span class="spin"></span> Duke ngarkuar…</div></div>
+  </main>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<input type="file" id="file" accept="image/*" hidden>
+
+<script>
+// URL of the Google Apps Script web app (Deploy > Web app). Paste it here after deploying Code.gs.
+var SCRIPT_URL = '';
+
+// Labels the website understands (same as the site's menu data)
+var TAGS = ['Pikante', 'Vegjetariane', 'E skuqur', 'Peshk i gjallë'];
+var ALLERGENS = ['Peshk', 'Krustace', 'Molusqe', 'Soje', 'Qumësht', 'Gluten', 'Vezë', 'Susam'];
+
+var pin = '';
+try { pin = localStorage.getItem('wasabi_pin') || ''; } catch (e) {}
+var data = { items: [], cats: [], open: true, msg: '' };
+var filter = { cat: 'all', q: '' };
+var openRows = {};
+
+function $(s, r) { return (r || document).querySelector(s); }
+function esc(x) { return String(x == null ? '' : x).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+function norm(x) { x = String(x == null ? '' : x).toLowerCase().trim(); if (x.normalize) x = x.normalize('NFD').replace(/[\u0300-\u036f]/g, ''); return x; }
+function toast(msg, bad) { var t = $('#toast'); t.textContent = msg; t.className = 'toast show' + (bad ? ' bad' : ''); clearTimeout(t._h); t._h = setTimeout(function () { t.className = 'toast'; }, bad ? 4500 : 2500); }
+function imgUrl(u) {
+  u = String(u || '').trim(); var m = u.match(/\/d\/([\w-]{20,})/) || u.match(/[?&]id=([\w-]{20,})/);
+  if (m) return 'https://lh3.googleusercontent.com/d/' + m[1] + '=w300';
+  if (/^https?:\/\//.test(u)) return u;
+  if (/^[\w\/.-]+\.(jpe?g|png|webp)$/i.test(u)) return '../' + u.replace(/^\/+/, '');
+  return '';
+}
+function clean(p) { return String(p || '').replace(/[^\d.,]/g, '').replace(/[.,]+$/, ''); }
+function eur(p) { p = clean(p); if (!p) return '–'; var n = parseFloat(p.replace(',', '.')); return isNaN(n) ? '–' : n.toFixed(2).replace('.', ',') + ' €'; }
+function list(v) { return String(v || '').split(/[,;\n]+/).map(function (x) { return x.trim(); }).filter(String); }
+function has(arr, label) { var n = norm(label); return arr.some(function (x) { return norm(x) === n || (norm(x).length > 3 && n.indexOf(norm(x)) === 0); }); }
+
+function api(action, extra) {
+  if (SCRIPT_URL.indexOf('http') !== 0) return Promise.reject(new Error('Paneli nuk është lidhur ende me tabelën.'));
+  var body = Object.assign({ action: action, pin: pin }, extra || {});
+  return fetch(SCRIPT_URL, { method: 'POST', body: JSON.stringify(body) })
+    .then(function (r) { if (!r.ok) throw new Error('Gabim lidhjeje (' + r.status + ').'); return r.json(); })
+    .then(function (j) {
+      if (!j.ok) { if (j.badPin) logout(true); throw new Error(j.error || 'Diçka shkoi keq.'); }
+      if (j.items) { data.items = j.items; data.cats = j.cats || []; data.open = j.open !== false; data.msg = j.msg || ''; }
+      return j;
+    });
+}
+
+// ---------- login ----------
+function showApp() { $('#login').hidden = true; $('#app').hidden = false; load(); }
+function logout(bad) {
+  pin = ''; try { localStorage.removeItem('wasabi_pin'); } catch (e) {}
+  $('#app').hidden = true; $('#login').hidden = false; $('#pin').value = '';
+  if (bad) $('#loginErr').textContent = 'PIN-i është i gabuar.';
+}
+$('#loginForm').addEventListener('submit', function (e) {
+  e.preventDefault();
+  var b = $('#loginBtn'); pin = $('#pin').value.trim(); $('#loginErr').textContent = '';
+  b.disabled = true; b.innerHTML = '<span class="spin"></span>';
+  api('login').then(function () {
+    try { localStorage.setItem('wasabi_pin', pin); } catch (e) {}
+    showApp();
+  }).catch(function (err) { $('#loginErr').textContent = err.message; })
+    .then(function () { b.disabled = false; b.textContent = 'Hyr'; });
+});
+$('#logout').addEventListener('click', function () { logout(false); });
+
+function load() {
+  api('list').then(render).catch(function (err) {
+    $('#stTitle').textContent = 'Nuk u lidh';
+    $('#items').innerHTML = '<div class="loading">' + esc(err.message) + '<br><br><button class="btn" type="button" onclick="load()">Provo përsëri</button></div>';
+  });
+}
+function render() { renderStatus(); renderChips(); renderItems(); }
+
+// ---------- store status ----------
+function renderStatus() {
+  var s = $('#status'), sw = $('#stSwitch');
+  s.className = 'status ' + (data.open ? 'open' : 'closed');
+  sw.setAttribute('aria-checked', data.open); sw.disabled = false;
+  $('#stTitle').textContent = data.open ? 'Hapur – pranojmë porosi' : 'Mbyllur – nuk pranojmë porosi';
+  $('#stSub').textContent = data.open ? 'Klientët mund të porosisin nga faqja.' : 'Klientët e shohin menynë, por nuk mund të dërgojnë porosi.';
+  $('#msgRow').hidden = data.open;
+  if (document.activeElement !== $('#stMsg')) $('#stMsg').value = data.msg;
+  $('#stMsgSave').disabled = true;
+}
+function setStatus(open, msg, btn) {
+  var sw = $('#stSwitch'); sw.disabled = true; if (btn) { btn.disabled = true; btn.innerHTML = '<span class="spin"></span>'; }
+  return api('setStatus', { open: open, msg: msg })
+    .then(function () { renderStatus(); toast(open ? 'Lokali u hap për porosi ✓' : 'Porositë online u mbyllën ✓'); })
+    .catch(function (err) { toast(err.message, true); renderStatus(); })
+    .then(function () { if (btn) btn.textContent = 'Ruaj mesazhin'; });
+}
+$('#stSwitch').addEventListener('click', function () {
+  var open = !data.open;
+  if (!open && !confirm('Të mbyllen porositë online? Klientët nuk do të mund të porosisin derisa ta hapni përsëri.')) return;
+  data.open = open; renderStatus(); $('#stSwitch').disabled = true;
+  setStatus(open, open ? '' : $('#stMsg').value.trim());
+});
+$('#stMsg').addEventListener('input', function () { $('#stMsgSave').disabled = false; });
+$('#stMsgSave').addEventListener('click', function () { setStatus(false, $('#stMsg').value.trim(), this); });
+
+// ---------- filters ----------
+function catsInUse() {
+  var out = data.cats.slice();
+  data.items.forEach(function (i) { if (i.cat && !out.some(function (c) { return norm(c) === norm(i.cat); })) out.push(i.cat); });
+  return out;
+}
+function renderChips() {
+  var cats = catsInUse();
+  if (filter.cat !== 'all' && filter.cat !== 'hidden' && !cats.some(function (c) { return c === filter.cat; })) filter.cat = 'all';
+  var hid = data.items.filter(function (i) { return norm(i.show) === 'jo'; }).length;
+  var h = '<button type="button" class="chip" data-c="all">Të gjitha</button>' +
+    cats.map(function (c) { return '<button type="button" class="chip" data-c="' + esc(c) + '">' + esc(c) + '</button>'; }).join('') +
+    (hid ? '<button type="button" class="chip" data-c="hidden">E fshehura (' + hid + ')</button>' : '');
+  $('#chips').innerHTML = h;
+  $('#chips').querySelectorAll('.chip').forEach(function (b) {
+    b.setAttribute('aria-pressed', b.dataset.c === filter.cat);
+    b.addEventListener('click', function () { filter.cat = b.dataset.c; renderChips(); renderItems(); });
+  });
+}
+$('#q').addEventListener('input', function () { filter.q = norm(this.value); renderItems(); });
+
+// ---------- photo upload ----------
+var fileTarget = null;
+function pickPhoto(cb) { fileTarget = cb; var f = $('#file'); f.value = ''; f.click(); }
+$('#file').addEventListener('change', function () {
+  var f = this.files && this.files[0]; if (!f || !fileTarget) return;
+  var cb = fileTarget; fileTarget = null;
+  var img = new Image();
+  img.onload = function () {
+    var s = Math.min(1, 1400 / Math.max(img.width, img.height));
+    var c = document.createElement('canvas'); c.width = Math.round(img.width * s); c.height = Math.round(img.height * s);
+    var x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(img, 0, 0, c.width, c.height);
+    cb(c.toDataURL('image/jpeg', 0.86).split(',')[1]);
+  };
+  img.onerror = function () { toast('Kjo foto nuk mund të lexohet.', true); };
+  img.src = URL.createObjectURL(f);
+});
+
+// ---------- items ----------
+var CHEV = '<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+function ticks(name, labels, chosen) {
+  return labels.map(function (l) {
+    return '<label class="tick"><input type="checkbox" name="' + name + '" value="' + esc(l) + '"' + (has(chosen, l) ? ' checked' : '') + '><span>' + esc(l) + '</span></label>';
+  }).join('');
+}
+function itemCard(it, isNew) {
+  var el = document.createElement('article'); el.className = 'card' + (isNew ? ' open' : '');
+  var st = { photo: it.photo || '', show: norm(it.show) === 'jo' ? 'Jo' : 'Po' };
+  var cats = catsInUse();
+  el.innerHTML =
+    '<div class="top" role="button" tabindex="0" aria-expanded="' + !!isNew + '"><div class="thumb"></div><div class="ti"><b></b><span></span></div>' +
+      (isNew ? '' : '<button type="button" class="vis"></button>') + CHEV + '</div>' +
+    '<div class="body">' +
+      '<label>Emri i pjatës<input name="name" placeholder="p.sh. Dragon Roll"></label>' +
+      '<div class="row3"><label>Kategoria<select name="cat">' + cats.map(function (c) { return '<option>' + esc(c) + '</option>'; }).join('') + '</select></label>' +
+        '<label>Çmimi (€)<input name="price" inputmode="decimal" placeholder="8,50"></label>' +
+        '<label>Çmimi i vjetër (€)<input name="old" inputmode="decimal" placeholder="për zbritje"></label></div>' +
+      '<div class="row2"><label>Copë<input name="pcs" inputmode="numeric" placeholder="p.sh. 8"></label>' +
+        '<label>Te "Më të porositurat"<select name="feat"><option>Jo</option><option>Po</option></select></label></div>' +
+      '<label>Përshkrimi (shqip)<textarea name="sq"></textarea></label>' +
+      '<label>Description (English)<textarea name="en"></textarea></label>' +
+      '<fieldset><legend>Etiketat</legend><div class="ticks">' + ticks('tags', TAGS, list(it.tags)) + '</div></fieldset>' +
+      '<fieldset><legend>Alergjenët</legend><div class="ticks">' + ticks('al', ALLERGENS, list(it.al)) + '</div></fieldset>' +
+      '<div class="btns"><button type="button" class="btn photo">📷 ' + (it.photo ? 'Ndrysho foton' : 'Shto foto') + '</button>' + (isNew ? '' : '<button type="button" class="btn del">Fshi pjatën</button>') + '</div>' +
+      '<div class="btns"><button type="button" class="btn save"' + (isNew ? '' : ' disabled') + '>Ruaj</button>' + (isNew ? '<button type="button" class="btn cancel">Anulo</button>' : '') + '</div>' +
+    '</div>';
+  var f = function (n) { return el.querySelector('[name=' + n + ']'); };
+  f('name').value = it.name || ''; f('price').value = clean(it.price); f('old').value = clean(it.old); f('pcs').value = it.pcs || '';
+  f('sq').value = it.sq || ''; f('en').value = it.en || ''; f('feat').value = norm(it.feat) === 'po' ? 'Po' : 'Jo';
+  var cs = f('cat'); var match = cats.filter(function (c) { return norm(c) === norm(it.cat); })[0]; cs.value = match || cats[0] || '';
+  var saveBtn = el.querySelector('.save'), top = el.querySelector('.top');
+  function checked(n) { return [].slice.call(el.querySelectorAll('[name=' + n + ']:checked')).map(function (x) { return x.value; }); }
+  function paint() {
+    el.classList.toggle('off', st.show === 'Jo');
+    el.querySelector('.ti b').textContent = f('name').value || 'Pjatë e re';
+    var o = clean(f('old').value), p = clean(f('price').value);
+    el.querySelector('.ti span').innerHTML = (o && parseFloat(o.replace(',', '.')) > parseFloat(p.replace(',', '.')) ? '<s>' + esc(eur(o)) + '</s>' : '') + esc(eur(p)) + (f('pcs').value ? ' · ' + esc(f('pcs').value) + ' copë' : '');
+    var v = el.querySelector('.vis');
+    if (v) { var on = st.show === 'Po'; v.className = 'vis ' + (on ? 'on' : 'offb'); v.textContent = on ? 'Në meny' : 'E fshehur'; v.setAttribute('aria-label', on ? 'Fshihe nga faqja' : 'Shfaqe në faqe'); }
+    var t = el.querySelector('.thumb'), u = imgUrl(st.photo);
+    t.className = 'thumb' + (u ? '' : ' none'); t.style.backgroundImage = u ? 'url("' + u + '")' : ''; t.textContent = u ? '' : 'Pa foto';
+  }
+  function dirty() { el.classList.add('dirty'); saveBtn.disabled = false; paint(); }
+  function toggle() { var o = !el.classList.contains('open'); el.classList.toggle('open', o); top.setAttribute('aria-expanded', o); if (!isNew) { if (o) openRows[it.row] = 1; else delete openRows[it.row]; } }
+  if (!isNew && openRows[it.row]) { el.classList.add('open'); top.setAttribute('aria-expanded', 'true'); }
+  top.addEventListener('click', function (e) { if (!e.target.closest('.vis')) toggle(); });
+  top.addEventListener('keydown', function (e) { if ((e.key === 'Enter' || e.key === ' ') && e.target === top) { e.preventDefault(); toggle(); } });
+  el.querySelectorAll('input,select,textarea').forEach(function (i) { i.addEventListener('input', dirty); i.addEventListener('change', dirty); });
+  var vis = el.querySelector('.vis');
+  if (vis) vis.addEventListener('click', function () {
+    var next = st.show === 'Po' ? 'Jo' : 'Po';
+    vis.disabled = true; vis.innerHTML = '<span class="spin"></span>';
+    api('setShow', { row: it.row, orig: it.name, show: next })
+      .then(function () { toast(next === 'Jo' ? 'U fsheh nga faqja.' : 'U shfaq në faqe ✓'); render(); })
+      .catch(function (err) { toast(err.message, true); vis.disabled = false; paint(); });
+  });
+  el.querySelector('.photo').addEventListener('click', function () {
+    pickPhoto(function (b64) {
+      var b = el.querySelector('.photo'); b.disabled = true; b.innerHTML = '<span class="spin"></span> Duke ngarkuar…';
+      api('upload', { data: b64, name: f('name').value || 'pjata' })
+        .then(function (j) { st.photo = j.url; dirty(); toast('Fotoja u ngarkua. Shtypni Ruaj.'); })
+        .catch(function (err) { toast(err.message, true); })
+        .then(function () { b.disabled = false; b.textContent = '📷 Ndrysho foton'; });
+    });
+  });
+  saveBtn.addEventListener('click', function () {
+    if (!f('name').value.trim()) { f('name').focus(); toast('Shkruani emrin e pjatës.', true); return; }
+    if (!clean(f('price').value)) { f('price').focus(); toast('Shkruani çmimin.', true); return; }
+    var item = { name: f('name').value.trim(), cat: f('cat').value, price: clean(f('price').value), old: clean(f('old').value),
+                 pcs: f('pcs').value.replace(/\D/g, ''), sq: f('sq').value.trim(), en: f('en').value.trim(),
+                 tags: checked('tags').join(', '), al: checked('al').join(', '), photo: st.photo, feat: f('feat').value, show: st.show };
+    saveBtn.disabled = true; saveBtn.innerHTML = '<span class="spin"></span>';
+    api('saveItem', { item: item, row: isNew ? null : it.row, orig: isNew ? '' : it.name })
+      .then(function () { toast('U ruajt ✓'); if (!isNew) delete openRows[it.row]; render(); })
+      .catch(function (err) { toast(err.message, true); saveBtn.disabled = false; saveBtn.textContent = 'Ruaj'; });
+  });
+  var del = el.querySelector('.del');
+  if (del) del.addEventListener('click', function () {
+    if (!confirm('Ta fshij "' + it.name + '" nga menyja? Kjo nuk kthehet mbrapsht.\n\nNëse ka mbaruar vetëm për sot, përdorni "E fshehur".')) return;
+    del.disabled = true;
+    api('deleteItem', { row: it.row, orig: it.name }).then(function () { toast('U fshi.'); render(); })
+      .catch(function (err) { toast(err.message, true); del.disabled = false; });
+  });
+  var cancel = el.querySelector('.cancel'); if (cancel) cancel.addEventListener('click', function () { el.remove(); });
+  paint();
+  return el;
+}
+function renderItems() {
+  var box = $('#items'); box.innerHTML = '';
+  var q = filter.q;
+  var shown = data.items.filter(function (i) {
+    if (filter.cat === 'hidden' && norm(i.show) !== 'jo') return false;
+    if (filter.cat !== 'all' && filter.cat !== 'hidden' && norm(i.cat) !== norm(filter.cat)) return false;
+    return !q || norm(i.name + ' ' + i.sq + ' ' + i.en + ' ' + i.cat).indexOf(q) > -1;
+  });
+  var hid = data.items.filter(function (i) { return norm(i.show) === 'jo'; }).length;
+  $('#count').textContent = data.items.length + ' pjata' + (hid ? ' · ' + hid + ' e fshehura' : '');
+  if (!shown.length) { box.innerHTML = '<div class="empty">' + (data.items.length ? 'Asnjë pjatë nuk përputhet.' : 'Nuk ka pjata ende.') + '</div>'; return; }
+  var last = null;
+  shown.forEach(function (it) {
+    if (norm(it.cat) !== last) {
+      last = norm(it.cat);
+      var n = shown.filter(function (x) { return norm(x.cat) === last; }).length;
+      var h = document.createElement('div'); h.className = 'cathead'; h.innerHTML = '<span>' + esc(it.cat) + '</span><span>' + n + '</span>'; box.appendChild(h);
+    }
+    box.appendChild(itemCard(it, false));
+  });
+}
+$('#addItem').addEventListener('click', function () {
+  var cat = filter.cat !== 'all' && filter.cat !== 'hidden' ? filter.cat : (catsInUse()[0] || '');
+  var el = itemCard({ cat: cat, show: 'Po', feat: 'Jo' }, true);
+  $('#items').prepend(el); el.querySelector('[name=name]').focus();
+});
+
+if (pin) showApp();
+</script>
+</body>
+</html>
