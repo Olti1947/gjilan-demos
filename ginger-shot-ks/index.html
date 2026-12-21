@@ -154,6 +154,31 @@ section{padding:84px 0}
 @media(max-width:860px){.feat{grid-template-columns:1fr;gap:28px}.feat.rev .feat-img{order:0}}
 .pb-bg{background:#F4EFE9}.pb-bg .feat-img{background:#F7F3ED}
 
+
+/* founder + tv */
+.founder{background:var(--paper)}
+.f-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:56px;align-items:center}
+.f-photo{position:relative}
+.f-photo img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.f-photo figcaption{position:absolute;left:0;bottom:0;background:var(--ink);color:#fff;padding:12px 16px;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase}
+.f-grid h2{font-size:clamp(2.8rem,6.4vw,5.2rem);margin:14px 0 22px}
+.f-grid h2 em{font-style:normal;color:var(--pink)}
+.f-grid p{color:var(--ink-2);margin-bottom:14px;max-width:520px}
+.f-facts{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);margin-top:26px}
+.f-facts div{padding:16px 12px 0 0}
+.f-facts b{font-family:var(--cond);font-stretch:75%;font-weight:900;font-size:2.4rem;line-height:1;display:block}
+.f-facts span{font-size:.78rem;color:var(--mute)}
+.tv-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin:84px 0 26px;border-top:2px solid var(--ink);padding-top:22px}
+.tv-head h3{font-family:var(--cond);font-stretch:75%;font-weight:900;font-size:clamp(2rem,4.5vw,3.2rem);text-transform:uppercase;line-height:1}
+.channels{display:flex;flex-wrap:wrap;gap:8px}
+.channels span{border:1.5px solid var(--ink);padding:8px 12px;font-family:var(--cond);font-stretch:85%;font-weight:800;font-size:.86rem;letter-spacing:.06em;text-transform:uppercase}
+.tv{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;scrollbar-width:thin}
+.tv figure{flex:0 0 min(340px,78vw);scroll-snap-align:start}
+.tv img{width:100%;aspect-ratio:1/1;object-fit:cover;margin-bottom:12px}
+.tv b{font-family:var(--cond);font-stretch:85%;font-weight:800;text-transform:uppercase;font-size:1rem;display:block}
+.tv small{color:var(--mute);font-size:.82rem}
+@media(max-width:860px){.f-grid{grid-template-columns:1fr;gap:30px}}
+
 /* how to order */
 .how{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 .how div{border-top:2px solid var(--ink);padding-top:18px}
@@ -220,6 +245,7 @@ footer{background:var(--ink);color:#bdb5ad;padding:64px 0 120px}
       <a href="#challenge" data-t="n.ch"></a>
       <a href="#tea">Ginger Tea</a>
       <a href="#pb">Peanut Butter</a>
+      <a href="#founder" data-t="n.founder"></a>
       <a href="#order" data-t="n.how"></a>
     </nav>
     <div class="tools">
@@ -234,7 +260,7 @@ footer{background:var(--ink);color:#bdb5ad;padding:64px 0 120px}
     </div>
   </div>
   <nav class="drawer-nav" id="mnav">
-    <a href="#shop" data-t="n.shop"></a><a href="#challenge" data-t="n.ch"></a><a href="#tea">Ginger Tea</a><a href="#pb">Peanut Butter</a><a href="#order" data-t="n.how"></a>
+    <a href="#shop" data-t="n.shop"></a><a href="#challenge" data-t="n.ch"></a><a href="#tea">Ginger Tea</a><a href="#pb">Peanut Butter</a><a href="#founder" data-t="n.founder"></a><a href="#order" data-t="n.how"></a>
   </nav>
 </header>
 
@@ -295,6 +321,32 @@ footer{background:var(--ink);color:#bdb5ad;padding:64px 0 120px}
     <span class="kicker" style="color:var(--juice)" data-t="m.kick"></span>
     <blockquote style="margin-top:18px" class="fade" data-t="m.quote" data-html></blockquote>
     <div class="steps" id="steps"></div>
+  </div>
+</section>
+
+
+<!-- FOUNDER -->
+<section class="founder" id="founder">
+  <div class="wrap">
+    <div class="f-grid">
+      <figure class="f-photo fade"><img src="img/founder.jpg" alt="Founder of Ginger Shot KS" loading="lazy"><figcaption data-t="f.cap"></figcaption></figure>
+      <div class="fade">
+        <span class="kicker" style="color:var(--pink)" data-t="f.kick"></span>
+        <h2 class="display" data-t="f.title" data-html></h2>
+        <p id="fp1"></p>
+        <p data-t="f.p2"></p>
+        <div class="f-facts">
+          <div><b class="num">2021</b><span data-t="f.s1"></span></div>
+          <div><b class="num">16.3K</b><span data-t="f.s2"></span></div>
+          <div><b class="num">5+</b><span data-t="f.s3"></span></div>
+        </div>
+      </div>
+    </div>
+    <div class="tv-head">
+      <h3 data-t="tv.title"></h3>
+      <div class="channels"><span>TV Dukagjini</span><span>Kanal 10</span><span>T7</span><span>Teve</span></div>
+    </div>
+    <div class="tv" id="tv"></div>
   </div>
 </section>
 
@@ -411,6 +463,15 @@ const CONFIG = {
         { id: 'honey', sq: '4 Honey', en: '4 Honey' } ] }
   },
   order: ['shot', 'challenge', 'tea', 'pb'],
+  // TODO: founder's real name — ask the owner
+  founderName: '',   // e.g. 'Filan Fisteku' — empty shows “Themeluesi ynë / Our founder”
+  // TV appearances (from @illyriansport posts)
+  tv: [
+    { img: 'img/tv-krejt-ndebat.jpg', ch: 'TV Dukagjini', date: { sq: 'Qershor', en: 'June' }, topic: { sq: 'Debat në “Krejt n’debat”', en: 'Panel on “Krejt n’debat”' } },
+    { img: 'img/tv-kanal10.jpg', ch: 'Kanal 10', date: { sq: 'Qershor', en: 'June' }, topic: { sq: 'I ftuar bashkë me Mirgenën', en: 'Guest together with Mirgena' } },
+    { img: 'img/tv-t7.jpg', ch: 'T7', date: { sq: 'Qershor', en: 'June' }, topic: { sq: 'Bisedë në studio', en: 'Studio conversation' } },
+    { img: 'img/tv-teve.jpg', ch: 'Teve', date: { sq: 'Maj', en: 'May' }, topic: { sq: 'Emisioni “Omël”', en: 'On the show “Omël”' } }
+  ],
   cities: ['Prishtinë','Gjilan','Prizren','Pejë','Ferizaj','Gjakovë','Mitrovicë','Vushtrri','Podujevë','Kamenicë','Viti','Fushë Kosovë','Lipjan','Suharekë','Rahovec','Malishevë','Drenas','Skenderaj','Deçan','Istog','Kaçanik','Shtime','Obiliq','Tjetër']
 };
 
@@ -437,6 +498,13 @@ const TXT = {
     'p.off':'4 kavanoza · Posta gratis',
     'o.title':'Si porosis',
     how:[['1. Zgjidh produktet','Shtoji në shportë ose shkruaj direkt në WhatsApp.'],['2. Dërgo porosinë','Shporta e përgatit mesazhin me produktet, totalin dhe adresën.'],['3. Merre në derë','Konfirmojmë porosinë dhe e dërgojmë në tërë Kosovën.']],
+    'n.founder':'Themeluesi','f.noname':'Themeluesi ynë',
+    'f.kick':'Themeluesi','f.title':'Nga palestra te <em>Ginger Shot.</em>','f.cap':'TV Dukagjini · Rëndësia e gjumit',
+    'f.p1':'Pas Ginger Shot KS qëndron themeluesi i Illyrian Sport — njeriu që në vitin 2021 solli Ginger Shot-in në Kosovë.',
+    'f.p1n':'{name} është themeluesi i Illyrian Sport dhe i Ginger Shot KS — marka që në vitin 2021 solli Ginger Shot-in në Kosovë.',
+    'f.p2':'Sot është i ftuar i rregullt në televizionet kosovare, ku flet për ushqyerjen, stërvitjen, tretjen dhe gjumin — të njëjtat zakone që qëndrojnë pas çdo shisheje.',
+    'f.s1':'Viti i themelimit','f.s2':'Ndjekës në Instagram','f.s3':'Paraqitje në TV',
+    'tv.title':'Siç u pa në TV',
     'f.about':'Marka që nisi historinë e Ginger Shot në Kosovë.','f.contact':'Kontakt','f.family':'Familja Illyrian','f.demo':'Faqe demo',
     'k.title':'Shporta','k.empty':'Shporta është bosh.','k.browse':'Shiko produktet','k.name':'Emri','k.city':'Qyteti','k.addr':'Adresa','k.total':'Totali','k.checkout':'Porosit në WhatsApp','k.remove':'Hiq','k.choose':'Zgjidh…',
     'w.hi':'Përshëndetje Ginger Shot KS!','w.order':'Dua të porosis:','w.total':'Totali','w.name':'Emri','w.city':'Qyteti','w.addr':'Adresa','w.general':'Përshëndetje! Dua të porosis / të pyes për produktet tuaja.'
@@ -463,6 +531,13 @@ const TXT = {
     'p.off':'4 jars · Free delivery',
     'o.title':'How to order',
     how:[['1. Pick your products','Add them to the cart or message us directly on WhatsApp.'],['2. Send the order','The cart writes the message with your items, total and address.'],['3. Get it at your door','We confirm the order and deliver across Kosovo.']],
+    'n.founder':'Founder','f.noname':'Our founder',
+    'f.kick':'The founder','f.title':'From the gym to <em>Ginger Shot.</em>','f.cap':'TV Dukagjini · Why sleep matters',
+    'f.p1':'Behind Ginger Shot KS is the founder of Illyrian Sport — the man who brought the Ginger Shot to Kosovo in 2021.',
+    'f.p1n':'{name} is the founder of Illyrian Sport and Ginger Shot KS — the brand that brought the Ginger Shot to Kosovo in 2021.',
+    'f.p2':'Today he is a regular guest on Kosovo television, talking about nutrition, training, digestion and sleep — the same habits behind every bottle.',
+    'f.s1':'Founded','f.s2':'Instagram followers','f.s3':'TV appearances',
+    'tv.title':'As seen on TV',
     'f.about':'The brand that started the Ginger Shot story in Kosovo.','f.contact':'Contact','f.family':'The Illyrian family','f.demo':'Demo site',
     'k.title':'Cart','k.empty':'Your cart is empty.','k.browse':'Browse products','k.name':'Name','k.city':'City','k.addr':'Address','k.total':'Total','k.checkout':'Order on WhatsApp','k.remove':'Remove','k.choose':'Choose…',
     'w.hi':'Hello Ginger Shot KS!','w.order':"I'd like to order:",'w.total':'Total','w.name':'Name','w.city':'City','w.addr':'Address','w.general':"Hello! I'd like to order / ask about your products."
@@ -485,7 +560,9 @@ const icons = [
 
 function render() {
   document.documentElement.lang = lang;
-  $$('[data-t]').forEach(el => { const v = t(el.dataset.t); if (typeof v === 'string') el.hasAttribute('data-html') ? el.innerHTML = v : el.textContent = v; });
+  $$('[data-t]').forEach(el => { let v = t(el.dataset.t); if (typeof v === 'string') { v = v; el.hasAttribute('data-html') ? el.innerHTML = v : el.textContent = v; } });
+  $('#fp1').textContent = CONFIG.founderName ? t('f.p1n').replace('{name}', CONFIG.founderName) : t('f.p1');
+  $('#tv').innerHTML = CONFIG.tv.map(x => `<figure><img src="${x.img}" alt="${x.ch}" loading="lazy"><b>${x.ch}</b><small>${x.topic[lang]} · ${x.date[lang]}</small></figure>`).join('');
   $$('.lang button').forEach(b => b.classList.toggle('on', b.dataset.lang === lang));
   $('#ben').innerHTML = t('ben').map((s,i) => `<div><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${icons[i]}</svg>${s}</div>`).join('');
   $('#grid').innerHTML = CONFIG.order.map(id => {
