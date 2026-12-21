@@ -119,8 +119,8 @@ section{padding:84px 0}
 .ch-grid h2 span:last-child{color:var(--pink)}
 .ch-rule{height:2px;background:var(--ink);width:120px;margin:28px 0 18px}
 .ch-sub{font-family:var(--cond);font-stretch:100%;font-weight:600;letter-spacing:.28em;text-transform:uppercase;font-size:.8rem;line-height:1.9}
-.ch-photo{background:#EDE0D8;aspect-ratio:4/5;display:flex;align-items:center;justify-content:center}
-.ch-photo img{height:92%;width:auto}
+.ch-photo{display:flex;align-items:flex-end;justify-content:center}
+.ch-photo img{width:100%;height:auto}
 .quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:56px}
 .quote{background:var(--paper);padding:22px}
 .quote .stars{letter-spacing:3px;font-size:.9rem;margin-bottom:10px}
@@ -273,6 +273,14 @@ section,[id]{scroll-margin-top:72px}
   .scroll-hint{display:block}
 }
 
+/* flavour swatches */
+.swatches{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}
+.sw{width:34px;height:34px;border-radius:50%;background:var(--c);border:2px solid var(--paper);box-shadow:0 0 0 1px var(--line);position:relative;transition:box-shadow .15s}
+.sw::before{content:"";position:absolute;inset:-6px}
+.sw[aria-checked="true"]{box-shadow:0 0 0 2px var(--ink)}
+.prod-img img{transition:opacity .2s,transform .5s ease}
+.prod .opt-label b{color:var(--ink);font-weight:600;letter-spacing:.02em;text-transform:none;font-size:.8rem}
+@media(max-width:520px){.sw{width:26px;height:26px}.swatches{gap:5px}}
 /* faq */
 .faq{border-top:2px solid var(--ink);margin-top:48px}
 .faq details{border-bottom:1px solid var(--line)}
@@ -374,7 +382,7 @@ section,[id]{scroll-margin-top:72px}
           <a href="#results" class="btn btn-line" data-t="c.res"></a>
         </div>
       </div>
-      <div class="ch-photo fade"><img src="img/shot.jpg" width="900" height="1125" alt="Ginger Shot bottle" loading="lazy"></div>
+      <div class="ch-photo fade"><img src="img/shot-lineup.webp" width="1100" height="731" alt="Ginger Shot — Beet Root, Apple, Orange, Carrot, Coffee" loading="lazy"></div>
     </div>
   </div>
 </section>
@@ -522,20 +530,20 @@ const CONFIG = {
   whatsapp: '38349403630',
   products: {
     // TODO: confirm single-shot price with the owner
-    shot: { img: 'img/shot.jpg', price: 1.80, bg: '#EDE0D8',
+    shot: { img: 'img/shot-orange.webp', price: 2.20, bg: '#EFE6DE', swatches: true,
       name: { sq: 'Ginger Shot', en: 'Ginger Shot' },
       sub:  { sq: '1 shishe · 5 shije', en: '1 bottle · 5 flavours' },
       optLabel: { sq: 'Shija', en: 'Flavour' },
       variants: [
-        { id: 'fat', sq: 'Fat to Energy', en: 'Fat to Energy' },
-        { id: 'orange', sq: 'Orange', en: 'Orange' },
-        { id: 'apple', sq: 'Apple', en: 'Apple' },
-        { id: 'beet', sq: 'Beet Root', en: 'Beet Root' },
-        { id: 'coffee', sq: 'Coffee & Ginger', en: 'Coffee & Ginger' } ] },
-    // TODO: confirm 15-day challenge price with the owner
-    challenge: { img: 'img/shot.jpg', price: 25.00, bg: '#EDE0D8', mult: '15×', label: 'c',
+        { id: 'orange', color: '#F2C318', img: 'img/shot-orange.webp', sq: 'Orange · Fat to Energy', en: 'Orange · Fat to Energy' },
+        { id: 'apple',  color: '#A9B86A', img: 'img/shot-apple.webp',  sq: 'Apple', en: 'Apple' },
+        { id: 'carrot', color: '#EE7A12', img: 'img/shot-carrot.webp', sq: 'Carrot', en: 'Carrot' },
+        { id: 'beet',   color: '#8E1430', img: 'img/shot-beet.webp',   sq: 'Beet Root', en: 'Beet Root' },
+        { id: 'coffee', color: '#4A2A17', img: 'img/shot-coffee.webp', sq: 'Coffee & Ginger', en: 'Coffee & Ginger' } ] },
+    // TODO: 15 × €2.20 — ask the owner if the challenge has a bundle price
+    challenge: { img: 'img/shot-lineup.webp', price: 33.00, bg: '#EFE6DE', fit: 'contain', label: 'c',
       name: { sq: 'Sfida 15-Ditore', en: '15-Day Challenge' },
-      sub:  { sq: '15 shote · Një në ditë', en: '15 shots · One a day' } },
+      sub:  { sq: '15 shote · Një në ditë · Përzieji shijet', en: '15 shots · One a day · Mix the flavours' } },
     tea: { img: 'img/tea-1.jpg', price: 14.99, bg: '#F4E7D8', label: 'o',
       name: { sq: 'Ginger Tea 100% Bio', en: 'Ginger Tea 100% Bio' },
       sub:  { sq: 'Ofertë · 4 copë', en: 'Offer · 4 jars' } },
@@ -622,7 +630,7 @@ const TXT = {
     how:[['1. Zgjidh produktet','Shtoji në shportë ose na shkruaj direkt në WhatsApp.'],['2. Dërgo porosinë','Shporta e përgatit mesazhin me produktet, totalin dhe adresën.'],['3. Merre në derë','E konfirmojmë porosinë dhe e dërgojmë te dera jote.']],
     faq:[['Sa kushton dërgesa?','Posta është falas në tërë Kosovën. Për Shqipëri dhe Maqedoni të Veriut dërgesa kushton vetëm 3€.'],
          ['Si e konfirmoj porosinë?','Pasi të shtypësh “Porosit në WhatsApp”, hapet biseda me porosinë tënde të shkruar. E dërgon mesazhin dhe ne të përgjigjemi për konfirmim.'],
-         ['Sa shije Ginger Shot keni?','Pesë: Fat to Energy, Orange, Apple, Beet Root dhe Coffee & Ginger — i njëjti xhenxhefil i pastruar me dorë në secilën.'],
+         ['Sa shije Ginger Shot keni?','Pesë: Orange (Fat to Energy), Apple, Carrot, Beet Root dhe Coffee & Ginger — i njëjti xhenxhefil i pastruar me dorë në secilën. Çdo shishe €2.20.'],
          ['A mund të pyes para se të porosis?','Sigurisht — na shkruaj në WhatsApp ose në Instagram @gingershotks.']],
     'f.about':'Marka që nisi historinë e Ginger Shot në Kosovë.','f.contact':'Kontakt','f.family':'Familja Illyrian','f.demo':'Faqe demo',
     'k.title':'Shporta','k.empty':'Shporta është bosh.','k.browse':'Shiko produktet','k.view':'Shiko shportën',
@@ -663,7 +671,7 @@ const TXT = {
     how:[['1. Pick your products','Add them to the cart or message us directly on WhatsApp.'],['2. Send the order','The cart writes the message with your items, total and address.'],['3. Get it at your door','We confirm the order and deliver it to your door.']],
     faq:[['How much is delivery?','Delivery is free across Kosovo. To Albania and North Macedonia it is only €3.'],
          ['How do I confirm my order?','When you tap “Order on WhatsApp”, a chat opens with your order already written. Send it and we reply to confirm.'],
-         ['How many Ginger Shot flavours are there?','Five: Fat to Energy, Orange, Apple, Beet Root and Coffee & Ginger — the same hand-cleaned ginger in each.'],
+         ['How many Ginger Shot flavours are there?','Five: Orange (Fat to Energy), Apple, Carrot, Beet Root and Coffee & Ginger — the same hand-cleaned ginger in each. €2.20 a bottle.'],
          ['Can I ask something before ordering?','Of course — message us on WhatsApp or on Instagram @gingershotks.']],
     'f.about':'The brand that started the Ginger Shot story in Kosovo.','f.contact':'Contact','f.family':'The Illyrian family','f.demo':'Demo site',
     'k.title':'Cart','k.empty':'Your cart is empty.','k.browse':'Browse products','k.view':'View cart',
@@ -682,6 +690,7 @@ const sel = {}; // selected variant per product
 Object.entries(CONFIG.products).forEach(([id,p]) => { if (p.variants) sel[id] = p.variants[0].id; });
 const t = k => TXT[lang][k], L = v => typeof v === 'string' ? v : v[lang];
 const eur = n => '€' + n.toFixed(2), P = id => CONFIG.products[id];
+const vImg = (id, v) => { const p = P(id), x = p.variants && p.variants.find(x => x.id === (v || sel[id])); return (x && x.img) || p.img; };
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
 const icons = [
@@ -701,14 +710,16 @@ function render() {
     const p = P(id);
     return `<article class="prod">
       <div class="prod-img" style="background:${p.bg}">
-        <img src="${p.img}" width="900" height="1125" alt="${esc(p.name[lang])}" loading="lazy">
+        <img src="${vImg(id)}" id="img-${id}" width="800" height="1000" alt="${esc(p.name[lang])}" loading="lazy" style="object-fit:${p.fit||'cover'}">
         ${p.label ? `<span class="label ${p.label==='c'?'pink':''}">${p.label==='c'?t('labelC'):t('labelO')}</span>` : ''}
         ${p.mult ? `<span class="mult" aria-hidden="true">${p.mult}</span>` : ''}
       </div>
       <h3>${p.name[lang]}</h3>
       <div class="sub">${p.sub[lang]}</div>
       <div class="price num">${eur(p.price)}</div>
-      ${p.variants ? `<label class="opt-label" for="v-${id}">${p.optLabel[lang]}</label><select id="v-${id}" data-variant="${id}">${p.variants.map(v => `<option value="${v.id}" ${sel[id]===v.id?'selected':''}>${v.short ? v.short[lang] : v[lang]}</option>`).join('')}</select>` : ''}
+      ${p.swatches ? `<div class="opt-label" id="lbl-${id}">${p.optLabel[lang]}: <b>${p.variants.find(v=>v.id===sel[id])[lang]}</b></div>
+        <div class="swatches" role="radiogroup" aria-labelledby="lbl-${id}">${p.variants.map(v => `<button class="sw" role="radio" aria-checked="${sel[id]===v.id}" aria-label="${esc(v[lang])}" data-sw="${id}" data-v="${v.id}" style="--c:${v.color}"></button>`).join('')}</div>` :
+       p.variants ? `<label class="opt-label" for="v-${id}">${p.optLabel[lang]}</label><select id="v-${id}" data-variant="${id}">${p.variants.map(v => `<option value="${v.id}" ${sel[id]===v.id?'selected':''}>${v.short ? v.short[lang] : v[lang]}</option>`).join('')}</select>` : ''}
       <button class="btn btn-dark" data-add="${id}">${t('add')}</button>
     </article>`;
   }).join('');
@@ -754,7 +765,7 @@ function renderCart() {
   document.body.classList.toggle('has-cart', n > 0);
   $('#cartFoot').style.display = cart.length ? '' : 'none';
   $('#lines').innerHTML = cart.length ? cart.map((it,i) => { const d = desc(it), p = P(it.id); return `<div class="line">
-      <img src="${p.img}" alt="" style="background:${p.bg}">
+      <img src="${vImg(it.id, it.variant)}" alt="" style="background:${p.bg};object-fit:contain">
       <div class="info"><b>${d.name}</b><small>${d.sub}</small>
         <div class="row"><div class="qty"><button data-q="${i}" data-d="-1" aria-label="−1">−</button><output class="num" aria-live="polite">${it.q}</output><button data-q="${i}" data-d="1" aria-label="+1">+</button></div><span class="num" style="font-weight:600">${eur(p.price*it.q)}</span></div>
         <button class="rm" data-rm="${i}">${t('k.remove')}</button></div></div>`; }).join('')
@@ -795,6 +806,10 @@ function orderMsg(info) {
 document.addEventListener('click', e => {
   const el = e.target.closest('button,a'); if (!el) return; const d = el.dataset;
   if (d.lang) { lang = d.lang; ls.set('gsk_lang', lang); render(); }
+  else if (d.sw) { sel[d.sw] = d.v; const p = P(d.sw);
+    $('#img-' + d.sw).src = vImg(d.sw);
+    $('#lbl-' + d.sw).querySelector('b').textContent = p.variants.find(v => v.id === d.v)[lang];
+    $$(`[data-sw="${d.sw}"]`).forEach(b => b.setAttribute('aria-checked', b.dataset.v === d.v)); }
   else if (d.add) { if (!el.classList.contains('ok')) el.dataset.orig = el.textContent; add(d.add, el); }
   else if (d.q !== undefined) { const it = cart[+d.q]; it.q += +d.d; if (it.q < 1) cart.splice(+d.q, 1); save(); renderCart(); }
   else if (d.rm !== undefined) { cart.splice(+d.rm, 1); save(); renderCart(); }
