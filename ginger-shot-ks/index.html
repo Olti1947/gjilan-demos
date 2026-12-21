@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Ginger Shot KS — Illyrian Healthy Line</title>
+<meta name="description" content="Marka që nisi historinë e Ginger Shot në Kosovë. Që nga viti 2021.">
+<meta name="theme-color" content="#111111">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F7F1EA; --sand:#EADFD3; --ink:#111; --ink-2:#3A3633; --mute:#7A716A; --line:#DCD0C3;
+  --pink:#E3195C; --juice:#F6C31C; --white:#fff; --wa:#1FAF57;
+  --cond:'Archivo',system-ui,sans-serif; --body:'Inter',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:var(--body);background:var(--paper);color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a{color:inherit;text-decoration:none}
+.num{font-variant-numeric:tabular-nums}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.display{font-family:var(--cond);font-stretch:72%;font-weight:900;text-transform:uppercase;letter-spacing:-.01em;line-height:.9}
+.kicker{font-family:var(--cond);font-stretch:100%;font-weight:700;font-size:.74rem;letter-spacing:.22em;text-transform:uppercase}
+:focus-visible{outline:2px solid var(--pink);outline-offset:3px}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;font-family:var(--cond);font-stretch:100%;font-weight:800;font-size:.86rem;letter-spacing:.12em;text-transform:uppercase;border:2px solid var(--ink);transition:background .15s,color .15s}
+.btn-dark{background:var(--ink);color:#fff}.btn-dark:hover{background:var(--pink);border-color:var(--pink)}
+.btn-line:hover{background:var(--ink);color:#fff}
+.btn-wa{background:var(--wa);border-color:var(--wa);color:#fff}.btn-wa:hover{filter:brightness(.92)}
+.btn-full{width:100%}
+.btn[disabled]{opacity:.4;pointer-events:none}
+
+/* ---------- top ---------- */
+.bar{background:var(--ink);color:#fff;font-size:.78rem;text-align:center;padding:9px 16px;letter-spacing:.02em}
+.bar b{color:var(--juice);font-weight:600}
+header{position:sticky;top:0;z-index:40;background:var(--paper);border-bottom:1px solid var(--line)}
+.head{display:flex;align-items:center;justify-content:space-between;height:66px;gap:16px}
+.logo{display:flex;flex-direction:column;line-height:1}
+.logo b{white-space:nowrap;font-family:var(--cond);font-stretch:75%;font-weight:900;font-size:1.55rem;letter-spacing:.01em}
+.logo b span{color:var(--pink)}
+.logo small{white-space:nowrap;font-size:.64rem;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);margin-top:3px}
+.links{display:flex;gap:28px;font-size:.88rem;font-weight:500}
+.links a:hover{color:var(--pink)}
+.tools{display:flex;align-items:center;gap:6px}
+.lang{display:flex;border:1px solid var(--line)}
+.lang button{width:40px;height:40px;font-size:.74rem;font-weight:700;letter-spacing:.06em;color:var(--mute)}
+.lang button.on{background:var(--ink);color:#fff}
+.icon{width:44px;height:44px;display:grid;place-items:center;position:relative}
+.count{position:absolute;top:4px;right:2px;min-width:18px;height:18px;padding:0 4px;border-radius:9px;background:var(--pink);color:#fff;font-size:.68rem;font-weight:700;display:grid;place-items:center}
+.count[data-n="0"]{display:none}
+.menu-btn{display:none}
+.drawer-nav{display:none;border-top:1px solid var(--line);background:var(--paper)}
+.drawer-nav.open{display:block}
+.drawer-nav a{display:block;padding:16px 20px;border-bottom:1px solid var(--line);font-family:var(--cond);font-stretch:80%;font-weight:800;font-size:1.3rem;text-transform:uppercase}
+@media(max-width:960px){.links{display:none}.menu-btn{display:grid}}
+@media(max-width:420px){.logo b{font-size:1.3rem}.logo small{font-size:.56rem;letter-spacing:.12em}.lang button{width:36px}}
+
+/* ---------- hero ---------- */
+.hero{display:grid;grid-template-columns:1fr 1.05fr;background:#FBF4ED;border-bottom:1px solid var(--line)}
+.hero-copy{padding:64px 48px 56px max(20px,calc((100vw - 1240px)/2 + 20px));display:flex;flex-direction:column;justify-content:center}
+.hero h1{font-size:clamp(3.4rem,8vw,7rem);line-height:.98;margin:18px 0 22px}
+.hero h1 em{font-style:normal;color:var(--pink)}
+.hero p{font-size:1.08rem;color:var(--ink-2);max-width:440px}
+.hero .ctas{display:flex;gap:10px;flex-wrap:wrap;margin-top:30px}
+.proof{display:flex;align-items:center;gap:12px;margin-top:30px;font-size:.84rem;color:var(--ink-2)}
+.proof .stars{color:var(--ink);letter-spacing:2px}
+.hero-img{position:relative;min-height:520px;overflow:hidden}
+.hero-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.hero-tag{position:absolute;left:24px;bottom:24px;background:var(--ink);color:#fff;padding:12px 16px}
+.hero-tag b{display:block;font-family:var(--cond);font-stretch:80%;font-weight:800;font-size:1.05rem;text-transform:uppercase}
+.hero-tag span{font-size:.76rem;color:#cfc8c1}
+@media(max-width:860px){.hero{grid-template-columns:1fr}.hero-img{min-height:0;aspect-ratio:1/.82;order:-1}.hero-copy{padding:36px 20px 44px}}
+
+/* ---------- benefits row ---------- */
+.ben{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--line)}
+.ben div{padding:22px 20px;display:flex;align-items:center;gap:14px;border-right:1px solid var(--line);font-size:.82rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.ben div:last-child{border-right:0}
+.ben svg{flex-shrink:0}
+@media(max-width:860px){.ben{grid-template-columns:1fr 1fr}.ben div:nth-child(2){border-right:0}.ben div:nth-child(-n+2){border-bottom:1px solid var(--line)}}
+
+/* ---------- sections ---------- */
+section{padding:84px 0}
+.sec-top{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:34px;flex-wrap:wrap}
+.sec-top h2{font-size:clamp(2.6rem,6vw,4.4rem)}
+.sec-top p{color:var(--ink-2);max-width:380px;font-size:.95rem}
+
+/* product grid */
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:28px 20px}
+@media(max-width:1020px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.grid{gap:28px 12px}}
+.prod{display:flex;flex-direction:column}
+.prod-img{position:relative;aspect-ratio:4/5;overflow:hidden;margin-bottom:14px}
+.prod-img img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.prod:hover .prod-img img{transform:scale(1.04)}
+.label{position:absolute;top:12px;left:12px;background:var(--ink);color:#fff;font-size:.66rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:6px 9px}
+.label.pink{background:var(--pink)}
+.mult{position:absolute;right:12px;bottom:10px;font-family:var(--cond);font-stretch:70%;font-weight:900;font-size:3.6rem;line-height:1;color:var(--ink)}
+.prod h3{font-family:var(--cond);font-stretch:85%;font-weight:800;font-size:1.12rem;text-transform:uppercase;letter-spacing:.01em;line-height:1.15}
+.prod .sub{font-size:.84rem;color:var(--mute);margin:4px 0 10px}
+.prod .price{display:flex;align-items:baseline;gap:8px;font-weight:600;margin-bottom:12px}
+.prod .price s{color:var(--mute);font-weight:400;font-size:.88rem}
+.prod .free{font-size:.74rem;color:var(--wa);font-weight:600}
+.prod select{width:100%;min-height:44px;border:1px solid var(--line);background:var(--white);padding:0 34px 0 12px;font-size:.86rem;margin-bottom:10px;border-radius:0;-webkit-appearance:none;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23111' stroke-width='1.5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center}
+.prod .btn{margin-top:auto;min-height:46px;font-size:.78rem;padding:0 12px}
+@media(max-width:520px){.prod .btn{letter-spacing:.06em}.prod h3{font-size:1rem}.mult{font-size:2.2rem;right:8px;bottom:6px}}
+
+/* challenge */
+.challenge{background:var(--sand)}
+.ch-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:56px;align-items:center}
+.ch-grid h2{font-size:clamp(3.2rem,8.5vw,6.8rem);line-height:.98}
+.ch-grid h2 span{display:block}
+.ch-grid h2 span:last-child{color:var(--pink)}
+.ch-rule{height:2px;background:var(--ink);width:120px;margin:28px 0 18px}
+.ch-sub{font-family:var(--cond);font-stretch:100%;font-weight:600;letter-spacing:.28em;text-transform:uppercase;font-size:.8rem;line-height:1.9}
+.ch-photo{background:#E6D7CB;aspect-ratio:4/5;display:flex;align-items:center;justify-content:center}
+.ch-photo img{height:92%;width:auto}
+.quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:56px}
+.quote{background:var(--paper);padding:22px}
+.quote .stars{letter-spacing:3px;font-size:.9rem;margin-bottom:10px}
+.quote p{font-size:1.02rem;font-weight:500;margin-bottom:12px}
+.quote small{color:var(--mute);font-size:.8rem}
+.src{margin-top:14px;font-size:.76rem;color:var(--mute)}
+@media(max-width:860px){.ch-grid{grid-template-columns:1fr;gap:32px}.quotes{grid-template-columns:1fr}}
+
+/* handmade */
+.made{background:var(--ink);color:#fff}
+.made blockquote{font-family:var(--cond);font-stretch:80%;font-weight:800;font-size:clamp(2rem,5vw,3.6rem);line-height:1.02;text-transform:uppercase;max-width:980px}
+.made blockquote em{font-style:normal;color:var(--juice)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid #333;margin-top:56px}
+.steps div{padding:26px 24px 0 0}
+.steps b{font-family:var(--cond);font-stretch:70%;font-weight:900;font-size:3rem;color:var(--pink);display:block;line-height:1}
+.steps h3{font-family:var(--cond);font-stretch:90%;font-weight:800;text-transform:uppercase;font-size:1.1rem;margin:10px 0 6px}
+.steps p{color:#bdb5ad;font-size:.92rem}
+@media(max-width:760px){.steps{grid-template-columns:1fr}.steps div{padding:24px 0;border-bottom:1px solid #333}}
+
+/* feature (tea / pb) */
+.feat{display:grid;grid-template-columns:1.15fr 1fr;gap:56px;align-items:center}
+.feat.rev .feat-img{order:2}
+.feat-img{background:#F1E3D3;overflow:hidden}
+.feat-img img{width:100%}
+.feat h2{font-size:clamp(2.8rem,6vw,4.8rem);margin:12px 0 18px}
+.feat p{color:var(--ink-2)}
+.feat ul{list-style:none;margin:22px 0;border-top:1px solid var(--line)}
+.feat li{display:flex;justify-content:space-between;align-items:center;padding:13px 0;border-bottom:1px solid var(--line);font-weight:500}
+.feat li span{color:var(--mute);font-size:.82rem}
+.offer{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:24px}
+.offer .big{font-family:var(--cond);font-stretch:75%;font-weight:900;font-size:3rem;line-height:1}
+.offer .big small{display:block;font-family:var(--body);font-weight:500;font-size:.8rem;color:var(--wa);margin-top:6px;letter-spacing:0}
+@media(max-width:860px){.feat{grid-template-columns:1fr;gap:28px}.feat.rev .feat-img{order:0}}
+.pb-bg{background:#F4EFE9}.pb-bg .feat-img{background:#F7F3ED}
+
+/* how to order */
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.how div{border-top:2px solid var(--ink);padding-top:18px}
+.how b{font-family:var(--cond);font-stretch:80%;font-weight:800;text-transform:uppercase;font-size:1.15rem;display:block;margin-bottom:6px}
+.how p{color:var(--ink-2);font-size:.94rem}
+@media(max-width:760px){.how{grid-template-columns:1fr}}
+
+/* footer */
+footer{background:var(--ink);color:#bdb5ad;padding:64px 0 120px}
+.foot{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:40px}
+.foot .logo b{color:#fff;font-size:2.2rem}
+.foot h4{color:#fff;font-family:var(--cond);font-stretch:100%;font-weight:700;font-size:.74rem;letter-spacing:.2em;text-transform:uppercase;margin-bottom:14px}
+.foot a{display:block;padding:6px 0;color:#e8e1da}
+.foot a:hover{color:var(--juice)}
+.legal{border-top:1px solid #2c2c2c;margin-top:44px;padding-top:18px;font-size:.78rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+@media(max-width:760px){.foot{grid-template-columns:1fr}}
+
+.fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:45;width:58px;height:58px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 6px 20px rgba(0,0,0,.22)}
+
+/* cart */
+.veil{position:fixed;inset:0;background:rgba(17,17,17,.5);opacity:0;pointer-events:none;transition:opacity .3s;z-index:60}
+.veil.open{opacity:1;pointer-events:auto}
+.cart{position:fixed;top:0;right:0;bottom:0;width:min(430px,100%);background:var(--paper);z-index:70;transform:translateX(100%);transition:transform .35s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column}
+.cart.open{transform:none}
+.cart-head{display:flex;justify-content:space-between;align-items:center;padding:0 8px 0 20px;height:66px;border-bottom:1px solid var(--line)}
+.cart-head h3{font-family:var(--cond);font-stretch:80%;font-weight:900;font-size:1.5rem;text-transform:uppercase}
+.cart-body{flex:1;overflow-y:auto;padding:4px 20px}
+.line{display:flex;gap:14px;padding:16px 0;border-bottom:1px solid var(--line)}
+.line img{width:72px;height:90px;object-fit:contain;background:var(--sand);flex-shrink:0}
+.line .info{flex:1;min-width:0}
+.line b{font-family:var(--cond);font-stretch:85%;font-weight:800;text-transform:uppercase;font-size:.95rem;display:block;line-height:1.2}
+.line small{color:var(--mute);font-size:.78rem;display:block;margin-top:2px}
+.line .row{display:flex;justify-content:space-between;align-items:center;margin-top:10px}
+.qty{display:flex;border:1px solid var(--line)}
+.qty button{width:38px;height:38px;font-size:1.05rem}
+.qty output{min-width:28px;display:grid;place-items:center;font-weight:600;font-size:.9rem}
+.rm{font-size:.74rem;color:var(--mute);text-decoration:underline;margin-top:6px;min-height:30px}
+.empty{padding:70px 0;text-align:center;color:var(--mute)}
+.empty .btn{margin-top:20px}
+.cart-foot{border-top:1px solid var(--line);padding:16px 20px calc(16px + env(safe-area-inset-bottom));background:var(--white)}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
+.fields .w{grid-column:1/-1}
+.fields label{display:block;font-size:.66rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin-bottom:4px}
+.fields input,.fields select{width:100%;min-height:44px;border:1px solid var(--line);padding:0 12px;font-size:16px;background:var(--paper);border-radius:0}
+.fields input:focus,.fields select:focus{outline:0;border-color:var(--ink)}
+.tot{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px;font-weight:600}
+.tot b{font-family:var(--cond);font-stretch:80%;font-weight:900;font-size:1.8rem}
+.toast{position:fixed;left:50%;top:84px;transform:translate(-50%,-16px);background:var(--ink);color:#fff;padding:13px 20px;font-size:.86rem;font-weight:500;opacity:0;pointer-events:none;transition:.25s;z-index:80;white-space:nowrap}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.fade{opacity:0;transform:translateY(16px);transition:opacity .6s,transform .6s}
+.fade.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.fade{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<div class="bar" data-t="bar" data-html></div>
+
+<header>
+  <div class="wrap head">
+    <a href="#" class="logo" aria-label="Ginger Shot KS"><b>Ginger Shot <span>KS</span></b><small>Illyrian Healthy Line</small></a>
+    <nav class="links" aria-label="Main">
+      <a href="#shop" data-t="n.shop"></a>
+      <a href="#challenge" data-t="n.ch"></a>
+      <a href="#tea">Ginger Tea</a>
+      <a href="#pb">Peanut Butter</a>
+      <a href="#order" data-t="n.how"></a>
+    </nav>
+    <div class="tools">
+      <div class="lang" role="group" aria-label="Language"><button data-lang="sq">SQ</button><button data-lang="en">EN</button></div>
+      <button class="icon" id="openCart" aria-label="Cart">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.6"><path d="M5 8h14l-1.2 12H6.2L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+        <span class="count num" id="count" data-n="0">0</span>
+      </button>
+      <button class="icon menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false">
+        <svg width="22" height="22" viewBox="0 0 24 24" stroke="#111" stroke-width="1.6"><path d="M3 8h18M3 16h18"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="drawer-nav" id="mnav">
+    <a href="#shop" data-t="n.shop"></a><a href="#challenge" data-t="n.ch"></a><a href="#tea">Ginger Tea</a><a href="#pb">Peanut Butter</a><a href="#order" data-t="n.how"></a>
+  </nav>
+</header>
+
+<main>
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-copy">
+    <span class="kicker" data-t="h.kick"></span>
+    <h1 class="display" data-t="h.title" data-html></h1>
+    <p data-t="h.sub"></p>
+    <div class="ctas">
+      <a href="#shop" class="btn btn-dark" data-t="h.cta"></a>
+      <a href="#" class="btn btn-line js-wa" data-t="h.wa"></a>
+    </div>
+    <div class="proof"><span class="stars">★★★★★</span><span data-t="h.proof"></span></div>
+  </div>
+  <div class="hero-img">
+    <!-- PHOTO: replace with a proper hi-res product shot from @gingershotks -->
+    <img src="img/hero-shot.jpg" alt="Ginger Shot — Fat to Energy" fetchpriority="high">
+    <div class="hero-tag"><b>Fat to Energy</b><span data-t="h.tag"></span></div>
+  </div>
+</div>
+
+<div class="ben" id="ben"></div>
+
+<!-- SHOP -->
+<section id="shop">
+  <div class="wrap">
+    <div class="sec-top fade"><h2 class="display" data-t="s.title"></h2><p data-t="s.sub"></p></div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<!-- 15-DAY CHALLENGE -->
+<section class="challenge" id="challenge">
+  <div class="wrap">
+    <div class="ch-grid">
+      <div class="fade">
+        <h2 class="display"><span data-t="c.l1"></span><span data-t="c.l2"></span><span data-t="c.l3"></span></h2>
+        <div class="ch-rule"></div>
+        <p class="ch-sub" data-t="c.sub" data-html></p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:30px">
+          <button class="btn btn-dark" data-add="challenge" data-t="c.cta"></button>
+          <a href="#" class="btn btn-line js-wa" data-t="h.wa"></a>
+        </div>
+      </div>
+      <div class="ch-photo fade"><img src="img/shot.jpg" alt="Ginger Shot bottle" loading="lazy"></div>
+    </div>
+    <!-- Reviews below are taken from @gingershotks' own 15-day challenge post (8 Dec). Replace/extend with real reviews. -->
+    <div class="quotes" id="quotes"></div>
+    <p class="src" data-t="c.src"></p>
+  </div>
+</section>
+
+<!-- HANDMADE -->
+<section class="made">
+  <div class="wrap">
+    <span class="kicker" style="color:var(--juice)" data-t="m.kick"></span>
+    <blockquote style="margin-top:18px" class="fade" data-t="m.quote" data-html></blockquote>
+    <div class="steps" id="steps"></div>
+  </div>
+</section>
+
+<!-- GINGER TEA -->
+<section id="tea">
+  <div class="wrap feat">
+    <div class="feat-img fade"><img src="img/tea-wide.jpg" alt="Ginger Tea 100% Bio" loading="lazy"></div>
+    <div class="fade">
+      <span class="kicker" style="color:#2F6B2A">100% Bio</span>
+      <h2 class="display">Ginger Tea</h2>
+      <p data-t="t.sub"></p>
+      <ul id="teaList"></ul>
+      <div class="offer">
+        <div class="big num">€14.99<small data-t="t.off"></small></div>
+        <button class="btn btn-dark" data-add="tea" data-t="add"></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PEANUT BUTTER -->
+<section id="pb" class="pb-bg">
+  <div class="wrap feat rev">
+    <div class="feat-img fade"><img src="img/pb-wide.jpg" alt="Energy Peanut Butter" loading="lazy"></div>
+    <div class="fade">
+      <span class="kicker" style="color:#5B2D8E">Energy · 210g</span>
+      <h2 class="display">Peanut Butter</h2>
+      <p data-t="p.sub"></p>
+      <ul id="pbList"></ul>
+      <div class="offer">
+        <div class="big num">€12.50<small data-t="p.off"></small></div>
+        <button class="btn btn-dark" data-add="pb" data-t="add"></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW TO ORDER -->
+<section id="order" style="padding-top:20px">
+  <div class="wrap">
+    <div class="sec-top fade"><h2 class="display" data-t="o.title"></h2></div>
+    <div class="how" id="how"></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <div class="logo"><b>Ginger Shot <span style="color:var(--pink)">KS</span></b><small style="color:#8d847c">Illyrian Healthy Line · Since 2021</small></div>
+        <p style="margin-top:16px;max-width:360px" data-t="f.about"></p>
+      </div>
+      <div>
+        <h4 data-t="f.contact"></h4>
+        <a href="#" class="js-wa num">WhatsApp +383 49 403 630</a>
+        <a href="https://www.instagram.com/gingershotks/" target="_blank" rel="noopener">Instagram @gingershotks</a>
+      </div>
+      <div>
+        <h4 data-t="f.family"></h4>
+        <a href="https://www.instagram.com/illyriansport/" target="_blank" rel="noopener">@illyriansport</a>
+        <a href="https://www.instagram.com/fitsallata/" target="_blank" rel="noopener">@fitsallata</a>
+      </div>
+    </div>
+    <div class="legal"><span>© <span id="yr"></span> Illyrian Healthy Line</span><span data-t="f.demo"></span></div>
+  </div>
+</footer>
+
+<a href="#" class="fab js-wa" aria-label="WhatsApp">
+  <svg width="28" height="28" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3Z"/></svg>
+</a>
+
+<div class="veil" id="veil"></div>
+<aside class="cart" id="cart" aria-hidden="true" aria-label="Cart">
+  <div class="cart-head"><h3 data-t="k.title"></h3><button class="icon" id="closeCart" aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" stroke="#111" stroke-width="1.6"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div>
+  <div class="cart-body" id="lines"></div>
+  <div class="cart-foot" id="cartFoot">
+    <div class="fields">
+      <div><label for="fn" data-t="k.name"></label><input id="fn" autocomplete="name"></div>
+      <div><label for="fc" data-t="k.city"></label><select id="fc"></select></div>
+      <div class="w"><label for="fa" data-t="k.addr"></label><input id="fa" autocomplete="street-address"></div>
+    </div>
+    <div class="tot"><span data-t="k.total"></span><b class="num" id="total">€0.00</b></div>
+    <button class="btn btn-wa btn-full" id="checkout" data-t="k.checkout"></button>
+  </div>
+</aside>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+/* ==================================================================
+   CONFIG — prices, products, images. Edit here.
+   ================================================================== */
+const CONFIG = {
+  whatsapp: '38349403630',
+  products: {
+    // TODO: confirm single-shot price with the owner
+    shot: { img: 'img/shot.jpg', price: 1.80,
+      name: { sq: 'Ginger Shot — Fat to Energy', en: 'Ginger Shot — Fat to Energy' },
+      sub:  { sq: '1 shishe · Imunitet & energji', en: '1 bottle · Immunity & energy' } },
+    // TODO: confirm 15-day challenge price with the owner
+    challenge: { img: 'img/shot.jpg', price: 25.00, mult: '15×', label: 'c',
+      name: { sq: 'Sfida 15-Ditore', en: '15-Day Challenge' },
+      sub:  { sq: '15 shote · Një në ditë', en: '15 shots · One a day' } },
+    tea: { img: 'img/tea-1.jpg', price: 14.99, free: true, label: 'o',
+      name: { sq: 'Ginger Tea 100% Bio', en: 'Ginger Tea 100% Bio' },
+      sub:  { sq: 'Ofertë · 4 copë', en: 'Offer · 4 jars' } },
+    pb: { img: 'img/pb-crunchy.jpg', price: 12.50, free: true, label: 'o',
+      name: { sq: 'Energy Peanut Butter', en: 'Energy Peanut Butter' },
+      sub:  { sq: 'Ofertë · 4 kavanoza × 210g', en: 'Offer · 4 jars × 210g' },
+      variants: [
+        { id: 'mix', short: { sq: 'Mix 1+1+2', en: 'Mix 1+1+2' }, sq: '1 Honey · 1 Crunchy · 2 Smooth', en: '1 Honey · 1 Crunchy · 2 Smooth' },
+        { id: 'smooth', sq: '4 Smooth', en: '4 Smooth' },
+        { id: 'crunchy', sq: '4 Crunchy', en: '4 Crunchy' },
+        { id: 'honey', sq: '4 Honey', en: '4 Honey' } ] }
+  },
+  order: ['shot', 'challenge', 'tea', 'pb'],
+  cities: ['Prishtinë','Gjilan','Prizren','Pejë','Ferizaj','Gjakovë','Mitrovicë','Vushtrri','Podujevë','Kamenicë','Viti','Fushë Kosovë','Lipjan','Suharekë','Rahovec','Malishevë','Drenas','Skenderaj','Deçan','Istog','Kaçanik','Shtime','Obiliq','Tjetër']
+};
+
+const TXT = {
+  sq: {
+    bar: '<b>Posta falas</b> në tërë Kosovën për ofertat · Porosit në WhatsApp +383 49 403 630',
+    'n.shop':'Produktet','n.ch':'Sfida 15-Ditore','n.how':'Si porosis',
+    'h.kick':'Që nga 2021 · Kosovë','h.title':'Një shot<br>çdo <em>ditë.</em>',
+    'h.sub':'Marka që nisi historinë e Ginger Shot në Kosovë. Xhenxhefil i pastruar me dorë, për imunitet, tretje dhe energji natyrale.',
+    'h.cta':'Bli tani','h.wa':'Porosit në WhatsApp','h.proof':'16.3K ndjekës në Instagram','h.tag':'Dietary supplement · Maximum strength',
+    ben: ['Ndihmon tretjen','Përkrah imunitetin','Energji natyrale','Posta falas për ofertat'],
+    's.title':'Produktet','s.sub':'Porosit online dhe merre në derë. Pagesa dhe konfirmimi bëhen në WhatsApp.',
+    add:'Shto në shportë', added:'U shtua në shportë', free:'Posta falas', labelC:'Sfida', labelO:'Ofertë',
+    'c.l1':'15 ditë.','c.l2':'15 shots.','c.l3':'Shihe ndryshimin.','c.sub':'Një shot çdo ditë.<br>Një rutinë që bën diferencën.',
+    'c.cta':'Nise sfidën sot','c.src':'Komente nga klientët, ndarë nga @gingershotks.',
+    quotes:[['Ndihesh më energjik që nga dita 3!','Arben K., Tiranë'],['Më ndihmoi shumë për tretjen. E rekomandoj!','Fiona M., Durrës'],['Shije fantastike dhe më dha fokus gjithë ditën.','Klea D., Prishtinë']],
+    'm.kick':'Si bëhet','m.quote':'Çdo rrënjë xhenxhefili pastrohet <em>një nga një, me dorë.</em>',
+    steps:[['Pastrohet me dorë','Çdo rrënjë qërohet dhe pastrohet veç e veç.'],['Shtrydhet e freskët','Lëngu nxirret i freskët, pa sheqer të shtuar.'],['Mbushet & dërgohet','Mbushet në shishe dhe dërgohet në tërë Kosovën.']],
+    't.sub':'Çaj xhenxhefili 100% bio — bëje pjesë të rutinës tënde të përditshme.',
+    tea:[['Përmirëson tretjen',''],['Forcon imunitetin',''],['Përmirëson shëndetin e lëkurës',''],['Rregullon dhimbjet e periodave','']],
+    't.off':'4 copë · Posta falas në Kosovë',
+    'p.sub':'Gjalpë kikiriku i pasur me proteina, yndyra të shëndetshme dhe vitamina. Me konsum të moderuar, një shtesë e shëndetshme dhe e shijshme në dietë.',
+    pb:[['Honey','210g'],['Crunchy','210g'],['Smooth','210g']],
+    'p.off':'4 kavanoza · Posta gratis',
+    'o.title':'Si porosis',
+    how:[['1. Zgjidh produktet','Shtoji në shportë ose shkruaj direkt në WhatsApp.'],['2. Dërgo porosinë','Shporta e përgatit mesazhin me produktet, totalin dhe adresën.'],['3. Merre në derë','Konfirmojmë porosinë dhe e dërgojmë në tërë Kosovën.']],
+    'f.about':'Marka që nisi historinë e Ginger Shot në Kosovë.','f.contact':'Kontakt','f.family':'Familja Illyrian','f.demo':'Faqe demo',
+    'k.title':'Shporta','k.empty':'Shporta është bosh.','k.browse':'Shiko produktet','k.name':'Emri','k.city':'Qyteti','k.addr':'Adresa','k.total':'Totali','k.checkout':'Porosit në WhatsApp','k.remove':'Hiq','k.choose':'Zgjidh…',
+    'w.hi':'Përshëndetje Ginger Shot KS!','w.order':'Dua të porosis:','w.total':'Totali','w.name':'Emri','w.city':'Qyteti','w.addr':'Adresa','w.general':'Përshëndetje! Dua të porosis / të pyes për produktet tuaja.'
+  },
+  en: {
+    bar: '<b>Free delivery</b> across Kosovo on offers · Order on WhatsApp +383 49 403 630',
+    'n.shop':'Shop','n.ch':'15-Day Challenge','n.how':'How to order',
+    'h.kick':'Since 2021 · Kosovo','h.title':'One shot<br>every <em>day.</em>',
+    'h.sub':'The brand that started the Ginger Shot story in Kosovo. Hand-cleaned ginger for immunity, digestion and natural energy.',
+    'h.cta':'Shop now','h.wa':'Order on WhatsApp','h.proof':'16.3K followers on Instagram','h.tag':'Dietary supplement · Maximum strength',
+    ben: ['Supports digestion','Supports immunity','Natural energy','Free delivery on offers'],
+    's.title':'Shop','s.sub':'Order online, get it at your door. Payment and confirmation happen on WhatsApp.',
+    add:'Add to cart', added:'Added to cart', free:'Free delivery', labelC:'Challenge', labelO:'Offer',
+    'c.l1':'15 days.','c.l2':'15 shots.','c.l3':'See the change.','c.sub':'One shot every day.<br>A routine that makes the difference.',
+    'c.cta':'Start the challenge','c.src':'Customer comments, shared by @gingershotks.',
+    quotes:[['I felt more energetic from day 3!','Arben K., Tirana'],['It helped my digestion a lot. I recommend it!','Fiona M., Durrës'],['Fantastic taste and it kept me focused all day.','Klea D., Prishtina']],
+    'm.kick':'How it is made','m.quote':'Every ginger root is cleaned <em>one by one, by hand.</em>',
+    steps:[['Hand-cleaned','Every root is peeled and cleaned individually.'],['Freshly pressed','The juice is pressed fresh, with no added sugar.'],['Bottled & delivered','Bottled and delivered across Kosovo.']],
+    't.sub':'100% organic ginger tea — make it part of your daily routine.',
+    tea:[['Improves digestion',''],['Strengthens immunity',''],['Improves skin health',''],['Eases period pain','']],
+    't.off':'4 jars · Free delivery in Kosovo',
+    'p.sub':'Peanut butter rich in protein, healthy fats and vitamins. Eaten in moderation, a healthy and tasty addition to your diet.',
+    pb:[['Honey','210g'],['Crunchy','210g'],['Smooth','210g']],
+    'p.off':'4 jars · Free delivery',
+    'o.title':'How to order',
+    how:[['1. Pick your products','Add them to the cart or message us directly on WhatsApp.'],['2. Send the order','The cart writes the message with your items, total and address.'],['3. Get it at your door','We confirm the order and deliver across Kosovo.']],
+    'f.about':'The brand that started the Ginger Shot story in Kosovo.','f.contact':'Contact','f.family':'The Illyrian family','f.demo':'Demo site',
+    'k.title':'Cart','k.empty':'Your cart is empty.','k.browse':'Browse products','k.name':'Name','k.city':'City','k.addr':'Address','k.total':'Total','k.checkout':'Order on WhatsApp','k.remove':'Remove','k.choose':'Choose…',
+    'w.hi':'Hello Ginger Shot KS!','w.order':"I'd like to order:",'w.total':'Total','w.name':'Name','w.city':'City','w.addr':'Address','w.general':"Hello! I'd like to order / ask about your products."
+  }
+};
+
+/* ================================================================== */
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const ls = { get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}, set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}} };
+let lang = ls.get('gsk_lang','sq'), cart = ls.get('gsk_cart',[]);
+const pbVariant = { v: 'mix' };
+const t = k => TXT[lang][k], eur = n => '€' + n.toFixed(2), P = id => CONFIG.products[id];
+
+const icons = [
+  '<path d="M8 3v5a4 4 0 0 0 4 4h1a4 4 0 0 1 4 4v1a4 4 0 0 1-4 4H9"/>',
+  '<path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6l7-3Z"/><path d="M12 9v6M9 12h6"/>',
+  '<path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/>',
+  '<path d="M2 7h12v9H2zM14 10h4l3 3v3h-7"/><circle cx="6" cy="18" r="1.6"/><circle cx="17" cy="18" r="1.6"/>'
+];
+
+function render() {
+  document.documentElement.lang = lang;
+  $$('[data-t]').forEach(el => { const v = t(el.dataset.t); if (typeof v === 'string') el.hasAttribute('data-html') ? el.innerHTML = v : el.textContent = v; });
+  $$('.lang button').forEach(b => b.classList.toggle('on', b.dataset.lang === lang));
+  $('#ben').innerHTML = t('ben').map((s,i) => `<div><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${icons[i]}</svg>${s}</div>`).join('');
+  $('#grid').innerHTML = CONFIG.order.map(id => {
+    const p = P(id);
+    return `<article class="prod fade in">
+      <div class="prod-img" style="background:${id==='pb'?'#fff':id==='tea'?'#F4E7D8':'#E6D7CB'}">
+        <img src="${p.img}" alt="${p.name[lang]}" loading="lazy">
+        ${p.label ? `<span class="label ${p.label==='c'?'pink':''}">${p.label==='c'?t('labelC'):t('labelO')}</span>` : ''}
+        ${p.mult ? `<span class="mult">${p.mult}</span>` : ''}
+      </div>
+      <h3>${p.name[lang]}</h3>
+      <div class="sub">${p.sub[lang]}</div>
+      <div class="price num">${eur(p.price)}${p.free ? ` <span class="free">· ${t('free')}</span>` : ''}</div>
+      ${p.variants ? `<select data-variant aria-label="Variant">${p.variants.map(v => `<option value="${v.id}" ${pbVariant.v===v.id?'selected':''}>${v.short ? v.short[lang] : v[lang]}</option>`).join('')}</select>` : ''}
+      <button class="btn btn-dark" data-add="${id}">${t('add')}</button>
+    </article>`;
+  }).join('');
+  $('#quotes').innerHTML = t('quotes').map(q => `<div class="quote"><div class="stars">★★★★★</div><p>“${q[0]}”</p><small>— ${q[1]}</small></div>`).join('');
+  $('#steps').innerHTML = t('steps').map((s,i) => `<div><b>0${i+1}</b><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join('');
+  $('#teaList').innerHTML = t('tea').map(s => `<li>${s[0]}<span>✓</span></li>`).join('');
+  $('#pbList').innerHTML = t('pb').map(s => `<li>${s[0]}<span>${s[1]}</span></li>`).join('');
+  $('#how').innerHTML = t('how').map(s => `<div><b>${s[0]}</b><p>${s[1]}</p></div>`).join('');
+  const cur = $('#fc').value;
+  $('#fc').innerHTML = `<option value="">${t('k.choose')}</option>` + CONFIG.cities.map(c => `<option ${c===cur?'selected':''}>${c}</option>`).join('');
+  renderCart();
+}
+
+function desc(it) {
+  const p = P(it.id);
+  const v = it.variant ? p.variants.find(x => x.id === it.variant)[lang] : p.sub[lang];
+  return { name: p.name[lang], sub: v };
+}
+function renderCart() {
+  const n = cart.reduce((a,i) => a + i.q, 0);
+  $('#count').textContent = n; $('#count').dataset.n = n;
+  $('#total').textContent = eur(cart.reduce((a,i) => a + P(i.id).price * i.q, 0));
+  $('#cartFoot').style.display = cart.length ? '' : 'none';
+  $('#lines').innerHTML = cart.length ? cart.map((it,i) => { const d = desc(it), p = P(it.id); return `<div class="line">
+      <img src="${p.img}" alt="">
+      <div class="info"><b>${d.name}</b><small>${d.sub}</small>
+        <div class="row"><div class="qty"><button data-q="${i}" data-d="-1" aria-label="−">−</button><output class="num">${it.q}</output><button data-q="${i}" data-d="1" aria-label="+">+</button></div><span class="num" style="font-weight:600">${eur(p.price*it.q)}</span></div>
+        <button class="rm" data-rm="${i}">${t('k.remove')}</button></div></div>`; }).join('')
+    : `<div class="empty"><p>${t('k.empty')}</p><a href="#shop" class="btn btn-dark js-close">${t('k.browse')}</a></div>`;
+}
+function add(id) {
+  const variant = P(id).variants ? pbVariant.v : null, key = id + (variant ? ':' + variant : '');
+  const ex = cart.find(i => i.key === key); ex ? ex.q++ : cart.push({ key, id, variant, q: 1 });
+  ls.set('gsk_cart', cart); renderCart(); toast(t('added'));
+}
+function openCart(o) { $('#cart').classList.toggle('open', o); $('#veil').classList.toggle('open', o); $('#cart').setAttribute('aria-hidden', !o); document.body.style.overflow = o ? 'hidden' : ''; }
+function wa(msg) { window.open('https://wa.me/' + CONFIG.whatsapp + '?text=' + encodeURIComponent(msg), '_blank', 'noopener'); }
+function orderMsg() {
+  const lines = cart.map(it => { const d = desc(it); return `- ${it.q}× ${d.name} (${d.sub}) = ${eur(P(it.id).price*it.q)}`; });
+  const info = [['w.name','#fn'],['w.city','#fc'],['w.addr','#fa']].map(([k,s]) => $(s).value.trim() && `${t(k)}: ${$(s).value.trim()}`).filter(Boolean);
+  return [t('w.hi'), '', t('w.order'), ...lines, '', `${t('w.total')}: ${$('#total').textContent}`, ...(info.length ? ['', ...info] : [])].join('\n');
+}
+let tt; function toast(m) { const e = $('#toast'); e.textContent = m; e.classList.add('show'); clearTimeout(tt); tt = setTimeout(() => e.classList.remove('show'), 1600); }
+
+document.addEventListener('click', e => {
+  const el = e.target.closest('button,a'); if (!el) return; const d = el.dataset;
+  if (d.lang) { lang = d.lang; ls.set('gsk_lang', lang); render(); }
+  else if (d.add) add(d.add);
+  else if (d.q !== undefined) { const it = cart[+d.q]; it.q += +d.d; if (it.q < 1) cart.splice(+d.q, 1); ls.set('gsk_cart', cart); renderCart(); }
+  else if (d.rm !== undefined) { cart.splice(+d.rm, 1); ls.set('gsk_cart', cart); renderCart(); }
+  else if (el.id === 'openCart') openCart(true);
+  else if (el.id === 'closeCart' || el.classList.contains('js-close')) openCart(false);
+  else if (el.id === 'checkout') { if (cart.length) wa(orderMsg()); }
+  else if (el.classList.contains('js-wa')) { e.preventDefault(); wa(t('w.general')); }
+  else if (el.id === 'menuBtn') { const o = !$('#mnav').classList.contains('open'); $('#mnav').classList.toggle('open', o); el.setAttribute('aria-expanded', o); }
+});
+document.addEventListener('change', e => { if (e.target.matches('[data-variant]')) pbVariant.v = e.target.value; });
+$('#veil').addEventListener('click', () => openCart(false));
+document.addEventListener('keydown', e => { if (e.key === 'Escape') openCart(false); });
+$$('#mnav a').forEach(a => a.addEventListener('click', () => $('#mnav').classList.remove('open')));
+$('#yr').textContent = new Date().getFullYear();
+
+render();
+if ('IntersectionObserver' in window) {
+  const io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target); } }), { threshold: .1 });
+  $$('.fade:not(.in)').forEach(el => io.observe(el));
+} else $$('.fade').forEach(el => el.classList.add('in'));
+</script>
+</body>
+</html>
