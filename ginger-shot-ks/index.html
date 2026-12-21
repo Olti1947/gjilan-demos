@@ -143,7 +143,7 @@ section{padding:84px 0}
 /* feature (tea / pb) */
 .feat{display:grid;grid-template-columns:1.15fr 1fr;gap:56px;align-items:center}
 .feat.rev .feat-img{order:2}
-.feat-img{background:#F1E3D3;overflow:hidden}
+.feat-img{overflow:visible}
 .feat-img img{width:100%}
 .feat h2{font-size:clamp(2.8rem,6vw,4.8rem);margin:12px 0 18px}
 .feat p{color:var(--ink-2)}
@@ -154,7 +154,7 @@ section{padding:84px 0}
 .offer .big{font-family:var(--cond);font-stretch:75%;font-weight:900;font-size:3rem;line-height:1}
 .offer .big small{display:block;font-family:var(--body);font-weight:500;font-size:.8rem;color:var(--wa);margin-top:6px;letter-spacing:0}
 @media(max-width:860px){.feat{grid-template-columns:1fr;gap:28px}.feat.rev .feat-img{order:0}}
-.pb-bg{background:#F4EFE9}.pb-bg .feat-img{background:#F7F3ED}
+.pb-bg{background:#F4EFE9}
 
 
 /* founder + tv */
@@ -435,7 +435,7 @@ section,[id]{scroll-margin-top:72px}
 <!-- GINGER TEA -->
 <section id="tea">
   <div class="wrap feat">
-    <div class="feat-img fade"><img src="img/tea-wide.jpg" width="1080" height="364" alt="Ginger Tea 100% Bio" loading="lazy"></div>
+    <div class="feat-img fade"><img src="img/tea-wide.webp" width="1100" height="453" alt="Ginger Tea 100% Bio" loading="lazy"></div>
     <div class="fade">
       <span class="kicker" style="color:#2F6B2A">100% Bio</span>
       <h2 class="display">Ginger Tea</h2>
@@ -452,7 +452,7 @@ section,[id]{scroll-margin-top:72px}
 <!-- PEANUT BUTTER -->
 <section id="pb" class="pb-bg">
   <div class="wrap feat rev">
-    <div class="feat-img fade"><img src="img/pb-wide.jpg" width="1080" height="560" alt="Energy Peanut Butter" loading="lazy"></div>
+    <div class="feat-img fade"><img src="img/pb-wide.webp" width="1017" height="486" alt="Energy Peanut Butter" loading="lazy"></div>
     <div class="fade">
       <span class="kicker" style="color:#5B2D8E">Energy · 210g</span>
       <h2 class="display">Peanut Butter</h2>
@@ -544,10 +544,10 @@ const CONFIG = {
     challenge: { img: 'img/shot-lineup.webp', price: 33.00, bg: '#EFE6DE', fit: 'contain', label: 'c',
       name: { sq: 'Sfida 15-Ditore', en: '15-Day Challenge' },
       sub:  { sq: '15 shote · Një në ditë · Përzieji shijet', en: '15 shots · One a day · Mix the flavours' } },
-    tea: { img: 'img/tea-1.jpg', price: 14.99, bg: '#F4E7D8', label: 'o',
+    tea: { img: 'img/tea-1.webp', price: 14.99, bg: '#EFE6DE', label: 'o',
       name: { sq: 'Ginger Tea 100% Bio', en: 'Ginger Tea 100% Bio' },
       sub:  { sq: 'Ofertë · 4 copë', en: 'Offer · 4 jars' } },
-    pb: { img: 'img/pb-crunchy.jpg', price: 12.50, bg: '#FFFFFF', label: 'o',
+    pb: { img: 'img/pb-crunchy.webp', price: 12.50, bg: '#EFE6DE', label: 'o',
       name: { sq: 'Energy Peanut Butter', en: 'Energy Peanut Butter' },
       sub:  { sq: 'Ofertë · 4 kavanoza × 210g · Mix: 1 Honey, 1 Crunchy, 2 Smooth', en: 'Offer · 4 jars × 210g · Mix: 1 Honey, 1 Crunchy, 2 Smooth' },
       optLabel: { sq: 'Përzierja', en: 'Mix' },
