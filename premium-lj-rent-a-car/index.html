@@ -153,7 +153,7 @@ dialog .x{float:right;background:none;border:0;font-size:1.5rem;cursor:pointer;c
 .pl:hover{background:linear-gradient(180deg,rgba(212,175,55,.08),transparent)}
 @media(max-width:860px){.hero>img{animation:none}}
 @media (prefers-reduced-motion:reduce){.hero>img{animation:none}}
-.fc.busy .ph img{filter:grayscale(1) brightness(.55)}.fc.busy .fb{opacity:.6}.fc.busy:hover{transform:none;border-color:var(--line)}
+.fc.busy .ph img{filter:grayscale(1) brightness(.55)}.fc.busy .fb{opacity:.6}.fc.busy.later .ph img{filter:grayscale(.5) brightness(.8)}.fc.busy.later .fb{opacity:1}.fc.busy:hover{transform:none;border-color:var(--line)}
 .busy-tag{position:absolute;top:.75rem;left:.75rem;z-index:2;background:#18181B;color:var(--accent);border:1px solid var(--accent);font-size:.78rem;font-weight:600;padding:.3rem .7rem;border-radius:999px}
 .ph{min-height:1px}.fc .ph{background:linear-gradient(135deg,#202024,#2a2a2f)}.xg{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:1.25rem}
 .xc{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;transition:border-color .2s}
@@ -328,15 +328,17 @@ d.querySelector('.x').addEventListener('click',function(){d.close()});})();
       .filter(function(c){return c.name});
     if(!cars.length)return;
     cars.forEach(function(c){if(c.busy&&c.until&&c.until<=today)c.busy=false});
+    var FROM=window.PLJ_FROM={};
     grid.innerHTML=cars.map(function(c){var n=esc(c.name);
-      return '<article class="fc'+(c.busy?' busy':'')+'" data-cat="'+c.cat+'"><figure class="ph" style="aspect-ratio:3/2">'
+      var later=c.busy&&c.until,iso=later?c.until.getFullYear()+'-'+('0'+(c.until.getMonth()+1)).slice(-2)+'-'+('0'+c.until.getDate()).slice(-2):'';if(later)FROM[c.name]=iso;
+      return '<article class="fc'+(c.busy?' busy':'')+(later?' later':'')+'" data-cat="'+c.cat+'"><figure class="ph" style="aspect-ratio:3/2">'
         +(c.photo?'<img src="'+esc(c.photo.src)+'"'+(c.photo.alt?' data-alt="'+esc(c.photo.alt)+'"':' data-alt=""')+' alt="'+n+'" loading="lazy">':'')
         +(c.busy?'<span class="busy-tag">'+(c.until?bi('E lirë nga '+c.until.getDate()+' '+MS[c.until.getMonth()],'Available from '+c.until.getDate()+' '+ME[c.until.getMonth()]):bi('E zënë','Occupied'))+'</span>':'')
         +'</figure><div class="fb"><div class="top"><h3>'+n+'</h3>'
         +(c.price?'<span class="pr">'+esc(c.price)+' €<small>'+bi('/ditë','/day')+'</small></span>':'')+'</div>'
-        +'<p>'+bi(esc(c.sq),esc(c.en))+'</p><button class="btn btn-line btn-sm" data-open data-car="'+n+'"'+(c.busy?' disabled':'')+'>'+bi('Rezervo','Book')+'</button></div></article>'}).join('');
+        +'<p>'+bi(esc(c.sq),esc(c.en))+'</p><button class="btn btn-line btn-sm" data-open data-car="'+n+'"'+(c.busy&&!later?' disabled':'')+'>'+(later?bi('Rezervo nga '+c.until.getDate()+' '+MS[c.until.getMonth()],'Book from '+c.until.getDate()+' '+ME[c.until.getMonth()]):bi('Rezervo','Book'))+'</button></div></article>'}).join('');
     [].forEach.call(grid.children,bindCard);
-    sel.innerHTML=cars.map(function(c){return '<option'+(c.busy?' disabled':'')+'>'+esc(c.name)+'</option>'}).join('');
+    sel.innerHTML=cars.map(function(c){var f=FROM[c.name];return '<option value="'+esc(c.name)+'"'+(c.busy&&!f?' disabled':'')+'>'+esc(c.name)+(f?' ('+(document.documentElement.lang==='en'?'from ':'nga ')+f.slice(8)+'.'+f.slice(5,7)+')':'')+'</option>'}).join('');
     var first=[].find.call(sel.options,function(o){return !o.disabled});if(first)sel.value=first.value;
     // only show filter buttons for categories that have cars
     var have={};cars.forEach(function(c){have[c.cat]=1});
@@ -399,6 +401,19 @@ d.querySelector('.x').addEventListener('click',function(){d.close()});})();
       .filter(function(x){return x.sq&&!x.off});
     list=l;render();document.getElementById('ekstra').hidden=!l.length;
   }).catch(function(){});
+})();
+// Booking dates: no past dates; a busy car with a return date can only be booked from that date
+(function(){
+  var d=document.getElementById('bk'),sel=document.getElementById('bkcar');if(!d||!sel)return;
+  var from=d.querySelector('input[name=Nga]'),to=d.querySelector('input[name=Deri]');if(!from||!to)return;
+  function iso(x){return x.getFullYear()+'-'+('0'+(x.getMonth()+1)).slice(-2)+'-'+('0'+x.getDate()).slice(-2)}
+  function apply(){
+    var t=iso(new Date()),f=(window.PLJ_FROM||{})[sel.value],min=f&&f>t?f:t;
+    from.min=min;if(!from.value||from.value<min)from.value=f&&f>t?f:from.value&&from.value<min?min:from.value;
+    to.min=from.value||min;if(to.value&&to.value<to.min)to.value='';
+  }
+  sel.addEventListener('change',apply);from.addEventListener('change',apply);
+  new MutationObserver(function(){if(d.open)apply()}).observe(d,{attributes:true,attributeFilter:['open']});
 })();
 </script>
 </body>
