@@ -141,18 +141,20 @@ section{padding:clamp(5rem,11vw,9rem) 0;position:relative}
 .item .dots{flex:1;border-bottom:1px dotted rgba(201,164,92,.4);transform:translateY(-.35rem)}
 .item .price{font-family:var(--serif);font-size:1.6rem;color:var(--gold-hi)}
 .item .price small{font-size:.9rem}
+.cur{font-family:var(--sans);font-weight:600;font-size:.72em;margin-right:.12em;vertical-align:.12em}
 .item p{color:var(--muted);font-size:.97rem;margin-top:.4rem;max-width:30rem}
 .item .tag{display:inline-block;margin-left:.6rem;font-family:var(--sans);font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:#0A0A0B;background:var(--gold);padding:.15rem .45rem;vertical-align:middle}
 .svc-note{margin-top:2.4rem;font-size:.82rem;color:var(--dim);display:flex;gap:.6rem;align-items:center}
 @media(min-width:900px){.menu{grid-template-columns:1fr 1fr}}
 
 /* team */
-.team .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem;margin-top:3rem}
+.team .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.7rem;margin-top:3rem}
 .barber .ph{aspect-ratio:3/4}
-.barber h3{font-size:1.5rem;margin-top:1rem}
+.barber h3{margin-top:.9rem}
 .barber p{font-size:.74rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
 .barber.open h3{color:var(--dim);font-style:italic}
-@media(min-width:900px){.team .grid{grid-template-columns:repeat(4,1fr);gap:1.4rem}}
+.barber h3{font-size:clamp(1.15rem,3.5vw,1.6rem)}.barber p{font-size:clamp(.6rem,1.8vw,.74rem)}
+@media(min-width:900px){.team .grid{gap:1.6rem;max-width:980px}}
 
 /* placeholders */
 .ph{position:relative;background:
@@ -368,12 +370,12 @@ footer a:hover{color:var(--gold-hi)}
       <p class="rv d2"><span class="hr">Svaki rez uključuje konzultaciju, pranje i styling. Plaćanje gotovinom ili karticom.</span><span class="en">Every cut includes a consultation, wash and styling. Cash or card.</span></p>
     </div>
     <div class="menu">
-      <div class="item rv"><div class="top"><h3><span class="hr">Klasično šišanje</span><span class="en">Classic Haircut</span><span class="tag"><span class="hr">Najpopularnije</span><span class="en">Most popular</span></span></h3><span class="dots"></span><span class="price">€18</span></div><p><span class="hr">Škare i mašinica, precizni rubovi i završni styling.</span><span class="en">Scissor and clipper work, crisp edges and a finishing style.</span></p></div>
-      <div class="item rv"><div class="top"><h3>Skin Fade</h3><span class="dots"></span><span class="price mock" title="Primjer / Placeholder">€20</span></div><p><span class="hr">Besprijekoran prijelaz od kože, oblikovan prema vašoj glavi.</span><span class="en">A seamless blend down to the skin, shaped to your head.</span></p></div>
-      <div class="item rv"><div class="top"><h3><span class="hr">Brada — trim i oblikovanje</span><span class="en">Beard Trim &amp; Shaping</span></h3><span class="dots"></span><span class="price mock" title="Primjer / Placeholder">€12</span></div><p><span class="hr">Oblikovanje britvom, vrući ručnik i ulje za bradu.</span><span class="en">Razor-lined shape, hot towel and beard oil.</span></p></div>
-      <div class="item rv"><div class="top"><h3><span class="hr">Šišanje i brada</span><span class="en">Full Cut &amp; Beard</span></h3><span class="dots"></span><span class="price mock" title="Primjer / Placeholder">€28</span></div><p><span class="hr">Kompletan tretman — rez po izboru i uređena brada.</span><span class="en">The full ritual — any cut plus a sculpted beard.</span></p></div>
-      <div class="item rv"><div class="top"><h3><span class="hr">Dječje šišanje</span><span class="en">Kids Cut</span></h3><span class="dots"></span><span class="price mock" title="Primjer / Placeholder">€14</span></div><p><span class="hr">Za djecu do 12 godina. Strpljivo i bez stresa.</span><span class="en">Up to age 12. Patient, calm and stress-free.</span></p></div>
-      <div class="item rv"><div class="top"><h3><span class="hr">Konture i linije</span><span class="en">Line-up &amp; Edges</span></h3><span class="dots"></span><span class="price mock" title="Primjer / Placeholder">€8</span></div><p><span class="hr">Brzo osvježenje rubova između dva šišanja.</span><span class="en">A quick clean-up of the edges between cuts.</span></p></div>
+      <div class="item rv"><div class="top"><h3><span class="hr">Klasično šišanje</span><span class="en">Classic Haircut</span><span class="tag"><span class="hr">Najpopularnije</span><span class="en">Most popular</span></span></h3><span class="dots"></span><span class="price"><span class="cur">€</span>18</span></div><p><span class="hr">Škare i mašinica, precizni rubovi i završni styling.</span><span class="en">Scissor and clipper work, crisp edges and a finishing style.</span></p></div>
+      <div class="item rv"><div class="top"><h3>Skin Fade</h3><span class="dots"></span><span class="price mock" title="Primjer / Placeholder"><span class="cur">€</span>20</span></div><p><span class="hr">Besprijekoran prijelaz od kože, oblikovan prema vašoj glavi.</span><span class="en">A seamless blend down to the skin, shaped to your head.</span></p></div>
+      <div class="item rv"><div class="top"><h3><span class="hr">Brada — trim i oblikovanje</span><span class="en">Beard Trim &amp; Shaping</span></h3><span class="dots"></span><span class="price mock" title="Primjer / Placeholder"><span class="cur">€</span>12</span></div><p><span class="hr">Oblikovanje britvom, vrući ručnik i ulje za bradu.</span><span class="en">Razor-lined shape, hot towel and beard oil.</span></p></div>
+      <div class="item rv"><div class="top"><h3><span class="hr">Šišanje i brada</span><span class="en">Full Cut &amp; Beard</span></h3><span class="dots"></span><span class="price mock" title="Primjer / Placeholder"><span class="cur">€</span>28</span></div><p><span class="hr">Kompletan tretman — rez po izboru i uređena brada.</span><span class="en">The full ritual — any cut plus a sculpted beard.</span></p></div>
+      <div class="item rv"><div class="top"><h3><span class="hr">Dječje šišanje</span><span class="en">Kids Cut</span></h3><span class="dots"></span><span class="price mock" title="Primjer / Placeholder"><span class="cur">€</span>14</span></div><p><span class="hr">Za djecu do 12 godina. Strpljivo i bez stresa.</span><span class="en">Up to age 12. Patient, calm and stress-free.</span></p></div>
+      <div class="item rv"><div class="top"><h3><span class="hr">Konture i linije</span><span class="en">Line-up &amp; Edges</span></h3><span class="dots"></span><span class="price mock" title="Primjer / Placeholder"><span class="cur">€</span>8</span></div><p><span class="hr">Brzo osvježenje rubova između dva šišanja.</span><span class="en">A quick clean-up of the edges between cuts.</span></p></div>
     </div>
     <p class="svc-note"><svg width="14" height="14" style="color:var(--gold)"><use href="#i-walk"/></svg><span class="hr">Sve usluge su bez narudžbe — samo dođite.</span><span class="en">Every service is walk-in only — just come by.</span></p>
   </div>
@@ -385,12 +387,10 @@ footer a:hover{color:var(--gold-hi)}
     <span class="eyebrow rv"><span class="hr">Tim</span><span class="en">The team</span></span>
     <h2 class="rv d1" style="margin-top:1.2rem"><span class="hr">Ruke iza <em>reza</em></span><span class="en">The hands behind <em>the cut</em></span></h2>
     <div class="grid">
-      <!-- PHOTO SLOT — BARBER: Ardit portrait (from Instagram) → media/ardit.jpg -->
-      <div class="barber rv"><div class="ph"><img style="object-position:center 20%" src="media/barber-back.jpg" alt="DIAS barber" loading="lazy"></div><h3>Ardit</h3><p>Barber · DIAS</p></div>
-      <!-- PHOTO SLOTS — remaining barbers: copy the block above, replace name, role and photo -->
-      <div class="barber open rv d1"><div class="ph"><img style="object-position:center 30%" src="media/beard-razor.jpg" alt="Barber shaping a beard with a straight razor" loading="lazy"></div><h3 class="mock" title="Primjer / Placeholder"><span class="hr">Ime brijača</span><span class="en">Barber name</span></h3><p>Šibenik</p></div>
-      <div class="barber open rv d2"><div class="ph"><img style="object-position:center 30%" src="media/taper-bw.jpg" alt="Barber finishing a taper fade" loading="lazy"></div><h3 class="mock" title="Primjer / Placeholder"><span class="hr">Ime brijača</span><span class="en">Barber name</span></h3><p>Trogir</p></div>
-      <div class="barber open rv d3"><div class="ph"><img style="object-position:60% 40%" src="media/studio-cut.jpg" alt="Barber cutting a skin fade" loading="lazy"></div><h3 class="mock" title="Primjer / Placeholder"><span class="hr">Ime brijača</span><span class="en">Barber name</span></h3><p>Trogir</p></div>
+      <!-- Team photos are cropped from @diasbarberstudio posts; swap for proper portraits if the shop sends them -->
+      <div class="barber rv"><div class="ph"><img style="object-position:30% 25%" src="media/ardit.jpg" alt="Ardit, barber at DIAS" loading="lazy"></div><h3>Ardit</h3><p><span class="hr">Brijač</span><span class="en">Barber</span> · DIAS</p></div>
+      <div class="barber rv d1"><div class="ph"><img style="object-position:center 25%" src="media/albijon.jpg" alt="Albijon, barber at DIAS" loading="lazy"></div><h3>Albijon</h3><p><span class="hr">Brijač</span><span class="en">Barber</span> · DIAS</p></div>
+      <div class="barber rv d2"><div class="ph"><img style="object-position:center 25%" src="media/enis.jpg" alt="Enis, barber at DIAS" loading="lazy"></div><h3>Enis</h3><p><span class="hr">Brijač</span><span class="en">Barber</span> · DIAS</p></div>
     </div>
   </div>
 </section>
