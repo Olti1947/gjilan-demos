@@ -38,6 +38,8 @@ a{color:inherit;text-decoration:none}
 /* ---------- top ---------- */
 .bar{background:var(--ink);color:#fff;font-size:.78rem;text-align:center;padding:9px 16px;letter-spacing:.02em}
 .bar b{color:var(--juice);font-weight:600}
+.bar .wa-part{white-space:nowrap}
+@media(max-width:600px){.bar{font-size:.74rem;padding:8px 12px}.bar .wa-part{display:none}}
 header{position:sticky;top:0;z-index:40;background:var(--paper);border-bottom:1px solid var(--line)}
 .head{display:flex;align-items:center;justify-content:space-between;height:66px;gap:16px}
 .logo{display:flex;flex-direction:column;line-height:1}
@@ -74,7 +76,7 @@ header{position:sticky;top:0;z-index:40;background:var(--paper);border-bottom:1p
 .hero-tag{position:absolute;left:24px;bottom:24px;background:var(--ink);color:#fff;padding:12px 16px}
 .hero-tag b{display:block;font-family:var(--cond);font-stretch:80%;font-weight:800;font-size:1.05rem;text-transform:uppercase}
 .hero-tag span{font-size:.76rem;color:#cfc8c1}
-@media(max-width:860px){.hero{grid-template-columns:1fr}.hero-img{min-height:0;aspect-ratio:1/.82;order:-1}.hero-copy{padding:36px 20px 44px}}
+@media(max-width:860px){.hero{grid-template-columns:1fr}.hero-img{min-height:0;aspect-ratio:1080/820;order:-1}.hero-img img{object-position:50% 50%}.hero-tag{display:none}.hero-copy{padding:32px 20px 44px}}
 
 /* ---------- benefits row ---------- */
 .ben{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--line)}
@@ -344,7 +346,7 @@ section,[id]{scroll-margin-top:72px}
   </div>
   <div class="hero-img">
     <!-- PHOTO: replace with a proper hi-res product shot from @gingershotks -->
-    <img src="img/hero-shot.jpg" width="1080" height="805" alt="Ginger Shot — Fat to Energy" fetchpriority="high">
+    <img src="img/hero-shot.jpg" width="1080" height="820" alt="Ginger Shot — Fat to Energy" fetchpriority="high">
     <div class="hero-tag"><b>Fat to Energy</b><span data-t="h.tag"></span></div>
   </div>
 </div>
@@ -589,7 +591,7 @@ const CONFIG = {
 const TXT = {
   sq: {
     skip:'Kalo te produktet',
-    bar: '<b>Posta falas</b> në Kosovë · Shqipëri & Maqedoni vetëm 3€ · WhatsApp +383 49 403 630',
+    bar: '<b>Posta falas</b> në Kosovë · Shqipëri & Maqedoni vetëm 3€<span class="wa-part"> · WhatsApp +383 49 403 630</span>',
     'n.shop':'Produktet','n.ch':'Sfida 15-Ditore','n.res':'Sukseset','n.founder':'Themeluesi','n.how':'Si porosis',
     'h.kick':'Që nga 2021 · Kosovë','h.title':'Një shot<br>çdo <em>ditë.</em>',
     'h.sub':'Marka që nisi historinë e Ginger Shot në Kosovë. Xhenxhefil i pastruar me dorë, për imunitet, tretje dhe energji natyrale.',
@@ -630,7 +632,7 @@ const TXT = {
   },
   en: {
     skip:'Skip to products',
-    bar: '<b>Free delivery</b> in Kosovo · Albania & North Macedonia only €3 · WhatsApp +383 49 403 630',
+    bar: '<b>Free delivery</b> in Kosovo · Albania & North Macedonia only €3<span class="wa-part"> · WhatsApp +383 49 403 630</span>',
     'n.shop':'Shop','n.ch':'15-Day Challenge','n.res':'Results','n.founder':'Founder','n.how':'How to order',
     'h.kick':'Since 2021 · Kosovo','h.title':'One shot<br>every <em>day.</em>',
     'h.sub':'The brand that started the Ginger Shot story in Kosovo. Hand-cleaned ginger for immunity, digestion and natural energy.',
