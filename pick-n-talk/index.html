@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Pick n' Talk — Mobileshop · Ferizaj & Gjilan</title>
+<meta name="description" content="iPhone dhe Samsung me 12 muaj garancion. Pagesa me këste deri në 24 muaj. Ferizaj & Gjilan.">
+<meta name="theme-color" content="#0E0F12">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0E0F12; --bg-2:#141519; --card:#17181D; --card-2:#1D1F25; --line:#26282F;
+  --text:#F4F5F7; --mute:#9A9CA5; --neon:#6CF04A; --neon-d:#4FD12F; --wa:#25D366;
+  --display:'Plus Jakarta Sans',system-ui,sans-serif; --body:'Inter',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:var(--body);background:var(--bg);color:var(--text);line-height:1.5;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a{color:inherit;text-decoration:none}
+.num{font-variant-numeric:tabular-nums}
+.wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:var(--display);letter-spacing:-.02em;line-height:1.05}
+:focus-visible{outline:2px solid var(--neon);outline-offset:3px;border-radius:6px}
+section,[id]{scroll-margin-top:72px}
+.neon{color:var(--neon)}
+.kick{font-family:var(--display);font-weight:700;font-size:.74rem;letter-spacing:.2em;text-transform:uppercase;color:var(--neon)}
+.sec{padding:80px 0}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:30px}
+.sec-head h2{font-size:clamp(2rem,5vw,3.2rem);margin-top:10px}
+.sec-head p{color:var(--mute);max-width:420px}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 22px;border-radius:999px;font-family:var(--display);font-weight:700;font-size:.92rem;transition:transform .15s,background .2s,box-shadow .2s}
+.btn:active{transform:scale(.97)}
+.btn-neon{background:var(--neon);color:#0B1A06}
+.btn-neon:hover{box-shadow:0 0 0 4px rgba(108,240,74,.2),0 10px 30px rgba(108,240,74,.25)}
+.btn-line{border:1.5px solid var(--line);color:var(--text)}
+.btn-line:hover{border-color:var(--neon);color:var(--neon)}
+.btn-wa{background:var(--wa);color:#04210f}
+.btn-full{width:100%}
+.btn.ok{background:var(--neon);color:#0B1A06}
+
+/* top + header */
+.bar{background:var(--neon);color:#0B1A06;font-size:.8rem;font-weight:600;text-align:center;padding:8px 12px}
+.bar span{white-space:nowrap}
+header{position:sticky;top:0;z-index:40;background:rgba(14,15,18,.85);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.head{display:flex;align-items:center;justify-content:space-between;height:66px;gap:14px}
+.logo{display:flex;align-items:center;gap:10px}
+.ring{width:40px;height:40px;border-radius:50%;border:2.5px solid var(--neon);box-shadow:0 0 14px rgba(108,240,74,.55),inset 0 0 10px rgba(108,240,74,.35);display:grid;place-items:center;background:#0A0B0D}
+.ring svg{width:18px;height:18px}
+.word{font-family:var(--display);font-weight:800;font-size:1.25rem;line-height:1;letter-spacing:-.01em}
+.word span{color:var(--neon)}
+.word small{display:block;font-family:var(--body);font-weight:500;font-size:.6rem;letter-spacing:.24em;text-transform:uppercase;color:var(--mute);margin-top:4px}
+.links{display:flex;gap:26px;font-size:.9rem;font-weight:500;color:#D7D8DD}
+.links a:hover,.links a.active{color:var(--neon)}
+.tools{display:flex;align-items:center;gap:6px}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;padding:2px}
+.lang button{min-width:38px;height:36px;border-radius:999px;font-size:.74rem;font-weight:700;color:var(--mute)}
+.lang button.on{background:var(--card-2);color:var(--text)}
+.icon{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;position:relative}
+.icon:hover{background:var(--card)}
+.count{position:absolute;top:3px;right:1px;min-width:18px;height:18px;padding:0 4px;border-radius:9px;background:var(--neon);color:#0B1A06;font-size:.68rem;font-weight:800;display:grid;place-items:center}
+.count[data-n="0"]{display:none}
+.menu-btn{display:none}
+.mnav{display:none;border-top:1px solid var(--line)}
+.mnav.open{display:block}
+.mnav a{display:block;padding:16px 20px;border-bottom:1px solid var(--line);font-family:var(--display);font-weight:700;font-size:1.15rem}
+@media(max-width:900px){.links{display:none}.menu-btn{display:grid}}
+@media(max-width:400px){.word{font-size:1.1rem}.ring{width:36px;height:36px}}
+
+/* hero */
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
+.hero::before{content:"";position:absolute;width:780px;height:780px;right:-160px;top:-180px;background:radial-gradient(circle,rgba(108,240,74,.16),transparent 62%);pointer-events:none}
+.hero-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:30px;align-items:center;padding:56px 20px 64px;position:relative}
+.tag{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(108,240,74,.4);color:var(--neon);border-radius:999px;padding:7px 14px;font-size:.78rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-family:var(--display)}
+.hero h1{font-size:clamp(2.6rem,6.4vw,4.8rem);margin:18px 0 10px}
+.specs{color:var(--mute);font-size:1rem;margin-bottom:24px}
+.price-big{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:6px}
+.price-big b{font-family:var(--display);font-weight:800;font-size:clamp(3rem,7vw,4.6rem);color:var(--neon);line-height:1;text-shadow:0 0 30px rgba(108,240,74,.35)}
+.price-big s{color:var(--mute);font-size:1.1rem}
+.monthly{font-size:.98rem;color:#D7D8DD;margin-bottom:26px}
+.monthly b{color:var(--text)}
+.swatch-row{display:flex;gap:10px;align-items:center;margin-bottom:26px;font-size:.84rem;color:var(--mute)}
+.swatch-row i{width:18px;height:18px;border-radius:50%;border:2px solid var(--line);display:inline-block}
+.ctas{display:flex;gap:10px;flex-wrap:wrap}
+.hero-img{position:relative;display:flex;justify-content:center}
+.hero-img img{width:min(520px,100%);filter:drop-shadow(0 30px 50px rgba(0,0,0,.6))}
+@media(max-width:860px){.hero-grid{grid-template-columns:1fr;padding:24px 20px 44px}.hero-img{order:-1}.hero-img img{width:min(250px,64%)}}
+
+/* trust */
+.trust{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--line)}
+.trust div{display:flex;align-items:center;gap:12px;padding:20px;border-right:1px solid var(--line);font-size:.9rem;font-weight:600}
+.trust div:last-child{border-right:0}
+.trust small{display:block;font-weight:400;color:var(--mute);font-size:.78rem}
+.trust svg{flex-shrink:0}
+@media(max-width:860px){.trust{grid-template-columns:1fr 1fr}.trust div:nth-child(2){border-right:0}.trust div:nth-child(-n+2){border-bottom:1px solid var(--line)}.trust div{padding:16px 14px;font-size:.84rem}}
+
+/* catalog */
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
+.chip{min-height:42px;padding:0 18px;border-radius:999px;border:1px solid var(--line);font-weight:600;font-size:.88rem;color:#D7D8DD}
+.chip[aria-pressed="true"]{background:var(--neon);border-color:var(--neon);color:#0B1A06}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+@media(max-width:1080px){.grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:760px){.grid{grid-template-columns:1fr 1fr;gap:12px}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:14px;display:flex;flex-direction:column;transition:border-color .2s,transform .2s}
+.card:hover{border-color:#3a3d46;transform:translateY(-3px)}
+.card.hide{display:none}
+.ph{position:relative;aspect-ratio:1/1.05;border-radius:16px;background:radial-gradient(circle at 50% 62%,rgba(108,240,74,.14),transparent 62%),var(--bg-2);display:grid;place-items:center;overflow:hidden;margin-bottom:14px}
+.ph img{width:86%;height:86%;object-fit:contain;transition:transform .4s}
+.card:hover .ph img{transform:scale(1.04)}
+.badge{position:absolute;top:10px;left:10px;background:var(--neon);color:#0B1A06;font-size:.66rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:5px 9px;border-radius:999px;font-family:var(--display)}
+.badge.dim{background:var(--card-2);color:var(--text);border:1px solid var(--line)}
+.card h3{font-size:1.08rem;margin-bottom:4px}
+.card .sp{font-size:.8rem;color:var(--mute);margin-bottom:12px}
+.card .pr{font-family:var(--display);font-weight:800;font-size:1.55rem;color:var(--neon)}
+.card .mo{font-size:.8rem;color:#C9CAD0;margin:2px 0 14px;min-height:1.2em}
+.card .acts{margin-top:auto;display:grid;grid-template-columns:1fr 46px;gap:8px}
+.card .btn{min-height:46px;font-size:.84rem;padding:0 12px}
+.wa-mini{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line)}
+.wa-mini:hover{border-color:var(--wa)}
+@media(max-width:420px){.card{padding:10px;border-radius:18px}.card h3{font-size:.96rem}.card .pr{font-size:1.3rem}.card .acts{grid-template-columns:1fr 42px}.wa-mini{width:42px;height:42px}.card .btn{min-height:42px;font-size:.78rem}}
+
+/* installments */
+.plan{display:grid;grid-template-columns:1fr 1.15fr;gap:28px;align-items:start}
+.plan-copy h2{font-size:clamp(2.2rem,5.4vw,3.6rem);margin:10px 0 16px}
+.plan-copy p{color:#C9CAD0;margin-bottom:18px;max-width:460px}
+.steps{list-style:none;counter-reset:s;margin:22px 0}
+.steps li{counter-increment:s;display:flex;gap:14px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line);font-size:.94rem}
+.steps li::before{content:counter(s);flex-shrink:0;width:28px;height:28px;border-radius:50%;background:var(--card-2);color:var(--neon);font-weight:800;display:grid;place-items:center;font-size:.8rem;font-family:var(--display)}
+.banks{display:flex;flex-wrap:wrap;gap:8px}
+.banks span{border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:.82rem;font-weight:600;background:var(--bg-2)}
+.table{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden}
+.trow{display:grid;grid-template-columns:52px 1fr auto;gap:14px;align-items:center;padding:12px 18px;border-bottom:1px solid var(--line)}
+.trow:last-child{border-bottom:0}
+.trow.headr{background:var(--bg-2);font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);font-weight:700;grid-template-columns:1fr auto;padding:12px 18px}
+.trow img{width:52px;height:52px;object-fit:contain}
+.trow b{font-weight:600;display:block;font-size:.95rem}
+.trow small{color:var(--mute);font-size:.78rem}
+.trow .m{text-align:right;font-family:var(--display);font-weight:800;font-size:1.2rem;color:var(--neon)}
+.trow .m small{display:block;color:var(--mute);font-weight:500;font-family:var(--body);font-size:.74rem}
+.fine{font-size:.78rem;color:var(--mute);margin-top:12px}
+@media(max-width:860px){.plan{grid-template-columns:1fr}}
+
+/* stores */
+.stores{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.store{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px;display:flex;flex-direction:column;gap:14px}
+.store h3{font-size:1.7rem}
+.store p{color:#C9CAD0}
+.store .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto}
+.pin{display:inline-flex;align-items:center;gap:8px;color:var(--mute);font-size:.86rem}
+@media(max-width:760px){.stores{grid-template-columns:1fr}}
+
+/* job */
+.job{background:linear-gradient(135deg,#17181D,#121316);border:1px solid var(--line);border-radius:26px;padding:34px;display:grid;grid-template-columns:1.2fr 1fr;gap:28px;align-items:center;position:relative;overflow:hidden}
+.job::after{content:"";position:absolute;right:-120px;bottom:-160px;width:420px;height:420px;background:radial-gradient(circle,rgba(108,240,74,.14),transparent 65%)}
+.job h2{font-size:clamp(2rem,5vw,3rem);margin:10px 0 12px}
+.job ul{list-style:none;display:grid;gap:10px;position:relative;z-index:1}
+.job li{display:flex;gap:10px;align-items:flex-start;font-size:.95rem}
+.job li::before{content:"✓";color:var(--neon);font-weight:800}
+.job .how{background:var(--bg-2);border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:16px;font-size:.9rem;color:#C9CAD0}
+@media(max-width:860px){.job{grid-template-columns:1fr;padding:24px}}
+
+/* footer */
+footer{border-top:1px solid var(--line);padding:48px 0 120px;margin-top:40px}
+.foot{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:30px}
+.foot h4{font-family:var(--display);font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;color:var(--mute);margin-bottom:12px}
+.foot a{display:block;padding:5px 0;color:#D7D8DD}
+.foot a:hover{color:var(--neon)}
+.legal{border-top:1px solid var(--line);margin-top:34px;padding-top:16px;font-size:.78rem;color:var(--mute);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+@media(max-width:760px){.foot{grid-template-columns:1fr}}
+
+.fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:45;width:58px;height:58px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 8px 26px rgba(37,211,102,.35);transition:bottom .3s}
+.cartbar{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:44;display:none;align-items:center;justify-content:space-between;gap:12px;background:var(--neon);color:#0B1A06;min-height:56px;padding:0 20px;border-radius:999px;font-weight:700;font-size:.92rem;box-shadow:0 10px 30px rgba(0,0,0,.45);transform:translateY(150%);transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.cartbar{visibility:hidden}.cartbar.show{transform:none;visibility:visible}
+@media(max-width:760px){.cartbar{display:flex}body.has-cart .fab{bottom:calc(80px + env(safe-area-inset-bottom))}}
+
+/* cart */
+.veil{position:fixed;inset:0;background:rgba(0,0,0,.6);opacity:0;pointer-events:none;transition:opacity .3s;z-index:60}
+.veil.open{opacity:1;pointer-events:auto}
+.cart{position:fixed;top:0;right:0;bottom:0;width:min(430px,100%);background:var(--bg-2);border-left:1px solid var(--line);z-index:70;transform:translateX(100%);transition:transform .35s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column}
+.cart.open{transform:none}
+.cart-head{display:flex;justify-content:space-between;align-items:center;padding:0 8px 0 20px;height:66px;border-bottom:1px solid var(--line)}
+.cart-head h3{font-size:1.3rem}
+.cart-body{flex:1;overflow-y:auto;padding:6px 20px}
+.line{display:flex;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.line img{width:64px;height:72px;object-fit:contain;background:var(--card);border-radius:12px;flex-shrink:0}
+.line .info{flex:1;min-width:0}
+.line b{font-family:var(--display);font-size:.95rem;display:block}
+.line small{color:var(--mute);font-size:.78rem}
+.line .row{display:flex;justify-content:space-between;align-items:center;margin-top:8px}
+.qty{display:flex;align-items:center;border:1px solid var(--line);border-radius:999px}
+.qty button{width:36px;height:36px;font-size:1.05rem}
+.qty output{min-width:24px;text-align:center;font-weight:600}
+.rm{font-size:.74rem;color:var(--mute);text-decoration:underline;min-height:28px}
+.empty{padding:60px 0;text-align:center;color:var(--mute)}
+.empty .btn{margin-top:18px}
+.cart-foot{border-top:1px solid var(--line);padding:16px 20px calc(16px + env(safe-area-inset-bottom));background:var(--card)}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.opt{border:1px solid var(--line);border-radius:12px;padding:10px 12px;text-align:left;font-size:.84rem;font-weight:600;min-height:52px}
+.opt small{display:block;color:var(--mute);font-weight:400;font-size:.74rem}
+.opt[aria-pressed="true"]{border-color:var(--neon);box-shadow:inset 0 0 0 1px var(--neon)}
+.lbl{font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);font-weight:700;margin:4px 0 6px;display:block}
+.fields{display:grid;gap:8px;margin-bottom:12px}
+.fields input,.fields select{width:100%;min-height:46px;background:var(--bg-2);border:1px solid var(--line);border-radius:12px;padding:0 12px;color:var(--text);font-size:16px}
+.fields input:focus,.fields select:focus{outline:0;border-color:var(--neon)}
+.err{display:none;color:#FF7A7A;font-size:.76rem;margin-top:4px}
+.invalid input{border-color:#FF7A7A!important}
+.invalid .err{display:block}
+.tot{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px;font-weight:600}
+.tot b{font-family:var(--display);font-size:1.6rem;color:var(--neon)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.fade{opacity:0;transform:translateY(14px);transition:opacity .6s,transform .6s}
+.fade.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.fade{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="bar"><span data-t="bar1"></span> · <span data-t="bar2"></span></div>
+
+<header>
+  <div class="wrap head">
+    <a href="#top" class="logo" aria-label="Pick n' Talk">
+      <span class="ring"><svg viewBox="0 0 24 24" fill="none" stroke="#6CF04A" stroke-width="2.4" stroke-linecap="round"><path d="M5 12a7 7 0 0 1 7-7"/><path d="M8.5 12a3.5 3.5 0 0 1 3.5-3.5"/><circle cx="12" cy="12" r="1.3" fill="#6CF04A"/></svg></span>
+      <span class="word">pick n'<span>talk</span><small>mobileshop</small></span>
+    </a>
+    <nav class="links" id="dnav" aria-label="Main">
+      <a href="#phones" data-t="n.phones"></a>
+      <a href="#keste" data-t="n.plan"></a>
+      <a href="#stores" data-t="n.stores"></a>
+      <a href="#jobs" data-t="n.jobs"></a>
+    </nav>
+    <div class="tools">
+      <div class="lang" role="group" aria-label="Language"><button data-lang="sq">SQ</button><button data-lang="en">EN</button></div>
+      <button class="icon" id="openCart" aria-label="Cart" aria-haspopup="dialog">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#F4F5F7" stroke-width="1.7" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+        <span class="count num" id="count" data-n="0">0</span>
+      </button>
+      <button class="icon menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="mnav">
+        <svg width="22" height="22" viewBox="0 0 24 24" stroke="#F4F5F7" stroke-width="1.7" aria-hidden="true"><path d="M3 8h18M3 16h18"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="mnav" id="mnav" aria-label="Mobile">
+    <a href="#phones" data-t="n.phones"></a><a href="#keste" data-t="n.plan"></a><a href="#stores" data-t="n.stores"></a><a href="#jobs" data-t="n.jobs"></a>
+  </nav>
+</header>
+
+<main id="top">
+<!-- HERO: featured offer (edit CONFIG.hero) -->
+<section class="hero" style="padding:0">
+  <div class="wrap hero-grid">
+    <div class="fade in">
+      <span class="tag" data-t="h.tag"></span>
+      <h1>iPhone 18 <span class="neon">Pro Max</span></h1>
+      <p class="specs">256GB · eSIM · <span data-t="h.warranty"></span></p>
+      <div class="price-big num"><b id="heroPrice"></b></div>
+      <p class="monthly" id="heroMonthly"></p>
+      <div class="swatch-row"><i style="background:#1D1D1F"></i><i style="background:#5A1F2B"></i><i style="background:#BCD4E6"></i><span data-t="h.colors"></span></div>
+      <div class="ctas">
+        <button class="btn btn-neon" data-add="ip18promax" data-t="add"></button>
+        <a href="#keste" class="btn btn-line" data-t="h.plan"></a>
+      </div>
+    </div>
+    <div class="hero-img fade in"><img src="img/ip18promax.webp" width="700" height="860" alt="iPhone 18 Pro Max Burgundy" fetchpriority="high"></div>
+  </div>
+</section>
+
+<div class="trust" id="trust"></div>
+
+<!-- PHONES -->
+<section class="sec" id="phones">
+  <div class="wrap">
+    <div class="sec-head fade"><div><span class="kick" data-t="p.kick"></span><h2 data-t="p.title"></h2></div><p data-t="p.sub"></p></div>
+    <div class="filters" role="group" aria-label="Filter" id="filters"></div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<!-- INSTALLMENTS -->
+<section class="sec" id="keste" style="padding-top:20px">
+  <div class="wrap plan">
+    <div class="plan-copy fade">
+      <span class="kick" data-t="k.kick"></span>
+      <h2 data-t="k.title" data-html></h2>
+      <p data-t="k.sub"></p>
+      <ol class="steps" id="steps"></ol>
+      <span class="lbl" data-t="k.banks"></span>
+      <div class="banks"><span>ProCredit Bank</span><span>TEB</span><span>Raiffeisen Bank</span><span>BKT</span><span>NLB Banka</span><span>BPB</span></div>
+    </div>
+    <div class="fade">
+      <div class="table" id="table"></div>
+      <p class="fine" data-t="k.fine"></p>
+    </div>
+  </div>
+</section>
+
+<!-- STORES -->
+<section class="sec" id="stores" style="padding-top:20px">
+  <div class="wrap">
+    <div class="sec-head fade"><div><span class="kick" data-t="s.kick"></span><h2 data-t="s.title"></h2></div><p data-t="s.sub"></p></div>
+    <div class="stores">
+      <div class="store fade">
+        <span class="pin"><svg width="16" height="16" viewBox="0 0 24 24" fill="#6CF04A"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg>Viva Fresh Store</span>
+        <h3>Ferizaj</h3>
+        <p>Rr. Dëshmorët e Kombit 313</p>
+        <div class="row">
+          <a class="btn btn-line" href="https://www.google.com/maps/search/?api=1&query=Pick+n+Talk+Ferizaj+D%C3%ABshmor%C3%ABt+e+Kombit+313" target="_blank" rel="noopener" data-t="s.map"></a>
+          <a class="btn btn-line num" href="tel:+38344388427">044 388 427</a>
+        </div>
+      </div>
+      <div class="store fade">
+        <span class="pin"><svg width="16" height="16" viewBox="0 0 24 24" fill="#6CF04A"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg>Viva Fresh Store</span>
+        <h3>Gjilan</h3>
+        <p>Rr. Arbëria</p>
+        <div class="row">
+          <a class="btn btn-line" href="https://www.google.com/maps/search/?api=1&query=Pick+n+Talk+Gjilan+Rr.+Arb%C3%ABria" target="_blank" rel="noopener" data-t="s.map"></a>
+          <a class="btn btn-line num" href="tel:+38348388427">048 388 427</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- JOBS (from their Instagram post) -->
+<section class="sec" id="jobs" style="padding-top:20px">
+  <div class="wrap">
+    <div class="job fade">
+      <div style="position:relative;z-index:1">
+        <span class="kick" data-t="j.kick"></span>
+        <h2 data-t="j.title" data-html></h2>
+        <p style="color:#C9CAD0" data-t="j.sub"></p>
+        <div class="how" data-t="j.how" data-html></div>
+      </div>
+      <ul id="jobList"></ul>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <div class="logo"><span class="ring"><svg viewBox="0 0 24 24" fill="none" stroke="#6CF04A" stroke-width="2.4" stroke-linecap="round"><path d="M5 12a7 7 0 0 1 7-7"/><path d="M8.5 12a3.5 3.5 0 0 1 3.5-3.5"/><circle cx="12" cy="12" r="1.3" fill="#6CF04A"/></svg></span><span class="word">pick n'<span>talk</span><small>mobileshop</small></span></div>
+        <p style="color:var(--mute);margin-top:14px;max-width:340px" data-t="f.about"></p>
+      </div>
+      <div>
+        <h4 data-t="f.contact"></h4>
+        <a href="#" class="js-wa num">WhatsApp 048 388 427</a>
+        <a href="tel:+38344388427" class="num">044 388 427</a>
+        <a href="tel:+38348388427" class="num">048 388 427</a>
+      </div>
+      <div>
+        <h4 data-t="f.follow"></h4>
+        <a href="https://www.instagram.com/pick_n_talk/" target="_blank" rel="noopener">Instagram @pick_n_talk</a>
+        <a href="https://www.tiktok.com/@pickntalk" target="_blank" rel="noopener">TikTok @pickntalk</a>
+      </div>
+    </div>
+    <div class="legal"><span>© <span id="yr"></span> Pick n' Talk · Ferizaj & Gjilan</span><span data-t="f.demo"></span></div>
+  </div>
+</footer>
+
+<a href="#" class="fab js-wa" aria-label="WhatsApp"><svg width="28" height="28" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3Z"/></svg></a>
+<button class="cartbar" id="cartbar"><span class="num" id="cbText"></span><span data-t="c.view"></span></button>
+
+<div class="veil" id="veil"></div>
+<aside class="cart" id="cart" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="cTitle">
+  <div class="cart-head"><h3 id="cTitle" data-t="c.title"></h3><button class="icon" id="closeCart" aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" stroke="#F4F5F7" stroke-width="1.7" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div>
+  <div class="cart-body" id="lines"></div>
+  <div class="cart-foot" id="cartFoot">
+    <span class="lbl" data-t="c.pay"></span>
+    <div class="opts" id="payOpts"></div>
+    <span class="lbl" data-t="c.get"></span>
+    <div class="opts" id="getOpts"></div>
+    <div class="fields">
+      <input id="fn" autocomplete="name" data-ph="c.name">
+      <div id="wAddr"><input id="fa" autocomplete="street-address" data-ph="c.addr"><span class="err" data-t="c.errAddr"></span></div>
+    </div>
+    <div class="tot"><span data-t="c.total"></span><b class="num" id="total">€0</b></div>
+    <button class="btn btn-wa btn-full" id="checkout" data-t="c.checkout"></button>
+  </div>
+</aside>
+<div class="sr" id="live" role="status" aria-live="polite"></div>
+
+<script>
+/* ==================================================================
+   CONFIG — phones, prices, installments. Prices taken from
+   @pick_n_talk posts (Dec 2026) — confirm before going live.
+   ================================================================== */
+const CONFIG = {
+  whatsapp: '38348388427',
+  phones: [
+    { id: 'ip18promax', brand: 'apple', name: 'iPhone 18 Pro Max', spec: '256GB · eSIM', price: 1339, monthly: [70, 24], badge: 'festive', img: 'img/ip18promax.webp' },
+    { id: 'ip17promax', brand: 'apple', name: 'iPhone 17 Pro Max', spec: '256GB · eSIM · Full Box', price: 1079, monthly: [75, 18], img: 'img/ip17promax.webp' },
+    { id: 'ip17pro',    brand: 'apple', name: 'iPhone 17 Pro',     spec: '256GB · eSIM', price: 919, monthly: [69, 18], img: 'img/ip17pro.webp' },
+    { id: 'ip17',       brand: 'apple', name: 'iPhone 17',         spec: '256GB · eSIM', price: 729, badge: 'year', img: 'img/ip17.webp' },
+    { id: 'ip16promax', brand: 'apple', name: 'iPhone 16 Pro Max', spec: '256GB · eSIM', price: 795, img: 'img/ip16promax.webp' },
+    { id: 'ip16',       brand: 'apple', name: 'iPhone 16',         spec: '128GB · eSIM · Full Box', price: 635, img: 'img/ip16.webp' },
+    { id: 's26ultra',   brand: 'samsung', name: 'Galaxy S26 Ultra', spec: '12/256GB', price: null, monthly: [43, 24], img: 'img/s26ultra.webp' },
+    { id: 'a57',        brand: 'samsung', name: 'Galaxy A57',       spec: '12/256GB', price: 389, monthly: [31.65, 12], img: 'img/a57.webp' }
+  ],
+  // Installment table (from their "Ofertë me këste" posts)
+  plans: [
+    { name: 'iPhone 18 Pro', spec: '256GB · eSIM', m: 62.08, n: 24, img: 'img/ip18promax.webp' },
+    { name: 'iPhone 18 Pro Max', spec: '256GB · eSIM', m: 70, n: 24, img: 'img/ip18promax.webp' },
+    { name: 'iPhone 17 Pro Max', spec: '256GB · eSIM', m: 75, n: 18, img: 'img/ip17promax.webp' },
+    { name: 'iPhone 17 Pro', spec: '256GB · eSIM', m: 69, n: 18, img: 'img/ip17pro.webp' },
+    { name: 'Galaxy S26 Ultra', spec: '12/256GB', m: 43, n: 24, img: 'img/s26ultra.webp' },
+    { name: 'Galaxy A57', spec: '8/128GB', m: 31.65, n: 12, img: 'img/a57.webp' }
+  ]
+};
+
+const TXT = {
+  sq: {
+    bar1:'12 muaj garancion', bar2:'Me këste deri në 24 muaj', bar3:'',
+    'n.phones':'Telefonat','n.plan':'Me këste','n.stores':'Dyqanet','n.jobs':'Punë',
+    'h.tag':'Ofertë festive','h.warranty':'1 vit garancion','h.colors':'Black · Burgundy · Glacier','h.plan':'Me këste',
+    monthlyTxt:(m,n)=>`ose <b>${m}/muaj</b> × ${n} muaj me kartelë bankare`,
+    trust:[['12 muaj garancion','Për çdo telefon'],['Origjinal · Full box','Produkte të reja'],['Me këste','6 banka partnere'],['2 dyqane','Ferizaj & Gjilan']],
+    'p.kick':'Ofertat e javës','p.title':'Telefonat','p.sub':'Shto në shportë dhe dërgoje porosinë në WhatsApp — e konfirmojmë menjëherë.',
+    f:{all:'Të gjitha',apple:'iPhone',samsung:'Samsung',plan:'Me këste'},
+    badges:{festive:'Ofertë festive',year:'Fundviti'},
+    add:'Shto në shportë', addShort:'Shto', added:'U shtua ✓', addedLive:'U shtua në shportë', ask:'Pyet për çmimin', from:'nga',
+    mo:(m,n)=>`ose ${m}/muaj × ${n}`,
+    'k.kick':'Pagesa me këste','k.title':'Merre sot.<br>Paguaje <span class="neon">me këste.</span>',
+    'k.sub':'Me kartelë krediti nga bankat partnere, deri në 24 muaj — pa ndonjë procedurë të gjatë.',
+    steps:['Zgjidh telefonin dhe numrin e kësteve','Eja në dyqan me kartelën bankare','Dil me telefonin e ri në dorë'],
+    'k.banks':'Kartelat e pranuara','k.head':'Oferta', 'k.month':'Kësti / muaj',
+    'k.fine':'Shembuj nga ofertat aktuale. Kësti përfundimtar varet nga banka dhe konfirmohet në dyqan.',
+    's.kick':'Na vizitoni','s.title':'Dy dyqane, një adresë besimi','s.sub':'Provoje telefonin para se ta blesh. Gjithçka me garancion.','s.map':'Hap në hartë',
+    'j.kick':'Konkurs pune','j.title':'Po kërkojmë <span class="neon">shitëse</span> në Ferizaj','j.sub':'Orar i plotë, në pikën e shitjes në Ferizaj.',
+    'j.how':'<b>Si të aplikoni:</b> paraqituni fizikisht për intervistë në pikën e shitjes në Ferizaj, <b>10:00–14:00</b>, ose dërgoni CV-në në mesazhe të faqes.',
+    job:['E komunikueshme dhe e përgjegjshme','E gatshme për punë me klientë','Përvoja në shitje përbën përparësi'],
+    'f.about':'Mobileshop në Ferizaj dhe Gjilan — iPhone dhe Samsung me garancion, cash ose me këste.','f.contact':'Kontakt','f.follow':'Na ndiqni','f.demo':'Faqe demo',
+    'c.title':'Shporta','c.empty':'Shporta është bosh.','c.browse':'Shiko telefonat','c.view':'Shiko shportën →',
+    'c.pay':'Pagesa','c.get':'Pranimi','pay':{cash:['Cash','Në dyqan ose në dorëzim'],plan:['Me këste','Me kartelë bankare']},
+    get:{ferizaj:['Ferizaj','Merre në dyqan'],gjilan:['Gjilan','Merre në dyqan'],ship:['Dërgesë','Në adresën tënde']},
+    'c.name':'Emri (opsionale)','c.addr':'Adresa dhe qyteti','c.errAddr':'Shkruaj adresën për dërgesën.','c.total':'Totali','c.checkout':'Porosit në WhatsApp','c.remove':'Hiq','c.ask':'çmimi në dyqan',
+    'w.hi':'Përshëndetje Pick n\' Talk!','w.order':'Dua të porosis:','w.total':'Totali','w.pay':'Pagesa','w.get':'Pranimi','w.name':'Emri','w.addr':'Adresa','w.general':'Përshëndetje! Dua të pyes për një telefon.','w.askPhone':p=>`Përshëndetje! Sa kushton ${p}?`
+  },
+  en: {
+    bar1:'12-month warranty', bar2:'Pay in installments up to 24 months', bar3:'',
+    'n.phones':'Phones','n.plan':'Installments','n.stores':'Stores','n.jobs':'Jobs',
+    'h.tag':'Holiday offer','h.warranty':'1-year warranty','h.colors':'Black · Burgundy · Glacier','h.plan':'Installments',
+    monthlyTxt:(m,n)=>`or <b>${m}/month</b> × ${n} months with a bank card`,
+    trust:[['12-month warranty','On every phone'],['Original · Full box','Brand-new devices'],['Installments','6 partner banks'],['2 stores','Ferizaj & Gjilan']],
+    'p.kick':'This week\'s offers','p.title':'Phones','p.sub':'Add to cart and send the order on WhatsApp — we confirm it right away.',
+    f:{all:'All',apple:'iPhone',samsung:'Samsung',plan:'Installments'},
+    badges:{festive:'Holiday offer',year:'Year-end'},
+    add:'Add to cart', addShort:'Add', added:'Added ✓', addedLive:'Added to cart', ask:'Ask for price', from:'from',
+    mo:(m,n)=>`or ${m}/mo × ${n}`,
+    'k.kick':'Pay in installments','k.title':'Take it today.<br>Pay <span class="neon">in installments.</span>',
+    'k.sub':'With a credit card from our partner banks, up to 24 months — no long paperwork.',
+    steps:['Pick the phone and number of installments','Come to the store with your bank card','Walk out with your new phone'],
+    'k.banks':'Accepted cards','k.head':'Offer','k.month':'Per month',
+    'k.fine':'Examples from current offers. The final installment depends on the bank and is confirmed in store.',
+    's.kick':'Visit us','s.title':'Two stores, one name you trust','s.sub':'Try the phone before you buy it. Everything with warranty.','s.map':'Open in maps',
+    'j.kick':'We\'re hiring','j.title':'We\'re looking for a <span class="neon">sales assistant</span> in Ferizaj','j.sub':'Full time, at our Ferizaj store.',
+    'j.how':'<b>How to apply:</b> come in person for an interview at the Ferizaj store, <b>10:00–14:00</b>, or send your CV in a message to our page.',
+    job:['Communicative and responsible','Ready to work with customers','Sales experience is a plus'],
+    'f.about':'Mobile shop in Ferizaj and Gjilan — iPhone and Samsung with warranty, cash or in installments.','f.contact':'Contact','f.follow':'Follow us','f.demo':'Demo site',
+    'c.title':'Cart','c.empty':'Your cart is empty.','c.browse':'Browse phones','c.view':'View cart →',
+    'c.pay':'Payment','c.get':'Delivery','pay':{cash:['Cash','In store or on delivery'],plan:['Installments','With a bank card']},
+    get:{ferizaj:['Ferizaj','Pick up in store'],gjilan:['Gjilan','Pick up in store'],ship:['Delivery','To your address']},
+    'c.name':'Name (optional)','c.addr':'Address and city','c.errAddr':'Enter your address for delivery.','c.total':'Total','c.checkout':'Order on WhatsApp','c.remove':'Remove','c.ask':'price in store',
+    'w.hi':'Hello Pick n\' Talk!','w.order':'I\'d like to order:','w.total':'Total','w.pay':'Payment','w.get':'Delivery','w.name':'Name','w.addr':'Address','w.general':'Hello! I\'d like to ask about a phone.','w.askPhone':p=>`Hello! How much is the ${p}?`
+  }
+};
+
+/* ================================================================== */
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const ls = { get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}, set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}} };
+let lang = ls.get('pnt_lang','sq'), cart = ls.get('pnt_cart',[]), filter = 'all', pay = 'cash', get = 'ferizaj';
+const t = k => TXT[lang][k], P = id => CONFIG.phones.find(p => p.id === id);
+const eur = n => lang === 'en' ? '€' + n.toLocaleString('en', { maximumFractionDigits: 2 }) : n.toLocaleString('de-DE', { maximumFractionDigits: 2 }) + '€';
+cart = cart.filter(i => P(i.id));
+
+const tIcons = [
+  '<path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6l7-3Z"/><path d="m9 12 2 2 4-4"/>',
+  '<path d="M3 7l9-4 9 4-9 4-9-4Z"/><path d="M3 7v10l9 4 9-4V7"/><path d="M12 11v10"/>',
+  '<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18M7 15h4"/>',
+  '<path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7Z"/><circle cx="12" cy="9" r="2.5"/>'
+];
+
+function render() {
+  document.documentElement.lang = lang;
+  $$('[data-t]').forEach(el => { const v = t(el.dataset.t); if (typeof v === 'string') el.hasAttribute('data-html') ? el.innerHTML = v : el.textContent = v; });
+  $$('[data-ph]').forEach(el => el.placeholder = t(el.dataset.ph));
+  $$('.lang button').forEach(b => { b.classList.toggle('on', b.dataset.lang === lang); b.setAttribute('aria-pressed', b.dataset.lang === lang); });
+  const hero = P('ip18promax');
+  $('#heroPrice').textContent = eur(hero.price);
+  $('#heroMonthly').innerHTML = t('monthlyTxt')(eur(hero.monthly[0]), hero.monthly[1]);
+  $('#trust').innerHTML = t('trust').map((x,i) => `<div><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#6CF04A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${tIcons[i]}</svg><span>${x[0]}<small>${x[1]}</small></span></div>`).join('');
+  $('#filters').innerHTML = Object.entries(t('f')).map(([k,v]) => `<button class="chip" data-f="${k}" aria-pressed="${filter===k}">${v}</button>`).join('');
+  $('#grid').innerHTML = CONFIG.phones.map(p => `<article class="card" data-brand="${p.brand}" data-plan="${!!p.monthly}">
+      <div class="ph">${p.badge ? `<span class="badge">${t('badges')[p.badge]}</span>` : ''}<img src="${p.img}" width="700" height="860" alt="${p.name}" loading="lazy"></div>
+      <h3>${p.name}</h3><div class="sp">${p.spec}</div>
+      <div class="pr num">${p.price ? eur(p.price) : `<span style="font-size:.95rem;color:var(--mute);font-weight:600">${t('from')}</span> ${eur(p.monthly[0])}<span style="font-size:.9rem">/${lang==='en'?'mo':'muaj'}</span>`}</div>
+      <div class="mo num">${p.price && p.monthly ? t('mo')(eur(p.monthly[0]), p.monthly[1]) : (p.price ? '' : `× ${p.monthly[1]} ${lang==='en'?'months':'muaj'}`)}</div>
+      <div class="acts">${p.price ? `<button class="btn btn-neon" data-add="${p.id}">${t('addShort')}</button>` : `<button class="btn btn-line js-ask" data-p="${p.name}">${t('ask')}</button>`}
+        <a href="#" class="wa-mini js-ask" data-p="${p.name}" aria-label="WhatsApp — ${p.name}"><svg width="20" height="20" viewBox="0 0 24 24" fill="#25D366" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3Z"/></svg></a></div>
+    </article>`).join('');
+  applyFilter();
+  $('#steps').innerHTML = t('steps').map(s => `<li>${s}</li>`).join('');
+  $('#table').innerHTML = `<div class="trow headr"><span>${t('k.head')}</span><span>${t('k.month')}</span></div>` + CONFIG.plans.map(p => `<div class="trow"><img src="${p.img}" alt="" loading="lazy"><span><b>${p.name}</b><small>${p.spec}</small></span><span class="m num">${eur(p.m)}<small>× ${p.n} ${lang==='en'?'months':'muaj'}</small></span></div>`).join('');
+  $('#jobList').innerHTML = t('job').map(s => `<li>${s}</li>`).join('');
+  $('#payOpts').innerHTML = Object.entries(t('pay')).map(([k,v]) => `<button class="opt" data-pay="${k}" aria-pressed="${pay===k}">${v[0]}<small>${v[1]}</small></button>`).join('');
+  $('#getOpts').innerHTML = Object.entries(t('get')).map(([k,v]) => `<button class="opt" data-get="${k}" aria-pressed="${get===k}" ${k==='ship'?'style="grid-column:1/-1"':''}>${v[0]}<small>${v[1]}</small></button>`).join('');
+  $('#wAddr').hidden = get !== 'ship';
+  renderCart();
+}
+function applyFilter() {
+  $$('#grid .card').forEach(c => c.classList.toggle('hide', !(filter === 'all' || (filter === 'plan' ? c.dataset.plan === 'true' : c.dataset.brand === filter))));
+}
+const total = () => cart.reduce((a,i) => a + P(i.id).price * i.q, 0);
+function renderCart() {
+  const n = cart.reduce((a,i) => a + i.q, 0);
+  $('#count').textContent = n; $('#count').dataset.n = n;
+  $('#total').textContent = eur(total());
+  $('#cbText').textContent = `${t('c.title')} · ${n} · ${eur(total())}`;
+  $('#cartbar').classList.toggle('show', n > 0); document.body.classList.toggle('has-cart', n > 0);
+  $('#cartFoot').style.display = n ? '' : 'none';
+  $('#lines').innerHTML = n ? cart.map((it,i) => { const p = P(it.id); return `<div class="line"><img src="${p.img}" alt=""><div class="info"><b>${p.name}</b><small>${p.spec}</small>
+      <div class="row"><div class="qty"><button data-q="${i}" data-d="-1" aria-label="−1">−</button><output class="num">${it.q}</output><button data-q="${i}" data-d="1" aria-label="+1">+</button></div><span class="num" style="font-weight:700">${eur(p.price*it.q)}</span></div>
+      <button class="rm" data-rm="${i}">${t('c.remove')}</button></div></div>`; }).join('')
+    : `<div class="empty"><p>${t('c.empty')}</p><a href="#phones" class="btn btn-neon js-close">${t('c.browse')}</a></div>`;
+}
+const save = () => ls.set('pnt_cart', cart);
+function add(id, btn) {
+  const ex = cart.find(i => i.id === id); ex ? ex.q++ : cart.push({ id, q: 1 });
+  save(); renderCart(); $('#live').textContent = t('addedLive');
+  $('#count').animate?.([{ transform: 'scale(1.5)' }, { transform: 'scale(1)' }], { duration: 300 });
+  if (btn) { if (!btn.classList.contains('ok')) btn.dataset.orig = btn.textContent; btn.textContent = t('added'); btn.classList.add('ok'); clearTimeout(btn._t); btn._t = setTimeout(() => { btn.textContent = btn.dataset.orig; btn.classList.remove('ok'); }, 1300); }
+}
+let lastFocus;
+function openCart(o) {
+  $('#cart').classList.toggle('open', o); $('#veil').classList.toggle('open', o); $('#cart').setAttribute('aria-hidden', !o);
+  document.body.style.overflow = o ? 'hidden' : '';
+  if (o) { lastFocus = document.activeElement; setTimeout(() => $('#closeCart').focus(), 50); } else if (lastFocus) lastFocus.focus();
+}
+function wa(msg) { window.open('https://wa.me/' + CONFIG.whatsapp + '?text=' + encodeURIComponent(msg), '_blank', 'noopener'); }
+function checkout() {
+  if (get === 'ship' && !$('#fa').value.trim()) { $('#wAddr').classList.add('invalid'); $('#fa').focus(); return; }
+  const lines = cart.map(it => { const p = P(it.id); return `- ${it.q}× ${p.name} (${p.spec}) = ${eur(p.price*it.q)}`; });
+  const name = $('#fn').value.trim(), g = t('get')[get], py = t('pay')[pay];
+  wa([t('w.hi'), '', t('w.order'), ...lines, '', `*${t('w.total')}: ${eur(total())}*`, `${t('w.pay')}: ${py[0]}`, `${t('w.get')}: ${g[0]} — ${g[1]}`,
+      ...(get === 'ship' ? [`${t('w.addr')}: ${$('#fa').value.trim()}`] : []), ...(name ? [`${t('w.name')}: ${name}`] : [])].join('\n'));
+}
+
+document.addEventListener('click', e => {
+  const el = e.target.closest('button,a'); if (!el) return; const d = el.dataset;
+  if (d.lang) { lang = d.lang; ls.set('pnt_lang', lang); render(); }
+  else if (d.f) { filter = d.f; $$('#filters .chip').forEach(c => c.setAttribute('aria-pressed', c.dataset.f === filter)); applyFilter(); }
+  else if (d.add) add(d.add, el);
+  else if (d.pay) { pay = d.pay; $$('[data-pay]').forEach(b => b.setAttribute('aria-pressed', b.dataset.pay === pay)); }
+  else if (d.get) { get = d.get; $$('[data-get]').forEach(b => b.setAttribute('aria-pressed', b.dataset.get === get)); $('#wAddr').hidden = get !== 'ship'; }
+  else if (d.q !== undefined) { const it = cart[+d.q]; it.q += +d.d; if (it.q < 1) cart.splice(+d.q, 1); save(); renderCart(); }
+  else if (d.rm !== undefined) { cart.splice(+d.rm, 1); save(); renderCart(); }
+  else if (el.id === 'openCart' || el.id === 'cartbar') openCart(true);
+  else if (el.id === 'closeCart' || el.classList.contains('js-close')) openCart(false);
+  else if (el.id === 'checkout') { if (cart.length) checkout(); }
+  else if (el.classList.contains('js-ask')) { e.preventDefault(); wa(t('w.askPhone')(d.p)); }
+  else if (el.classList.contains('js-wa')) { e.preventDefault(); wa(t('w.general')); }
+  else if (el.id === 'menuBtn') { const o = !$('#mnav').classList.contains('open'); $('#mnav').classList.toggle('open', o); el.setAttribute('aria-expanded', o); }
+});
+document.addEventListener('input', e => { if (e.target.id === 'fa' && e.target.value.trim()) $('#wAddr').classList.remove('invalid'); });
+$('#veil').addEventListener('click', () => openCart(false));
+document.addEventListener('keydown', e => {
+  if (!$('#cart').classList.contains('open')) return;
+  if (e.key === 'Escape') openCart(false);
+  if (e.key === 'Tab') { const f = $$('#cart button, #cart a, #cart input').filter(x => x.offsetParent !== null); const a = f[0], z = f[f.length-1];
+    if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); } }
+});
+$$('#mnav a').forEach(a => a.addEventListener('click', () => { $('#mnav').classList.remove('open'); $('#menuBtn').setAttribute('aria-expanded', false); }));
+$('#yr').textContent = new Date().getFullYear();
+render();
+if ('IntersectionObserver' in window) {
+  const io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target); } }), { threshold: .1 });
+  $$('.fade:not(.in)').forEach(el => io.observe(el));
+  const links = $$('#dnav a');
+  const spy = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) links.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + x.target.id)); }), { rootMargin: '-45% 0px -50% 0px' });
+  links.forEach(a => { const s = $(a.getAttribute('href')); if (s) spy.observe(s); });
+} else $$('.fade').forEach(el => el.classList.add('in'));
+</script>
+</body>
+</html>
