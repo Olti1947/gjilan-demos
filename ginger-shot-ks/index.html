@@ -117,7 +117,7 @@ section{padding:84px 0}
 .ch-grid h2 span:last-child{color:var(--pink)}
 .ch-rule{height:2px;background:var(--ink);width:120px;margin:28px 0 18px}
 .ch-sub{font-family:var(--cond);font-stretch:100%;font-weight:600;letter-spacing:.28em;text-transform:uppercase;font-size:.8rem;line-height:1.9}
-.ch-photo{background:#E6D7CB;aspect-ratio:4/5;display:flex;align-items:center;justify-content:center}
+.ch-photo{background:#EDE0D8;aspect-ratio:4/5;display:flex;align-items:center;justify-content:center}
 .ch-photo img{height:92%;width:auto}
 .quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:56px}
 .quote{background:var(--paper);padding:22px}
@@ -568,7 +568,7 @@ function render() {
   $('#grid').innerHTML = CONFIG.order.map(id => {
     const p = P(id);
     return `<article class="prod fade in">
-      <div class="prod-img" style="background:${id==='pb'?'#fff':id==='tea'?'#F4E7D8':'#E6D7CB'}">
+      <div class="prod-img" style="background:${id==='pb'?'#fff':id==='tea'?'#F4E7D8':'#EDE0D8'}">
         <img src="${p.img}" alt="${p.name[lang]}" loading="lazy">
         ${p.label ? `<span class="label ${p.label==='c'?'pink':''}">${p.label==='c'?t('labelC'):t('labelO')}</span>` : ''}
         ${p.mult ? `<span class="mult">${p.mult}</span>` : ''}
