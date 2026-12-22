@@ -701,7 +701,14 @@ function render(){var s=(q.value||'').trim().toLowerCase(),tags=Object.keys(tagF
  list.innerHTML=any?h:'<div class="empty">'+T('Asnjë pjatë s’përputhet. Provo një kërkim tjetër.','No dishes match. Try another search.')+'</div>'}
 function setCat(c){cat=c;D.querySelectorAll('.tabs button').forEach(function(x){x.setAttribute('aria-pressed',x.dataset.c===c)});render()}
 D.querySelector('.tabs').addEventListener('click',function(e){var b=e.target.closest('button[data-c]');if(b)setCat(b.dataset.c)});
-tfs.forEach(function(b){b.addEventListener('click',function(){var t=b.dataset.t;tagF[t]=!tagF[t];b.setAttribute('aria-pressed',!!tagF[t]);render()})});
+function hits(tags,c){return M.some(function(m){return (c==='all'||m.cat===c)&&tags.every(function(t){return m.tags.indexOf(t)>-1})})}
+tfs.forEach(function(b){b.addEventListener('click',function(){var t=b.dataset.t;tagF[t]=!tagF[t];
+ if(tagF[t]){var on=Object.keys(tagF).filter(function(k){return tagF[k]});
+  // the filters together match nothing: keep only the one just picked
+  if(!hits(on,'all'))Object.keys(tagF).forEach(function(k){if(k!==t)tagF[k]=false});
+  // nothing in the selected category: show all categories
+  if(cat!=='all'&&!hits([t].concat(on.filter(function(k){return tagF[k]&&k!==t})),cat))setCat('all')}
+ tfs.forEach(function(x){x.setAttribute('aria-pressed',!!tagF[x.dataset.t])});render()})});
 q.addEventListener('input',render);
 function goCat(c){var el=D.getElementById('mc-'+c);if(el){var y=el.getBoundingClientRect().top+W.scrollY-80;W.scrollTo({top:y,behavior:RM?'auto':'smooth'})}}
 list.addEventListener('click',function(e){var b=e.target.closest('[data-acc]');if(b){var c=b.dataset.acc;openCat=openCat===c?null:c;render();goCat(c)}});
