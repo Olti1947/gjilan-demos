@@ -27,8 +27,8 @@ section{padding:clamp(4rem,8vw,7rem) 0}
 .demo{background:#000;font-size:.8rem;line-height:1.4;text-align:center;padding:.5rem 1rem;color:var(--mute)}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:3.1rem;padding:.5rem 1.7rem;border-radius:2rem;border:1.5px solid transparent;font-weight:700;line-height:1.2;text-decoration:none;text-align:center;white-space:nowrap;transition:background .2s,color .2s}
 .fill{background:var(--grad);color:#1A0D03}.fill:hover{background:#FFC55C}
-.line{border-color:var(--amber);color:var(--ink)}.line:hover{background:var(--amber);color:#1A0D03}
-.dark{background:var(--bg);color:var(--ink)}.dark:hover{background:#2B1B10}.sm{min-height:2.75rem;padding:.4rem 1.3rem}
+.line{border-color:var(--amber);color:var(--ink)}
+.dark{background:var(--bg);color:var(--ink)}.sm{min-height:2.75rem;padding:.4rem 1.3rem}
 .nav{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
 .row{display:flex;align-items:center;justify-content:space-between;gap:1rem;height:4.9rem}.brand img{width:118px}
 .links{display:flex;gap:2rem}.links a{text-decoration:none;font-weight:500;padding:.6rem 0}.links a:hover{color:var(--amber)}
@@ -104,6 +104,20 @@ input[type=date]{padding-inline:.6rem;font-size:1rem}
 dialog{padding-inline:1.1rem}.num{font-size:clamp(2rem,10vw,3rem)}
 }
 @media(max-width:880px){h1{font-size:min(2.9rem,11.3vw)}}
+
+/* button style: slanted like the italic headline. The shape is drawn behind the text, so the focus ring still shows */
+.btn,.chip{position:relative;isolation:isolate;border:0;border-radius:0;background:none!important;font-style:italic;font-weight:800}
+.btn::before,.chip::before{content:"";position:absolute;inset:0 .42rem;z-index:-1;transform:skewX(-14deg);border-radius:.2rem;background:var(--b);transition:background .2s}
+@media(hover:hover){.btn:hover::before,.chip:hover::before{background:var(--bh)}.line:hover{color:#1A0D03}}
+.btn:active::before{transform:skewX(-14deg) scale(.97)}
+.btn:focus-visible,.chip:focus-visible{outline:0}.btn:focus-visible::before,.chip:focus-visible::before{outline:2px solid var(--ink);outline-offset:3px}
+.fill{--b:#F07A2C;--bh:#F7B03C;color:#1A0D03}
+.line{--b:#33261B;--bh:#F7B03C;color:var(--ink)}
+.dark{--b:#080605;--bh:#2B1B10}.call .dark:focus-visible::before{outline-color:#1A0D03}
+.chip{--b:#241A12;--bh:#3A2C20;font-weight:700;padding-inline:1.35rem}.chip[aria-pressed=true]{--b:#F7B03C;--bh:#F7B03C;color:#1A0D03}
+.chips{gap:.5rem .1rem}
+.qb,dialog{border-radius:.6rem}.fc>img{border-radius:.35rem}input:not([type=radio],[type=checkbox]),select,.r input+span{border-radius:.35rem}
+.buy .btn{padding-inline:1.7rem}
 </style>
 </head>
 <body>
