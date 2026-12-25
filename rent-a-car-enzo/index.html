@@ -118,9 +118,16 @@ dialog{padding-inline:1.1rem}.num{font-size:clamp(2rem,10vw,3rem)}
 .chips{gap:.5rem .1rem}
 .qb,dialog{border-radius:.6rem}.fc>img{border-radius:.35rem}input:not([type=radio],[type=checkbox]),select,.r input+span{border-radius:.35rem}
 .buy .btn{padding-inline:1.7rem}
+
+/* night sky: three star layers behind everything. JS moves them with the scroll, CSS twinkles them */
+.sky{position:fixed;inset:0;height:100lvh;z-index:-1;overflow:hidden;pointer-events:none;background:radial-gradient(60rem 34rem at 88% 12%,rgb(240 122 44/.085),transparent 70%),radial-gradient(52rem 34rem at 4% 92%,rgb(240 122 44/.065),transparent 70%)}
+.sky i{position:absolute;inset:0 0 -1000px;will-change:transform}
+.how{background:rgb(21 16 12/.8)}
+@media(prefers-reduced-motion:no-preference){.sky i{animation:twinkle 7s ease-in-out infinite alternate}.sky i:nth-child(2){animation-duration:11s;animation-delay:-4s}.sky i:nth-child(3){animation-duration:5s;animation-delay:-2s}@keyframes twinkle{from{opacity:1}to{opacity:.45}}}
 </style>
 </head>
 <body>
+<div class="sky" aria-hidden="true"><i></i><i></i><i></i></div>
 <div class="demo"><span class="l-sq">Demo falas nga Rari Design për Rent a Car Enzo. Çmimet dhe tekstet me nënvizim me pika janë shembuj.</span><span class="l-en" lang="en">Free demo by Rari Design for Rent a Car Enzo. Prices and text underlined with dots are examples.</span></div>
 <header class="nav"><div class="wrap row"><a class="brand" href="#"><img src="img/logo.svg" alt="Rent a Car Enzo" width="378" height="162"></a>
 <nav class="links"><a href="#flota"><span class="l-sq">Makinat</span><span class="l-en" lang="en">Cars</span></a><a href="#si"><span class="l-sq">Si funksionon</span><span class="l-en" lang="en">How it works</span></a><a href="#pyetje"><span class="l-sq">Pyetje</span><span class="l-en" lang="en">FAQ</span></a><a href="#kontakt"><span class="l-sq">Kontakt</span><span class="l-en" lang="en">Contact</span></a></nav>
@@ -167,6 +174,21 @@ dialog{padding-inline:1.1rem}.num{font-size:clamp(2rem,10vw,3rem)}
   $('#qb').onsubmit=function(e){e.preventDefault();['car','from','to'].forEach(function(k){E[k].value=Q[k].value});sync();d.showModal()};
   // the bottom bar waits until the booking form in the hero is out of view
   if('IntersectionObserver' in window)new IntersectionObserver(function(e){$('.callbar').classList.toggle('off',e[0].isIntersecting)}).observe($('#qb'));
+  // night sky: draw each star layer once as a tile, then only shift it while scrolling
+  var sky=$$('.sky i'),dpr=Math.min(window.devicePixelRatio||1,2),n=7;
+  function rnd(){n=(n*16807)%2147483647;return n/2147483647}
+  var tile=[560,740,980];
+  [[62,.55,.34],[46,.85,.5],[24,1.25,.7]].forEach(function(L,i){var T=tile[i];
+    var c=document.createElement('canvas'),x=c.getContext('2d');c.width=c.height=T*dpr;x.scale(dpr,dpr);
+    for(var k=0;k<L[0];k++){
+      var px=8+rnd()*(T-16),py=8+rnd()*(T-16),r=L[1]*(.7+rnd()*.6),col=rnd()<.45?'247,186,92':'255,244,228',a=L[2]*(.55+rnd()*.45);
+      if(i===2){var g=x.createRadialGradient(px,py,0,px,py,7);g.addColorStop(0,'rgba('+col+',.22)');g.addColorStop(1,'rgba('+col+',0)');x.fillStyle=g;x.fillRect(px-7,py-7,14,14)}
+      x.fillStyle='rgba('+col+','+a+')';x.beginPath();x.arc(px,py,r,0,7);x.fill()}
+    sky[i].style.background='url('+c.toDataURL()+') 0 0/'+T+'px '+T+'px'});
+  if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
+    var busy=false,depth=[.05,.12,.22];
+    addEventListener('scroll',function(){if(busy)return;busy=true;requestAnimationFrame(function(){busy=false;
+      sky.forEach(function(e,i){e.style.transform='translate3d(0,'+-((Math.max(0,scrollY)*depth[i])%tile[i]).toFixed(1)+'px,0)'})})},{passive:true})}
   $('#x').onclick=function(){d.close()};d.addEventListener('mousedown',function(e){if(e.target===d){var r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close()}});
   function day(v){return v.split('-').reverse().join('.')}
   f.onsubmit=function(e){e.preventDefault();var en=root.lang==='en',T=function(a,b){return en?b:a};
