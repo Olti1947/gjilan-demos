@@ -87,6 +87,10 @@ input:not([type=radio],[type=checkbox]),select{width:100%;min-width:0;min-height
 form>.ck:not([hidden]){display:flex;align-items:center;gap:.7rem;min-height:2.75rem}.ck input{width:1.35rem;height:1.35rem;accent-color:var(--red)}.note{font-size:.92rem;color:var(--mute);text-align:center}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 .fb .seat{color:var(--black);font-weight:600;font-size:.98rem;margin:-.6rem 0 1.1rem}
+
+/* phones: nothing may be wider than the screen, also with enlarged system text */
+input[type=date]::-webkit-calendar-picker-indicator{margin-inline-start:0;padding:0}
+@media(max-width:860px){.btn{min-width:0;padding-inline:1rem}.two,fieldset{grid-template-columns:repeat(auto-fit,minmax(min(100%,7.8rem),1fr))}input[type=date]{padding-inline:.6rem!important;font-size:1rem!important}dialog{padding-inline:1.1rem}.nums a:not(.btn){font-size:clamp(2rem,10vw,3rem)}}
 </style>
 </head>
 <body>
