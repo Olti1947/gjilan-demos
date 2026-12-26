@@ -554,7 +554,8 @@ html.wd-seen #wd-load{display:none}
 .talk .wdr{animation:wdhop .5s cubic-bezier(.3,1.6,.5,1)}
 @keyframes wdhop{40%{transform:translateY(-6px) rotate(-2deg)}}
 .wd-hang{--sx:16%}.wd-fly{--sx:84%}.wd-peek{--sx:14%}
-.wd-modal{position:fixed;width:150px;z-index:301}.wd-modal{--sx:70%}
+.wd-modal{position:fixed;width:150px;z-index:301;filter:drop-shadow(0 3px 4px rgba(0,0,0,.25))}
+.lb{padding:max(56px,7vh) 24px max(24px,4vh)}.lbx{width:min(100%,560px)}.lbi img{max-height:min(60vh,560px)}.wd-modal{--sx:70%}
 .wd-hang.wd-modal .wd-say{bottom:auto;top:56%;transform:translate(-22%,-6px) scale(.85);transform-origin:22% 0}.wd-hang.wd-modal.talk .wd-say{transform:translate(-22%,0) scale(1)}
 .wd-hang.wd-modal .wd-say:after{left:22%;top:auto;bottom:100%;border-top-color:transparent;border-bottom-color:#17300A}.wd-hang.wd-modal .wd-say:before{left:22%;top:auto;bottom:100%;margin-top:0;margin-bottom:-1px;border-top-color:transparent;border-bottom-color:#fff}
 .wd-modal.cheer .wdr{animation:wdcheer .7s cubic-bezier(.3,1.6,.5,1)}
@@ -1159,14 +1160,15 @@ function talk(box,svg,lines){
 (function(){
  var lb=D.getElementById('lb');if(!lb)return;var card=lb.querySelector('.lbx');
  var box=D.createElement('div');box.className='wd-hang wd-modal';lb.appendChild(box);
- var L1=92,R0=11,L2=Math.PI/2*R0,L3=72,T=L1+L2+L3,CX=172-R0,TOP=55;
- var dm=Dragon(box,{vb:[200,150],flip:true,legs:[.1,.62],pose:function(u,t){var s=u*T,br=Math.sin(t*.0025)*1.4;
-  if(s<L1)return[CX-L1+s,TOP+br*(1-s/L1)+Math.sin(s*.12-t*.003)*.8];
-  if(s<L1+L2){var a=-Math.PI/2+(s-L1)/R0;return[CX+R0*Math.cos(a),TOP+R0+R0*Math.sin(a)]}
-  var d=s-L1-L2,k=d/L3;return[CX+R0+Math.sin(d*.09-t*.004)*4*k*k,TOP+R0+d]}});
+ // his body runs along the window's top edge and bends round its rounded corner (R matches the corner radius)
+ var EDGE=62,EX=172,R=24;
+ var dm=Dragon(box,{vb:[200,150],flip:true,legs:[.1,.66],pose:function(u,t){var L1=96-R,L2=Math.PI/2*R,L3=70,T=L1+L2+L3,s=u*T,cx=EX-R,br=Math.sin(t*.0025)*1.2;
+  if(s<L1)return[cx-L1+s,EDGE+br*(1-s/L1)];
+  if(s<L1+L2){var a=-Math.PI/2+(s-L1)/R;return[cx+R*Math.cos(a),EDGE+R+R*Math.sin(a)]}
+  var d=s-L1-L2,k=d/L3;return[EX+Math.sin(d*.09-t*.004)*3*k*k,EDGE+R+d]}});
  var tk=talk(box,dm.svg,[['Mmm, kjo më pëlqen!','Mmm, I like this one!'],['Merre, s’do pendohesh!','Get it, you won’t regret it!'],['Duket shumë e freskët!','Looks super fresh!']]);
  var cheers=[['Yaaay! Zgjedhje e mirë!','Yaaay! Great choice!'],['Bravo! Shija e garantuar!','Nice! Flavour guaranteed!'],['Edhe një? Unë s’them jo!','Another one? I won’t say no!']],ci=0;
- function place(){if(lb.hidden)return;var r=card.getBoundingClientRect(),sc=box.offsetWidth/200;box.style.left=(r.left-28*sc)+'px';box.style.top=(r.top-62*sc)+'px'}
+ function place(){if(lb.hidden)return;var r=card.getBoundingClientRect(),sc=box.offsetWidth/200,rad=parseFloat(getComputedStyle(card).borderTopLeftRadius)||18;R=Math.max(8,rad/sc);box.style.left=(r.left-(200-EX)*sc)+'px';box.style.top=(r.top-EDGE*sc)+'px';dm.draw(performance.now())}
  var was=false;
  new MutationObserver(function(){var open=!lb.hidden;if(open&&!was){box.classList.remove('in','talk');requestAnimationFrame(function(){place();setTimeout(function(){box.classList.add('in')},180)})}was=open}).observe(lb,{attributes:true,attributeFilter:['hidden','class']});
  addEventListener('resize',place);
