@@ -554,6 +554,25 @@ html.wd-seen #wd-load{display:none}
 .talk .wdr{animation:wdhop .5s cubic-bezier(.3,1.6,.5,1)}
 @keyframes wdhop{40%{transform:translateY(-6px) rotate(-2deg)}}
 .wd-hang{--sx:16%}.wd-fly{--sx:84%}.wd-peek{--sx:14%}
+.wd-hero{position:absolute;right:-2%;top:-2%;width:34%;aspect-ratio:200/140;pointer-events:none;opacity:0;animation:wdfade 1s ease .9s forwards}
+@keyframes wdfade{to{opacity:1}}
+.railnav{position:relative}
+.wd-perch{position:absolute;right:-4px;bottom:calc(100% - 6px);width:96px;aspect-ratio:200/140;pointer-events:none;z-index:2;--sx:16%}
+.wd-perch .wd-say{transform:translate(-80%,6px) scale(.85);transform-origin:80% 100%}.wd-perch.talk .wd-say{transform:translate(-80%,0) scale(1)}.wd-perch .wd-say:after,.wd-perch .wd-say:before{left:80%}
+#historia{position:relative;overflow:hidden}#historia>.wrap{position:relative;z-index:1}
+.wd-ink{position:absolute;right:-6%;top:1.5rem;width:min(620px,80vw);aspect-ratio:200/140;opacity:.07;filter:brightness(0) invert(1);pointer-events:none}
+.wd-ink .wdr *{pointer-events:none!important}
+#galeria .gi.txt{position:relative}#galeria .gi.txt~.wd-ig,.wd-ig{width:110px}
+.wd-ig .wd-say{transform:translate(-80%,6px) scale(.85);transform-origin:80% 100%}.wd-ig.talk .wd-say{transform:translate(-80%,0) scale(1)}.wd-ig .wd-say:after,.wd-ig .wd-say:before{left:80%}
+.wd-sleep{position:relative;display:block;width:84px;aspect-ratio:200/140;margin:1.1rem 0 -.6rem;--sx:22%}
+.wdr.sleepy .eye{display:none}.wdr.sleepy .closed{display:inline}
+.wd-z{position:absolute;left:6%;top:24%;font:800 .8rem/1 'Plus Jakarta Sans',system-ui,sans-serif;color:#9fd36a;pointer-events:none;user-select:none}
+.wd-z i{position:absolute;font-style:normal;opacity:0;animation:wdz 3.6s ease-in-out infinite}.wd-z i:nth-child(2){animation-delay:1.2s;font-size:.95rem}.wd-z i:nth-child(3){animation-delay:2.4s;font-size:1.1rem}
+@keyframes wdz{0%{opacity:0;transform:translate(0,0)}30%{opacity:.9}100%{opacity:0;transform:translate(10px,-22px)}}
+.wd-sleep.awake .wd-z{display:none}.wd-sleep.awake .wd-say{opacity:1;transform:translate(-30%,0) scale(1)}.wd-sleep .wd-say{transform:translate(-30%,6px) scale(.85);transform-origin:30% 100%}.wd-sleep .wd-say:after,.wd-sleep .wd-say:before{left:30%}
+@media (max-width:600px){.wd-perch{width:80px;right:auto;left:calc(100% + 4px);bottom:-6px}.wd-perch .wd-say{transform:translate(-20%,6px) scale(.85);transform-origin:20% 100%}.wd-perch.talk .wd-say{transform:translate(-20%,0) scale(1)}.wd-perch .wd-say:after,.wd-perch .wd-say:before{left:20%}.wd-ig{width:92px}}
+@media (prefers-reduced-motion:reduce){.wd-hero{animation:none;opacity:1}.wd-z i{animation:none}}
+
 #kontakti .wrap{position:relative}
 .wd-visit{position:absolute;right:0;top:-1.6rem;width:220px;aspect-ratio:200/140;z-index:3;pointer-events:none;--sx:14%;opacity:0;transform:translateX(40px);transition:opacity .6s,transform .9s cubic-bezier(.2,.8,.2,1)}
 .wd-visit.in{opacity:1;transform:none}
@@ -1201,6 +1220,40 @@ function talk(box,svg,lines){
  dv.svg.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();set(more[mi++%more.length]);box.classList.remove('hop');void box.offsetWidth;box.classList.add('hop');clearTimeout(tm);tm=setTimeout(function(){set(base)},2600)});
  if('IntersectionObserver' in W&&!RM)new IntersectionObserver(function(es){if(es[0].isIntersecting)box.classList.add('in')},{threshold:.4}).observe(box);else box.classList.add('in');
 })();
+
+/* 6. Small, quiet appearances in the other sections */
+function hangPose(u,t){var L1=92,R0=11,L2=Math.PI/2*R0,L3=72,T=L1+L2+L3,CX=172-R0,TOP=55,s=u*T,br=Math.sin(t*.0025)*1.4;
+ if(s<L1)return[CX-L1+s,TOP+br*(1-s/L1)+Math.sin(s*.12-t*.003)*.8];
+ if(s<L1+L2){var a=-Math.PI/2+(s-L1)/R0;return[CX+R0*Math.cos(a),TOP+R0+R0*Math.sin(a)]}
+ var d=s-L1-L2,k=d/L3;return[CX+R0+Math.sin(d*.09-t*.004)*4*k*k,TOP+R0+d]}
+// hero: peeks out from behind the plate
+(function(){var hv=D.querySelector('.hero .hv'),pl=hv&&hv.querySelector('.plate');if(!pl)return;
+ var box=D.createElement('div');box.className='wd-hero';hv.insertBefore(box,pl);
+ Dragon(box,{flip:true,legs:[.2,.55],pose:function(u,t){var a=u*2.1;return[64+u*96+Math.sin(a+t*.002)*6,40+u*90+Math.sin(u*6-t*.003)*5*u]}});})();
+// signature rolls: perched on the arrows, watching the cards
+(function(){var nav=D.querySelector('#te-preferuarat .railnav');if(!nav)return;
+ var box=D.createElement('div');box.className='wd-perch';nav.appendChild(box);
+ var d=Dragon(box,{legs:[.16,.52],pose:function(u,t){return[64+u*120,78+4*Math.sin(u*5-t*.003)*(.3+.7*u)]}});
+ talk(box,d.svg,[['Këto janë të preferuarat e mia!','These are my favourites!'],['Shiko djathtas, ka edhe më!','Swipe right, there’s more!'],['Dragon Roll? Natyrisht!','Dragon Roll? Of course!']]);})();
+// story: a faint ink dragon swimming behind the text
+(function(){var st=D.querySelector('#historia');if(!st)return;
+ var box=D.createElement('div');box.className='wd-ink';st.insertBefore(box,st.firstChild);
+ Dragon(box,{legs:[.24,.62],pose:function(u,t){return[64+u*114,74+12*Math.sin(u*6-t*.0012)*(.25+.75*u)]}});})();
+// gallery: hanging on the "Visit us on IG" tile
+(function(){var tile=D.querySelector('#galeria .gi.txt');if(!tile)return;var grid=tile.parentNode;
+ var box=D.createElement('div');box.className='wd-hang wd-ig';grid.appendChild(box);
+ var d=Dragon(box,{vb:[200,150],legs:[.1,.62],pose:hangPose});
+ talk(box,d.svg,[['Na ndiq në Instagram!','Follow us on Instagram!'],['Unë dal në shumë foto!','I’m in lots of photos!']]);
+ function place(){var s=box.offsetWidth/200;box.style.left=(tile.offsetLeft+tile.offsetWidth-172*s)+'px';box.style.top=(tile.offsetTop-62*s)+'px'}
+ place();addEventListener('resize',place);addEventListener('load',place);
+ if('IntersectionObserver' in W&&!RM){var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){io.disconnect();setTimeout(function(){box.classList.add('in')},500)}},{threshold:.5});io.observe(box)}else box.classList.add('in');})();
+// footer: asleep next to the logo; a tap wakes him for a goodbye
+(function(){var lg=D.querySelector('.ft .logo');if(!lg)return;
+ var box=D.createElement('div');box.className='wd-sleep';lg.parentNode.insertBefore(box,lg.nextSibling);
+ var d=Dragon(box,{legs:[.2,.6],pose:function(u,t){return[64+u*114,80+3*Math.sin(u*5-t*.0011)*(.3+.7*u)+Math.sin(t*.0012)*1.2]}});
+ d.svg.classList.add('sleepy');var z=D.createElement('span');z.className='wd-z';z.innerHTML='<i>z</i><i>z</i><i>Z</i>';box.appendChild(z);
+ var say=D.createElement('div');say.className='wd-say';box.appendChild(say);var tm=0;
+ d.svg.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();d.svg.classList.remove('sleepy');box.classList.add('awake');say.innerHTML=bi('Mirupafshim! Eja prapë!','Bye! Come back soon!');clearTimeout(tm);tm=setTimeout(function(){d.svg.classList.add('sleepy');box.classList.remove('awake')},2600)});})();
 
 /* ---- transitions ---- */
 function wave(u,t){return[64+u*114,74+11*Math.sin(u*6.6-t*.007)*(.25+.75*u)]}
