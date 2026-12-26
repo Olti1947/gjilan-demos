@@ -47,6 +47,11 @@ h2 .count{color:var(--muted);font-weight:500;font-size:.92rem}
 .msgrow{display:grid;gap:8px}
 .msgrow .btns{justify-content:flex-end}
 
+/* demo */
+.demo{display:flex;align-items:center;gap:10px;background:#2a2410;border:1px solid rgba(234,179,8,.35);color:#f5d565;border-radius:14px;padding:10px 12px;font-size:.86rem;margin-bottom:10px}
+.demo div{flex:1}
+.demo .btn{padding:8px 12px;font-size:.84rem;flex:none}
+
 /* tabs */
 .tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px}
 .tab{border:0;border-radius:10px;padding:10px;background:none;font-weight:700;cursor:pointer;color:var(--muted)}
@@ -135,6 +140,7 @@ legend{font-size:.8rem;color:var(--muted);margin-bottom:6px;padding:0}
     <input id="pin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="12" placeholder="PIN" aria-label="PIN" required>
     <button class="btn save" type="submit" id="loginBtn">Hyr</button>
     <div class="err" id="loginErr"></div>
+    <p class="muted" id="demoHint" hidden>Mënyra demo · PIN: <b>1234</b></p>
   </form>
 </section>
 
@@ -146,6 +152,7 @@ legend{font-size:.8rem;color:var(--muted);margin-bottom:6px;padding:0}
     <button id="logout" type="button">Dil</button>
   </div></header>
   <main class="wrap">
+    <div class="demo" id="demoBar" hidden><div><b>Mënyra demo.</b> Ndryshimet ruhen vetëm në këtë shfletues dhe shfaqen në faqe në të njëjtin shfletues.</div><button type="button" class="btn" id="demoReset">Rivendos</button></div>
     <section class="status" id="status" aria-live="polite">
       <div class="st-top">
         <span class="st-dot" aria-hidden="true"></span>
@@ -191,6 +198,113 @@ legend{font-size:.8rem;color:var(--muted);margin-bottom:6px;padding:0}
 // URL of the Google Apps Script web app (Deploy > Web app). Paste it here after deploying Code.gs.
 var SCRIPT_URL = '';
 
+// ---------- DEMO MODE (no SCRIPT_URL yet) ----------
+// Everything is kept in this browser (localStorage) and the website shows it in the same browser,
+// so the panel can be tried and shown before the Google script is connected.
+var DEMO = SCRIPT_URL.indexOf('http') !== 0, DEMO_PIN = '1234', DK = 'wasabi-demo-v1';
+var demoStore = null;
+function money2(n) { if (n === null || n === undefined || n === '') return ''; var x = parseFloat(String(n).replace(',', '.')); return isNaN(x) ? '' : x.toFixed(2).replace(/\.00$/, '').replace('.', ','); }
+function demoSave() { try { localStorage.setItem(DK, JSON.stringify(demoStore)); } catch (e) { throw new Error('Hapësira e shfletuesit u mbush. Provoni një foto më të vogël.'); } }
+function demoLoad() {
+  if (demoStore) return Promise.resolve(demoStore);
+  try { demoStore = JSON.parse(localStorage.getItem(DK) || 'null'); } catch (e) { demoStore = null; }
+  if (demoStore && demoStore.menu) return Promise.resolve(demoStore);
+  // first visit: start from the menu that is built into the website
+  return fetch('../index.html', { cache: 'no-store' }).then(function (r) { return r.text(); }).then(function (html) {
+    var doc = new DOMParser().parseFromString(html, 'text/html');
+    var D = JSON.parse(doc.getElementById('menu-data').textContent);
+    var cat = {}, name = {};
+    D.cats.forEach(function (c) { cat[c.id] = c.sq; });
+    D.items.forEach(function (i) { name[i.id] = i.name; });
+    demoStore = {
+      cats: D.cats.map(function (c) { return { sq: c.sq, en: c.en, img: c.img || '', tile: c.tile || 0 }; }),
+      menu: D.items.map(function (i) {
+        return { cat: cat[i.cat], name: i.name, pcs: i.pcs ? String(i.pcs) : '', sq: i.sq || '', en: i.en || '', price: money2(i.price), old: money2(i.old),
+          tags: (i.tags || []).filter(function (t) { return D.tags[t]; }).map(function (t) { return D.tags[t][0]; }).join(', '),
+          al: (i.al || []).filter(function (a) { return D.al[a]; }).map(function (a) { return D.al[a][0]; }).join(', '),
+          photo: i.img || '', feat: i.feat ? 'Po' : 'Jo', show: 'Po' };
+      }),
+      offers: (D.offers || []).map(function (o) {
+        return { type: o.big ? 'Oferta e javës' : 'Ofertë', sq: o.sq || '', en: o.en || '', dish: name[o.item] || '', dsq: o.dsq || '', den: o.den || '', photo: o.img || '', show: 'Po' };
+      }),
+      free: D.free != null ? String(D.free) : '20', wa: D.wa || '', open: true, msg: ''
+    };
+    demoSave();
+    return demoStore;
+  });
+}
+function demoBig(t) { return /jav|madh|big|week|rekomand/i.test(norm(t)); }
+function demoList() {
+  var st = demoStore;
+  return { ok: true, open: st.open !== false, msg: st.msg || '', cats: st.cats.map(function (c) { return c.sq; }),
+    items: st.menu.map(function (r, i) { return Object.assign({ row: i + 2 }, r); }),
+    offers: st.offers.map(function (r, i) { return Object.assign({ row: i + 2, big: demoBig(r.type) }, r); }) };
+}
+function demoApi(action, q) {
+  if (String(q.pin || pin) !== DEMO_PIN) return new Promise(function (res) { setTimeout(function () { res({ ok: false, error: 'PIN-i është i gabuar.', badPin: true }); }, 400); });
+  return demoLoad().then(function (st) {
+    return new Promise(function (res) { setTimeout(res, 250); }).then(function () {
+      function at(list, row, key, orig) { var x = list[row - 2]; if (!x || String(x[key]).trim() !== String(orig || '').trim()) throw new Error('Të dhënat kanë ndryshuar. Rifreskoni faqen.'); return x; }
+      switch (action) {
+        case 'login': return { ok: true };
+        case 'list': return demoList();
+        case 'setStatus': st.open = !!q.open; st.msg = String(q.msg || '').slice(0, 200); break;
+        case 'setShow': at(st.menu, q.row, 'name', q.orig).show = q.show === 'Jo' ? 'Jo' : 'Po'; break;
+        case 'saveItem': {
+          var it = q.item, v = { cat: it.cat, name: String(it.name).trim(), pcs: String(it.pcs || '').replace(/\D/g, ''), sq: it.sq || '', en: it.en || '',
+            price: money2(it.price), old: money2(it.old), tags: it.tags || '', al: it.al || '', photo: it.photo || '', feat: it.feat === 'Po' ? 'Po' : 'Jo', show: it.show === 'Jo' ? 'Jo' : 'Po' };
+          if (!v.name) throw new Error('Emri nuk mund të jetë bosh.');
+          if (!v.price) throw new Error('Shkruani çmimin.');
+          if (q.row) { at(st.menu, q.row, 'name', q.orig); st.menu[q.row - 2] = v; }
+          else { var idx = -1; st.menu.forEach(function (r, i) { if (norm(r.cat) === norm(v.cat)) idx = i; }); st.menu.splice(idx < 0 ? st.menu.length : idx + 1, 0, v); }
+          break;
+        }
+        case 'deleteItem': at(st.menu, q.row, 'name', q.orig); st.menu.splice(q.row - 2, 1); break;
+        case 'saveOffer': {
+          var o = q.item, ov = { type: o.big ? 'Oferta e javës' : 'Ofertë', sq: o.sq || '', en: o.en || '', dish: String(o.dish || '').trim(), dsq: o.dsq || '', den: o.den || '', photo: o.photo || '', show: o.show === 'Jo' ? 'Jo' : 'Po' };
+          if (!ov.dish) throw new Error('Zgjidhni pjatën e ofertës.');
+          var i = q.row ? q.row - 2 : st.offers.length;
+          if (q.row) at(st.offers, q.row, 'dish', q.orig);
+          if (o.big) st.offers.forEach(function (x, j) { if (j !== i && demoBig(x.type)) x.type = 'Ofertë'; });
+          st.offers[i] = ov;
+          if (o.price !== undefined) st.menu.forEach(function (r) { if (norm(r.name) === norm(ov.dish)) { if (money2(o.price)) r.price = money2(o.price); r.old = money2(o.old); } });
+          break;
+        }
+        case 'deleteOffer': at(st.offers, q.row, 'dish', q.orig); st.offers.splice(q.row - 2, 1); break;
+        case 'moveOffer': {
+          at(st.offers, q.row, 'dish', q.orig);
+          var a = q.row - 2, step = q.dir < 0 ? -1 : 1, b = a + step;
+          while (b >= 0 && b < st.offers.length && demoBig(st.offers[b].type)) b += step;
+          if (b >= 0 && b < st.offers.length) { var t = st.offers[a]; st.offers[a] = st.offers[b]; st.offers[b] = t; }
+          break;
+        }
+        case 'upload': {
+          // keep photos small so they fit in the browser's storage
+          return new Promise(function (res, rej) {
+            var img = new Image();
+            img.onload = function () {
+              var k = Math.min(1, 700 / Math.max(img.width, img.height)), c = document.createElement('canvas');
+              c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+              var x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(img, 0, 0, c.width, c.height);
+              res({ ok: true, url: c.toDataURL('image/jpeg', 0.8) });
+            };
+            img.onerror = function () { rej(new Error('Kjo foto nuk mund të lexohet.')); };
+            img.src = 'data:image/jpeg;base64,' + q.data;
+          });
+        }
+        default: throw new Error('Veprim i panjohur.');
+      }
+      demoSave();
+      return demoList();
+    });
+  }).catch(function (err) { return { ok: false, error: err.message }; });
+}
+function demoReset() {
+  if (!confirm('Të fshihen të gjitha ndryshimet e demos? Menyja kthehet siç është në faqe.')) return;
+  try { localStorage.removeItem(DK); } catch (e) {}
+  demoStore = null; location.reload();
+}
+
 // Labels the website understands (same as the site's menu data)
 var TAGS = ['Pikante', 'Vegjetariane', 'E skuqur', 'Peshk i gjallë'];
 var ALLERGENS = ['Peshk', 'Krustace', 'Molusqe', 'Soje', 'Qumësht', 'Gluten', 'Vezë', 'Susam'];
@@ -208,7 +322,7 @@ function toast(msg, bad) { var t = $('#toast'); t.textContent = msg; t.className
 function imgUrl(u) {
   u = String(u || '').trim(); var m = u.match(/\/d\/([\w-]{20,})/) || u.match(/[?&]id=([\w-]{20,})/);
   if (m) return 'https://lh3.googleusercontent.com/d/' + m[1] + '=w300';
-  if (/^https?:\/\//.test(u)) return u;
+  if (/^https?:\/\//.test(u) || /^data:image\//.test(u)) return u;
   if (/^[\w\/.-]+\.(jpe?g|png|webp)$/i.test(u)) return '../' + u.replace(/^\/+/, '');
   return '';
 }
@@ -218,7 +332,11 @@ function list(v) { return String(v || '').split(/[,;\n]+/).map(function (x) { re
 function has(arr, label) { var n = norm(label); return arr.some(function (x) { return norm(x) === n || (norm(x).length > 3 && n.indexOf(norm(x)) === 0); }); }
 
 function api(action, extra) {
-  if (SCRIPT_URL.indexOf('http') !== 0) return Promise.reject(new Error('Paneli nuk është lidhur ende me tabelën.'));
+  if (DEMO) return demoApi(action, extra || {}).then(function (j) {
+    if (!j.ok) { if (j.badPin) logout(true); throw new Error(j.error || 'Diçka shkoi keq.'); }
+    if (j.items) { data.items = j.items; data.offers = j.offers || []; data.cats = j.cats || []; data.open = j.open !== false; data.msg = j.msg || ''; }
+    return j;
+  });
   var body = Object.assign({ action: action, pin: pin }, extra || {});
   return fetch(SCRIPT_URL, { method: 'POST', body: JSON.stringify(body) })
     .then(function (r) { if (!r.ok) throw new Error('Gabim lidhjeje (' + r.status + ').'); return r.json(); })
@@ -576,6 +694,11 @@ $('#addOffer').addEventListener('click', function () {
   var el = offerCard({ big: false, show: 'Po' }, true); $('#offers').prepend(el); el.querySelector('[name=sq]').focus();
 });
 
+if (DEMO) {
+  $('#demoHint').hidden = false; $('#demoBar').hidden = false;
+  $('#demoReset').addEventListener('click', demoReset);
+  if (pin && pin !== DEMO_PIN) logout(false);
+}
 if (pin) showApp();
 </script>
 </body>

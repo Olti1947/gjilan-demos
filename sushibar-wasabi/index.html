@@ -873,6 +873,19 @@ render();sync();
   Object.keys(cart).forEach(function(k){if(!BY[k])delete cart[k]});save();
   if(cat!=='all'&&!DATA.cats.some(function(c){return c.id===cat}))cat='all';
   RVC='rv in';buildStatic();buildTabs();render();sync()};
+ // Demo of the admin panel: changes made there are kept in this browser only and win over the sheet
+ var DK='wasabi-demo-v1';
+ function demo(){var st;try{st=JSON.parse(localStorage.getItem(DK)||'null')}catch(e){}if(!st||!st.menu)return null;
+  function rows(list,h,f){return(list||[]).map(function(o){return{h:h,r:f(o)}})}
+  return parse({
+   menu:rows(st.menu,['kategoria','emri','cope','pershkrimi (shqip)','description (english)','cmimi (€)','cmimi i vjeter (€)','etiketat','alergjenet','foto (linku)','te "me te porositurat"','shfaqet ne faqe'],
+    function(o){return[o.cat,o.name,o.pcs,o.sq,o.en,o.price,o.old,o.tags,o.al,o.photo,o.feat,o.show]}),
+   offers:rows(st.offers,['lloji','etiketa (shqip)','label (english)','pjata','pershkrimi (shqip)','description (english)','foto (linku)','shfaqet ne faqe'],
+    function(o){return[o.type,o.sq,o.en,o.dish,o.dsq,o.den,o.photo,o.show]}),
+   cats:rows(st.cats,['kategoria (shqip)','category (english)','foto (linku)','pllaka ne faqen kryesore'],function(o){return[o.sq,o.en,o.img,String(o.tile||'')]}),
+   set:[{r:['dergese falas mbi (€)',st.free||'']},{r:['numri i whatsapp-it per porosi',st.wa||'']},{r:['porosite online',st.open===false?'Mbyllur':'Hapur']},{r:['mesazhi kur jemi mbyllur',st.msg||'']}]})}
+ W.addEventListener('storage',function(e){if(e.key===DK){var d=demo();if(d)W.__wasabiApply(d);else location.reload()}});
+ var dm=demo();if(dm){W.__wasabiApply(dm);return}
  try{var c=JSON.parse(localStorage.getItem(CK)||'null');if(c)W.__wasabiApply(c)}catch(e){}
  Promise.all([tab('Menyja'),tab('Ofertat'),tab('Kategoritë'),tab('Cilësimet')]).then(function(a){
   var d=parse({menu:a[0],offers:a[1],cats:a[2],set:a[3]});if(!d)return;
