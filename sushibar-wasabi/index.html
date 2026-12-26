@@ -1169,8 +1169,10 @@ function talk(box,svg,lines){
  var tk=talk(box,dm.svg,[['Mmm, kjo më pëlqen!','Mmm, I like this one!'],['Merre, s’do pendohesh!','Get it, you won’t regret it!'],['Duket shumë e freskët!','Looks super fresh!']]);
  var cheers=[['Yaaay! Zgjedhje e mirë!','Yaaay! Great choice!'],['Bravo! Shija e garantuar!','Nice! Flavour guaranteed!'],['Edhe një? Unë s’them jo!','Another one? I won’t say no!']],ci=0;
  function place(){if(lb.hidden)return;var r=card.getBoundingClientRect(),sc=box.offsetWidth/200,rad=parseFloat(getComputedStyle(card).borderTopLeftRadius)||18;R=Math.max(8,rad/sc);box.style.left=(r.left-(200-EX)*sc)+'px';box.style.top=(r.top-EDGE*sc)+'px';dm.draw(performance.now())}
- var was=false;
- new MutationObserver(function(){var open=!lb.hidden;if(open&&!was){box.classList.remove('in','talk');requestAnimationFrame(function(){place();setTimeout(function(){box.classList.add('in')},180)})}was=open}).observe(lb,{attributes:true,attributeFilter:['hidden','class']});
+ var was=false,lk='';
+ // while the window is open, keep him on its corner every frame (it moves while it opens, when the photo loads and when the scrollbar goes away)
+ function follow(){if(lb.hidden){lk='';return}var r=card.getBoundingClientRect(),k=r.left+','+r.top+','+r.width;if(k!==lk){lk=k;place()}requestAnimationFrame(follow)}
+ new MutationObserver(function(){var open=!lb.hidden;if(open&&!was){box.classList.remove('in','talk');lk='';requestAnimationFrame(follow);setTimeout(function(){box.classList.add('in')},180)}was=open}).observe(lb,{attributes:true,attributeFilter:['hidden','class']});
  addEventListener('resize',place);
  // the window changes size when the big photo finishes loading, so follow its corner
  if(W.ResizeObserver)new ResizeObserver(place).observe(card);var im=card.querySelector('img');if(im)im.addEventListener('load',place);
