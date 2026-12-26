@@ -208,9 +208,9 @@ section{padding:clamp(4.5rem,9vw,7.5rem) 0}
 .price s{color:var(--mute);font-weight:500;font-size:.85em;margin-right:.35rem}
 .disc{position:absolute;left:.7rem;top:.7rem;background:var(--gold);color:var(--ink);font-weight:800;font-size:.8rem;padding:.3rem .55rem;border-radius:8px;transform:rotate(-4deg)}
 .add{display:inline-flex;align-items:center;gap:.4rem;height:44px;padding:0 1.1rem 0 .9rem;border-radius:99px;border:0;background:var(--red);color:#fff;font:inherit;font-size:.92rem;font-weight:700;cursor:pointer;transition:background .25s,color .25s,transform .25s var(--e);flex:none;white-space:nowrap;box-shadow:0 6px 16px -8px rgba(217,27,36,.7)}
-.add::before{content:"+";font-size:1.25rem;line-height:1;font-weight:600}
+.add::before{content:"";flex:none;width:12px;height:12px;background:linear-gradient(currentColor,currentColor) center/100% 2.2px no-repeat,linear-gradient(currentColor,currentColor) center/2.2px 100% no-repeat;border-radius:1px}
 .add:hover{background:var(--red2)}.add:active{transform:scale(.94)}
-.add.ok,.oc .add.ok{background:var(--green);color:#fff;box-shadow:none}.add.ok::before{content:"✓";font-size:1rem}
+.add.ok,.oc .add.ok{background:var(--green);color:#fff;box-shadow:none}.add.ok::before{content:"✓";font-size:1rem;line-height:1;width:auto;height:auto;background:none}
 .oc:not(.big) .add{background:#fff;color:var(--ink);box-shadow:0 0 0 1px rgba(255,255,255,.6)}
 .oc:not(.big) .add::before{color:var(--red)}
 .oc:not(.big) .add:hover{background:var(--gold);color:var(--ink)}
