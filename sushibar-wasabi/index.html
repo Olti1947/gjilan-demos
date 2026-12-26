@@ -554,6 +554,15 @@ html.wd-seen #wd-load{display:none}
 .talk .wdr{animation:wdhop .5s cubic-bezier(.3,1.6,.5,1)}
 @keyframes wdhop{40%{transform:translateY(-6px) rotate(-2deg)}}
 .wd-hang{--sx:16%}.wd-fly{--sx:84%}.wd-peek{--sx:14%}
+#kontakti .wrap{position:relative}
+.wd-visit{position:absolute;right:0;top:-1.6rem;width:220px;aspect-ratio:200/140;z-index:3;pointer-events:none;--sx:14%;opacity:0;transform:translateX(40px);transition:opacity .6s,transform .9s cubic-bezier(.2,.8,.2,1)}
+.wd-visit.in{opacity:1;transform:none}
+.wd-visit .wd-say{opacity:1;transform:translate(-86%,0);transform-origin:86% 100%;bottom:74%}
+.wd-visit .wd-say:after,.wd-visit .wd-say:before{left:86%}
+.wd-visit.hop .wdr{animation:wdhop .5s cubic-bezier(.3,1.6,.5,1)}
+.wd-visit.hop .wd-say{animation:wdpop .35s cubic-bezier(.3,1.6,.5,1)}
+@keyframes wdpop{0%{transform:translate(-86%,4px) scale(.85)}100%{transform:translate(-86%,0) scale(1)}}
+@media (max-width:700px){.wd-visit{width:150px;top:-4.6rem}}
 .wd-modal{position:fixed;width:150px;z-index:301;filter:drop-shadow(0 3px 4px rgba(0,0,0,.25))}
 .lb{padding:max(56px,7vh) 24px max(24px,4vh)}.lbx{width:min(100%,560px)}.lbi img{max-height:min(60vh,560px)}.wd-modal{--sx:70%}
 .wd-hang.wd-modal .wd-say{bottom:auto;top:56%;transform:translate(-22%,-6px) scale(.85);transform-origin:22% 0}.wd-hang.wd-modal.talk .wd-say{transform:translate(-22%,0) scale(1)}
@@ -1179,6 +1188,18 @@ function talk(box,svg,lines){
  lb.addEventListener('click',function(e){if(!e.target.closest('.qty .p,.add'))return;
   setTimeout(function(){tk.say(cheers[ci++%cheers.length]);box.classList.remove('cheer');void box.offsetWidth;box.classList.add('cheer');
    if(RM)return;for(var i=0;i<10;i++){var c=D.createElement('i');c.className='wd-cf';c.style.setProperty('--a',(i*36+Math.random()*20)+'deg');c.style.setProperty('--d',(38+Math.random()*30)+'px');c.style.background=['#D91B24','#F4CC55','#6FB52C','#fff'][i%4];box.appendChild(c);setTimeout(function(c){return function(){c.remove()}}(c),900)}},60)});
+})();
+
+/* 5. "Come visit us" by the contact section */
+(function(){
+ var wrap=D.querySelector('#kontakti .wrap');if(!wrap)return;
+ var box=D.createElement('div');box.className='wd-visit';wrap.insertBefore(box,wrap.firstChild);
+ var dv=Dragon(box,{legs:[.18,.56],pose:function(u,t){return[64+u*124,72+7*Math.sin(u*5.5-t*.003)*(.3+.7*u)+Math.sin(t*.0018)*2]}});
+ var say=D.createElement('div');say.className='wd-say';box.appendChild(say);
+ var base=['Hajde na vizito!','Come visit us!'],more=[['Të presim në Gjilan!','We’re waiting for you in Gjilan!'],['Sushi i freskët të pret!','Fresh sushi is waiting!'],['Merre shoqërinë e eja!','Bring your friends along!']],mi=0,tm=0;
+ function set(l){say.innerHTML=bi(l[0],l[1])}set(base);
+ dv.svg.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();set(more[mi++%more.length]);box.classList.remove('hop');void box.offsetWidth;box.classList.add('hop');clearTimeout(tm);tm=setTimeout(function(){set(base)},2600)});
+ if('IntersectionObserver' in W&&!RM)new IntersectionObserver(function(es){if(es[0].isIntersecting)box.classList.add('in')},{threshold:.4}).observe(box);else box.classList.add('in');
 })();
 
 /* ---- transitions ---- */
