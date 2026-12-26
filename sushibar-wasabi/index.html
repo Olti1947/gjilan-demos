@@ -599,7 +599,7 @@ html.wd-seen #wd-load{display:none}
 @media (max-width:600px){.wd-say{font-size:.8rem;padding:.45rem .65rem}}
 .cats .tiles{position:relative}
 .cats .hd2{flex-direction:column;align-items:flex-start;gap:.6rem}.cats .hd2>.sub{margin:0;max-width:none}
-.wd-hang{position:absolute;width:190px;aspect-ratio:200/150;z-index:6;pointer-events:none;filter:drop-shadow(0 4px 6px rgba(0,0,0,.25));opacity:0;transform:translateY(-18px);transition:opacity .5s,transform .7s cubic-bezier(.3,1.6,.5,1)}
+.wd-hang{position:absolute;width:190px;aspect-ratio:200/150;z-index:6;pointer-events:none;filter:drop-shadow(0 4px 6px rgba(0,0,0,.25));opacity:0;transform:translateY(-18px);transition:opacity .3s,transform .45s cubic-bezier(.3,1.6,.5,1)}
 .wd-hang.in{opacity:1;transform:none}
 #ofertat{position:relative;overflow-x:clip}
 .wd-fly{position:absolute;left:0;top:4px;width:240px;aspect-ratio:200/140;z-index:4;pointer-events:none;will-change:transform;filter:drop-shadow(0 6px 10px rgba(0,0,0,.35))}
@@ -1131,7 +1131,7 @@ function Dragon(host,o){
 }
 function confetti(box){if(RM)return;for(var i=0;i<10;i++){var c=D.createElement('i');c.className='wd-cf';c.style.setProperty('--a',(i*36+Math.random()*20)+'deg');c.style.setProperty('--d',(38+Math.random()*30)+'px');c.style.background=['#D91B24','#F4CC55','#6FB52C','#fff'][i%4];box.appendChild(c);setTimeout(function(c){return function(){c.remove()}}(c),900)}}
 function bi(a,b){return '<span class="l-sq">'+a+'</span><span class="l-en" lang="en">'+b+'</span>'}
-function talk(box,svg,lines){
+function talk(box,svg,lines,gd){
  var say=D.createElement('div');say.className='wd-say';say.setAttribute('role','status');box.appendChild(say);
  var i=Math.floor(Math.random()*lines.length),tm=0;
  function show(ms){var l=lines[i++%lines.length];say.innerHTML=bi(l[0],l[1]);box.classList.remove('talk');void box.offsetWidth;box.classList.add('talk');clearTimeout(tm);tm=setTimeout(hide,ms||2800)}
@@ -1140,7 +1140,7 @@ function talk(box,svg,lines){
  svg.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse'&&!box.classList.contains('talk'))show()});
  svg.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();if(e.pointerType==='mouse'&&box.classList.contains('talk'))return;show()});
  // first time he comes into view he says one line by himself, for 2 seconds
- if('IntersectionObserver' in W){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;io.disconnect();setTimeout(function(){if(!box.classList.contains('talk'))show(2000)},900)})},{threshold:.6});io.observe(box)}
+ if('IntersectionObserver' in W){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;io.disconnect();setTimeout(function(){if(!box.classList.contains('talk'))show(2000)},gd||400)})},{threshold:.35});io.observe(box)}
  return {say:sayLine};
 }
 
@@ -1154,7 +1154,7 @@ function talk(box,svg,lines){
   if(s<L1)return[CX-L1+s,TOP+br*(1-s/L1)+Math.sin(s*.12-t*.003)*.8];
   if(s<L1+L2){var a=-Math.PI/2+(s-L1)/R0;return[CX+R0*Math.cos(a),TOP+R0+R0*Math.sin(a)]}
   var d=s-L1-L2,k=d/L3;return[CX+R0+Math.sin(d*.09-t*.004)*4*k*k,TOP+R0+d]}});
- talk(box,dh.svg,[['Hajde na vizito!','Come visit us!'],['Këto duken shumë të shijshme…','These look delicious…'],['Unë do e merrja Uramakin!','I’d go for the Uramaki!'],['Ke uri? Edhe unë!','Hungry? Me too!']]);
+ talk(box,dh.svg,[['Hajde na vizito!','Come visit us!'],['Këto duken shumë të shijshme…','These look delicious…'],['Unë do e merrja Uramakin!','I’d go for the Uramaki!'],['Ke uri? Edhe unë!','Hungry? Me too!']],300);
  function place(){
   var ts=[].slice.call(tiles.querySelectorAll('.tile'));if(!ts.length)return;
   var top=ts[0].offsetTop,row=ts.filter(function(t){return Math.abs(t.offsetTop-top)<4}),tg=row[row.length-1];
@@ -1164,7 +1164,7 @@ function talk(box,svg,lines){
  place();addEventListener('resize',place);addEventListener('load',place);
  // the sheet loader rebuilds the tiles; put him back when that happens
  if(W.MutationObserver)new MutationObserver(function(){if(box.parentNode!==tiles){tiles.appendChild(box);place()}}).observe(tiles,{childList:true});
- if('IntersectionObserver' in W&&!RM){var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){io.disconnect();setTimeout(function(){box.classList.add('in')},700)}},{threshold:.5});io.observe(box)}else box.classList.add('in');
+ if('IntersectionObserver' in W&&!RM){var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){io.disconnect();setTimeout(function(){box.classList.add('in')},120)}},{threshold:.1});io.observe(box)}else box.classList.add('in');
  W.__wasabiCharmPlace=place;
 })();
 
