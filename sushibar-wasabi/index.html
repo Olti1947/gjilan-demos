@@ -1170,6 +1170,8 @@ function talk(box,svg,lines){
  var was=false;
  new MutationObserver(function(){var open=!lb.hidden;if(open&&!was){box.classList.remove('in','talk');requestAnimationFrame(function(){place();setTimeout(function(){box.classList.add('in')},180)})}was=open}).observe(lb,{attributes:true,attributeFilter:['hidden','class']});
  addEventListener('resize',place);
+ // the window changes size when the big photo finishes loading, so follow its corner
+ if(W.ResizeObserver)new ResizeObserver(place).observe(card);var im=card.querySelector('img');if(im)im.addEventListener('load',place);
  lb.addEventListener('click',function(e){if(!e.target.closest('.qty .p,.add'))return;
   setTimeout(function(){tk.say(cheers[ci++%cheers.length]);box.classList.remove('cheer');void box.offsetWidth;box.classList.add('cheer');
    if(RM)return;for(var i=0;i<10;i++){var c=D.createElement('i');c.className='wd-cf';c.style.setProperty('--a',(i*36+Math.random()*20)+'deg');c.style.setProperty('--d',(38+Math.random()*30)+'px');c.style.background=['#D91B24','#F4CC55','#6FB52C','#fff'][i%4];box.appendChild(c);setTimeout(function(c){return function(){c.remove()}}(c),900)}},60)});
