@@ -1114,6 +1114,8 @@ function talk(box,svg,lines){
   box.style.left=(tg.offsetLeft+tg.offsetWidth-172*s)+'px';box.style.top=(tg.offsetTop-62*s)+'px';
  }
  place();addEventListener('resize',place);addEventListener('load',place);
+ // the sheet loader rebuilds the tiles; put him back when that happens
+ if(W.MutationObserver)new MutationObserver(function(){if(box.parentNode!==tiles){tiles.appendChild(box);place()}}).observe(tiles,{childList:true});
  if('IntersectionObserver' in W&&!RM){var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){io.disconnect();setTimeout(function(){box.classList.add('in')},700)}},{threshold:.5});io.observe(box)}else box.classList.add('in');
  W.__wasabiCharmPlace=place;
 })();
