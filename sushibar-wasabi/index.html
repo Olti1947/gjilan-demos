@@ -514,6 +514,24 @@ body.shop-closed .cacts .send{opacity:.45;pointer-events:none}
 .lbc:focus-visible{outline:2px solid #fff;outline-offset:2px}
 @media(max-width:520px){.lbt{flex-direction:column;align-items:stretch}.lbr{flex-direction:row;justify-content:space-between;align-items:center}}
 @media(prefers-reduced-motion:reduce){.lb,.lbx{transition:none}}
+.wdr.hungry .mouth{display:none}.wdr.hungry .omouth,.wdr.hungry .sweat{display:inline}
+.wd-swoop{position:absolute;left:0;top:0;width:170px;aspect-ratio:200/140;pointer-events:none;z-index:9;will-change:transform}
+.wd-swoop.in-cart{top:2px;width:120px}
+.wd-swoop.in-page{position:fixed;top:22vh;width:min(260px,46vw);z-index:70;filter:drop-shadow(0 8px 14px rgba(0,0,0,.3))}
+.wd-empty{width:150px;aspect-ratio:200/140;margin:-1rem auto .2rem}
+#wd-load,.wd-sent{position:fixed;inset:0;z-index:200;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.4rem;background:#111 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='28' viewBox='0 0 56 28'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.06' stroke-width='1.2'%3E%3Ccircle cx='28' cy='28' r='26'/%3E%3Ccircle cx='28' cy='28' r='19'/%3E%3Ccircle cx='0' cy='14' r='26'/%3E%3Ccircle cx='0' cy='14' r='19'/%3E%3Ccircle cx='56' cy='14' r='26'/%3E%3Ccircle cx='56' cy='14' r='19'/%3E%3C/g%3E%3C/svg%3E");color:#fff;transition:opacity .5s,visibility .5s}
+#wd-load.out{opacity:0;visibility:hidden}
+html.wd-seen #wd-load{display:none}
+.wl-art{width:min(300px,70vw);aspect-ratio:200/140;animation:wlbob 1.6s ease-in-out infinite}
+@keyframes wlbob{50%{transform:translateY(-10px)}}
+#wd-load p,.wd-sent p{margin:0;font:700 1rem 'Plus Jakarta Sans',system-ui,sans-serif;letter-spacing:.01em;opacity:.9}
+#wd-load p:after{content:"";display:inline-block;width:1.2em;text-align:left;animation:wldots 1.2s steps(4) infinite}
+@keyframes wldots{0%{content:""}25%{content:"."}50%{content:".."}75%{content:"..."}}
+.wd-sent{background-color:rgba(17,17,17,.92);opacity:0;visibility:hidden}
+.wd-sent.on{opacity:1;visibility:visible}
+.wd-sent .wl-art{animation:wlfly 2.2s cubic-bezier(.5,0,.6,1) forwards}
+@keyframes wlfly{0%{transform:translateX(-60vw)}35%,60%{transform:translateX(0) translateY(-6px)}100%{transform:translateX(70vw) translateY(-30px)}}
+@media (prefers-reduced-motion:reduce){.wl-art,.wd-sent .wl-art{animation:none}}
 /* dragon charm */
 .wdr{display:block;width:100%;height:100%;overflow:visible}
 .wdr .whisk{transform-origin:-50px -1px;animation:wdw 3s ease-in-out infinite}
@@ -549,8 +567,10 @@ body.shop-closed .cacts .send{opacity:.45;pointer-events:none}
 @media (max-width:600px){.wd-hang{width:112px}.wd-fly{width:150px;top:2px}.wd-peek{width:130px;top:-62px}.wd-peek.in{transform:translateX(40%)}}
 @media (prefers-reduced-motion:reduce){.wdr *{animation:none!important}.wd-peek,.wd-hang{transition:none}}
 </style>
+<script>try{if(sessionStorage.getItem("wd-seen"))document.documentElement.classList.add("wd-seen")}catch(e){}</script>
 </head>
 <body>
+<div id="wd-load" aria-hidden="true"><div class="wl-art"></div><p><span class="l-sq">Po e përgatisim sushin</span><span class="l-en" lang="en">Rolling your sushi</span></p></div>
 <div class="demo"><span class="l-sq">Demo falas nga Olt Bajrami për Sushi Bar Wasabi. Çmimet, ofertat dhe fotot me nënvizim me pika janë shembuj.</span><span class="l-en" lang="en">Free demo by Olt Bajrami for Sushi Bar Wasabi. Prices, offers and photos underlined with dots are examples.</span></div>
 <header class="hdr"><div class="wrap hrow"><a class="logo" href="#top" aria-label="Sushi Bar Wasabi"><picture><source media="(max-width:600px)" srcset="img/logo-m.webp" width="349" height="120"><img class="logoimg" src="img/logo.webp" width="477" height="120" alt="Sushi Bar Wasabi"></picture></a>
 <nav class="hl" aria-label="Kryesore"><a href="#menyja"><span class="l-sq">Menyja</span><span class="l-en" lang="en">Menu</span></a><a href="#ofertat"><span class="l-sq">Ofertat</span><span class="l-en" lang="en">Offers</span></a><a href="#historia"><span class="l-sq">Historia</span><span class="l-en" lang="en">Our story</span></a><a href="#galeria"><span class="l-sq">Galeria</span><span class="l-en" lang="en">Gallery</span></a><a href="#kontakti"><span class="l-sq">Kontakti</span><span class="l-en" lang="en">Contact</span></a></nav>
@@ -1062,6 +1082,7 @@ function Dragon(host,o){
  var on=false,raf=0,t0=performance.now();
  function tick(now){draw(now-t0);if(on)raf=requestAnimationFrame(tick)}
  draw(0);
+ if(o.always&&!RM){on=true;raf=requestAnimationFrame(tick);return {svg:svg,draw:draw,stop:function(){on=false;cancelAnimationFrame(raf)}}}
  if(!RM&&'IntersectionObserver' in W)new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&!on){on=true;raf=requestAnimationFrame(tick)}else if(!e.isIntersecting){on=false;cancelAnimationFrame(raf)}})},{rootMargin:'80px'}).observe(host);
  return {svg:svg,draw:draw};
 }
@@ -1119,6 +1140,44 @@ function talk(box,svg,lines){
  if('IntersectionObserver' in W&&!RM)new IntersectionObserver(function(es){es.forEach(function(e){box.classList.toggle('in',e.isIntersecting)})},{threshold:.6}).observe(hd);
  else box.classList.add('in');
 })();
+/* ---- transitions ---- */
+function wave(u,t){return[64+u*114,74+11*Math.sin(u*6.6-t*.007)*(.25+.75*u)]}
+// a dragon that flies once across a box (left<-right by default) and removes itself
+function swoop(parent,cls,dir,ms){
+ if(RM)return;var box=D.createElement('div');box.className='wd-swoop '+(cls||'');parent.appendChild(box);
+ var d=Dragon(box,{flip:dir>0,always:true,legs:[.24,.62],pose:wave});
+ var pw=parent===D.body?D.documentElement.clientWidth:parent.clientWidth,w=box.offsetWidth,from=dir>0?-w:pw,to=dir>0?pw:-w;
+ var an=box.animate([{transform:'translate3d('+from+'px,14px,0)'},{transform:'translate3d('+(from+to)/2+'px,-10px,0)'},{transform:'translate3d('+to+'px,8px,0)'}],{duration:ms||1100,easing:'cubic-bezier(.45,.05,.55,.95)'});
+ an.onfinish=function(){d.stop();box.remove()};
+}
+// loading screen (first visit in this tab)
+(function(){
+ var ld=D.getElementById('wd-load');if(!ld)return;
+ if(D.documentElement.classList.contains('wd-seen')){ld.remove();return}
+ Dragon(ld.querySelector('.wl-art'),{always:true,legs:[.24,.62],pose:wave});
+ var done=false;function hide(){if(done)return;done=true;try{sessionStorage.setItem('wd-seen','1')}catch(e){}ld.classList.add('out');setTimeout(function(){ld.remove()},600)}
+ function later(){setTimeout(hide,Math.max(0,1100-performance.now()))}
+ if(D.readyState==='complete')later();else addEventListener('load',later);
+ setTimeout(hide,2600);ld.addEventListener('click',hide);
+})();
+// opening the cart: he swoops across the top of the drawer
+(function(){
+ var cw=D.querySelector('.cart');if(!cw||!W.MutationObserver)return;var aside=cw.querySelector('aside'),was=false;
+ new MutationObserver(function(){var on=cw.classList.contains('on');if(on&&!was)setTimeout(function(){swoop(aside,'in-cart',-1,1000)},180);was=on}).observe(cw,{attributes:true,attributeFilter:['class']});
+ // empty cart: a hungry dragon
+ new MutationObserver(function(){var e=aside.querySelector('.cempty');if(e&&!e.querySelector('.wd-empty')){var b=D.createElement('div');b.className='wd-empty';e.insertBefore(b,e.firstChild);var d=Dragon(b,{legs:[.24,.62],pose:function(u,t){return[64+u*114,74+5*Math.sin(u*5.5-t*.003)*(.3+.7*u)]}});d.svg.classList.add('hungry')}}).observe(aside,{childList:true,subtree:true});
+})();
+// picking a category: he flies ahead while the page scrolls to the dishes
+D.addEventListener('click',function(e){if(e.target.closest('.wdr'))return;if(e.target.closest('.tiles [data-go]'))swoop(D.body,'in-page',-1,1200)});
+// sending the order: a short "on its way" screen while WhatsApp opens
+(function(){
+ var op=W.open;W.open=function(u){var r=op.apply(W,arguments);if(typeof u==='string'&&u.indexOf('https://wa.me/')===0)sent();return r};
+ function sent(){var o=D.createElement('div');o.className='wd-sent';o.innerHTML='<div class="wl-art"></div><p>'+bi('Porosia po fluturon drejt WhatsApp-it…','Your order is flying to WhatsApp…')+'</p>';D.body.appendChild(o);
+  var d=Dragon(o.querySelector('.wl-art'),{always:true,flip:true,legs:[.24,.62],pose:wave});
+  requestAnimationFrame(function(){o.classList.add('on')});
+  setTimeout(function(){o.classList.remove('on');setTimeout(function(){d.stop();o.remove()},500)},2200);o.addEventListener('click',function(){o.classList.remove('on')})}
+})();
+
 })();
 </script>
 </body>
