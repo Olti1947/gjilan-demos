@@ -557,6 +557,7 @@ html.wd-seen #wd-load{display:none}
 .railnav{position:relative}
 .wd-turn{position:absolute;inset:0;transition:transform .55s cubic-bezier(.45,.05,.3,1.25)}
 .wd-perch.face-r .wd-turn{transform:scaleX(-1)}
+.wd-perch .wd-cf{left:30%;top:30%}
 .wd-perch.nudge .wdr{animation:wdhop .5s cubic-bezier(.3,1.6,.5,1) .25s}
 .wd-perch{position:absolute;right:-4px;bottom:calc(100% - 6px);width:96px;aspect-ratio:200/140;pointer-events:none;z-index:2;--sx:16%}
 .wd-perch .wd-say{transform:translate(-80%,6px) scale(.85);transform-origin:80% 100%}.wd-perch.talk .wd-say{transform:translate(-80%,0) scale(1)}.wd-perch .wd-say:after,.wd-perch .wd-say:before{left:80%}
@@ -571,7 +572,7 @@ html.wd-seen #wd-load{display:none}
 .wd-z i{position:absolute;font-style:normal;opacity:0;animation:wdz 3.6s ease-in-out infinite}.wd-z i:nth-child(2){animation-delay:1.2s;font-size:.95rem}.wd-z i:nth-child(3){animation-delay:2.4s;font-size:1.1rem}
 @keyframes wdz{0%{opacity:0;transform:translate(0,0)}30%{opacity:.9}100%{opacity:0;transform:translate(10px,-22px)}}
 .wd-sleep.awake .wd-z{display:none}.wd-sleep.awake .wd-say{opacity:1;transform:translate(-30%,0) scale(1)}.wd-sleep .wd-say{transform:translate(-30%,6px) scale(.85);transform-origin:30% 100%}.wd-sleep .wd-say:after,.wd-sleep .wd-say:before{left:30%}
-@media (max-width:600px){.wd-perch{width:80px;right:auto;left:calc(100% + 4px);bottom:-6px}.wd-perch .wd-say{transform:translate(-20%,6px) scale(.85);transform-origin:20% 100%}.wd-perch.talk .wd-say{transform:translate(-20%,0) scale(1)}.wd-perch .wd-say:after,.wd-perch .wd-say:before{left:20%}.wd-ig{width:92px}}
+@media (max-width:600px){.railnav button{position:relative;z-index:3}.wd-perch{width:80px;right:auto;left:calc(100% + 18px);bottom:-6px;z-index:1}.wd-perch .wd-say{transform:translate(-20%,6px) scale(.85);transform-origin:20% 100%}.wd-perch.talk .wd-say{transform:translate(-20%,0) scale(1)}.wd-perch .wd-say:after,.wd-perch .wd-say:before{left:20%}.wd-ig{width:92px}}
 @media (prefers-reduced-motion:reduce){.wd-z i{animation:none}.wd-turn{transition:none}}
 
 #kontakti .wrap{position:relative}
@@ -587,7 +588,7 @@ html.wd-seen #wd-load{display:none}
 .lb{padding:max(56px,7vh) 24px max(24px,4vh)}.lbx{width:min(100%,560px)}.lbi img{max-height:min(60vh,560px)}.wd-modal{--sx:70%}
 .wd-hang.wd-modal .wd-say{bottom:auto;top:56%;transform:translate(-22%,-6px) scale(.85);transform-origin:22% 0}.wd-hang.wd-modal.talk .wd-say{transform:translate(-22%,0) scale(1)}
 .wd-hang.wd-modal .wd-say:after{left:22%;top:auto;bottom:100%;border-top-color:transparent;border-bottom-color:#17300A}.wd-hang.wd-modal .wd-say:before{left:22%;top:auto;bottom:100%;margin-top:0;margin-bottom:-1px;border-top-color:transparent;border-bottom-color:#fff}
-.wd-modal.cheer .wdr{animation:wdcheer .7s cubic-bezier(.3,1.6,.5,1)}
+.wd-perch.cheer .wdr,.wd-modal.cheer .wdr{animation:wdcheer .7s cubic-bezier(.3,1.6,.5,1)}
 @keyframes wdcheer{25%{transform:translateY(-14px) rotate(4deg) scale(1.06)}55%{transform:translateY(-4px) rotate(-3deg)}}
 .wd-cf{position:absolute;left:68%;top:38%;width:7px;height:7px;border-radius:2px;pointer-events:none;animation:wdcf .85s ease-out forwards}
 @keyframes wdcf{0%{transform:rotate(var(--a)) translateY(0) scale(.6);opacity:1}100%{transform:rotate(var(--a)) translateY(calc(-1 * var(--d))) scale(1) rotate(180deg);opacity:0}}
@@ -1127,6 +1128,7 @@ function Dragon(host,o){
  if(!RM&&'IntersectionObserver' in W)new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&!on){on=true;raf=requestAnimationFrame(tick)}else if(!e.isIntersecting){on=false;cancelAnimationFrame(raf)}})},{rootMargin:'80px'}).observe(host);
  return {svg:svg,draw:draw};
 }
+function confetti(box){if(RM)return;for(var i=0;i<10;i++){var c=D.createElement('i');c.className='wd-cf';c.style.setProperty('--a',(i*36+Math.random()*20)+'deg');c.style.setProperty('--d',(38+Math.random()*30)+'px');c.style.background=['#D91B24','#F4CC55','#6FB52C','#fff'][i%4];box.appendChild(c);setTimeout(function(c){return function(){c.remove()}}(c),900)}}
 function bi(a,b){return '<span class="l-sq">'+a+'</span><span class="l-en" lang="en">'+b+'</span>'}
 function talk(box,svg,lines){
  var say=D.createElement('div');say.className='wd-say';say.setAttribute('role','status');box.appendChild(say);
@@ -1207,7 +1209,7 @@ function talk(box,svg,lines){
  if(W.ResizeObserver)new ResizeObserver(place).observe(card);var im=card.querySelector('img');if(im)im.addEventListener('load',place);
  lb.addEventListener('click',function(e){if(!e.target.closest('.qty .p,.add'))return;
   setTimeout(function(){tk.say(cheers[ci++%cheers.length]);box.classList.remove('cheer');void box.offsetWidth;box.classList.add('cheer');
-   if(RM)return;for(var i=0;i<10;i++){var c=D.createElement('i');c.className='wd-cf';c.style.setProperty('--a',(i*36+Math.random()*20)+'deg');c.style.setProperty('--d',(38+Math.random()*30)+'px');c.style.background=['#D91B24','#F4CC55','#6FB52C','#fff'][i%4];box.appendChild(c);setTimeout(function(c){return function(){c.remove()}}(c),900)}},60)});
+   confetti(box)},60)});
 })();
 
 /* 5. "Come visit us" by the contact section */
@@ -1233,7 +1235,11 @@ function hangPose(u,t){var L1=92,R0=11,L2=Math.PI/2*R0,L3=72,T=L1+L2+L3,CX=172-R
  var turn=D.createElement('div');turn.className='wd-turn';box.appendChild(turn);
  nav.addEventListener('click',function(e){var b=e.target.closest('button[data-d]');if(!b)return;box.classList.toggle('face-r',b.dataset.d==='1');box.classList.remove('nudge');void box.offsetWidth;box.classList.add('nudge')});
  var d=Dragon(turn,{legs:[.16,.52],pose:function(u,t){return[64+u*120,78+4*Math.sin(u*5-t*.003)*(.3+.7*u)]}});
- talk(box,d.svg,[['Këto janë të preferuarat e mia!','These are my favourites!'],['Shiko djathtas, ka edhe më!','Swipe right, there’s more!'],['Dragon Roll? Natyrisht!','Dragon Roll? Of course!']]);})();
+ var tk=talk(box,d.svg,[['Këto janë të preferuarat e mia!','These are my favourites!'],['Shiko djathtas, ka edhe më!','Swipe right, there’s more!'],['Dragon Roll? Natyrisht!','Dragon Roll? Of course!']]);
+ // adding a roll from this row makes him cheer
+ var cheers=[['Yaaay! Zgjedhje e mirë!','Yaaay! Great choice!'],['Bravo! Kjo është e preferuara ime!','Nice! That’s my favourite!'],['Mmm, edhe një për mua?','Mmm, one for me too?']],ci=0;
+ var sec=D.getElementById('te-preferuarat');
+ sec.addEventListener('click',function(e){if(!e.target.closest('.rail .add,.rail .qty .p'))return;setTimeout(function(){tk.say(cheers[ci++%cheers.length]);box.classList.remove('cheer');void box.offsetWidth;box.classList.add('cheer');confetti(box)},60)});})();
 // story: a faint ink dragon swimming behind the text
 (function(){var st=D.querySelector('#historia');if(!st)return;
  var box=D.createElement('div');box.className='wd-ink';st.insertBefore(box,st.firstChild);
