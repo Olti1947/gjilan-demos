@@ -1134,11 +1134,13 @@ function bi(a,b){return '<span class="l-sq">'+a+'</span><span class="l-en" lang=
 function talk(box,svg,lines){
  var say=D.createElement('div');say.className='wd-say';say.setAttribute('role','status');box.appendChild(say);
  var i=Math.floor(Math.random()*lines.length),tm=0;
- function show(){var l=lines[i++%lines.length];say.innerHTML=bi(l[0],l[1]);box.classList.remove('talk');void box.offsetWidth;box.classList.add('talk');clearTimeout(tm);tm=setTimeout(hide,2800)}
+ function show(ms){var l=lines[i++%lines.length];say.innerHTML=bi(l[0],l[1]);box.classList.remove('talk');void box.offsetWidth;box.classList.add('talk');clearTimeout(tm);tm=setTimeout(hide,ms||2800)}
  function hide(){box.classList.remove('talk')}
  function sayLine(l){say.innerHTML=bi(l[0],l[1]);box.classList.remove('talk');void box.offsetWidth;box.classList.add('talk');clearTimeout(tm);tm=setTimeout(hide,2800)}
  svg.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse'&&!box.classList.contains('talk'))show()});
  svg.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();if(e.pointerType==='mouse'&&box.classList.contains('talk'))return;show()});
+ // first time he comes into view he says one line by himself, for 2 seconds
+ if('IntersectionObserver' in W){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;io.disconnect();setTimeout(function(){if(!box.classList.contains('talk'))show(2000)},900)})},{threshold:.6});io.observe(box)}
  return {say:sayLine};
 }
 
