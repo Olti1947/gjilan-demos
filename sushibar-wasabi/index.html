@@ -497,6 +497,23 @@ body.shop-closed :not(.cl)>.qty{display:none}
 body.shop-closed .cclosed{display:block}
 body.shop-closed .cacts .send{opacity:.45;pointer-events:none}
 .fp.pc{font-size:.78rem;opacity:.6;margin-top:.4rem}
+.mi .th img,.fc .im img,.oc.big img{cursor:zoom-in}
+.lb{position:fixed;inset:0;z-index:300;background:rgba(0,0,0,.88);display:flex;align-items:center;justify-content:center;padding:max(16px,4vh) 16px;opacity:0;transition:opacity .2s}
+.lb.on{opacity:1}
+.lb[hidden]{display:none}
+.lbx{position:relative;width:min(100%,640px);max-height:100%;display:flex;flex-direction:column;background:#fff;border-radius:18px;overflow:hidden;transform:scale(.96);transition:transform .2s;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.lb.on .lbx{transform:none}
+.lbi{background:#fff;display:flex;align-items:center;justify-content:center;min-height:0;flex:1 1 auto}
+.lbi img{display:block;width:100%;height:auto;max-height:min(70vh,640px);object-fit:contain}
+.lbt{display:flex;gap:1rem;align-items:flex-end;justify-content:space-between;padding:1rem 1.2rem 1.2rem;color:var(--ink,#111)}
+.lbt b{display:block;font-size:1.15rem;line-height:1.25}
+.lbt p{margin:.3rem 0 0;color:#666;font-size:.92rem;line-height:1.4}
+.lbr{display:flex;flex-direction:column;align-items:flex-end;gap:.5rem;flex:none}
+.lbc{position:absolute;top:10px;right:10px;z-index:2;width:40px;height:40px;border-radius:50%;border:0;background:rgba(17,17,17,.75);color:#fff;display:grid;place-items:center;cursor:pointer;padding:0}
+.lbc:hover{background:#111}
+.lbc:focus-visible{outline:2px solid #fff;outline-offset:2px}
+@media(max-width:520px){.lbt{flex-direction:column;align-items:stretch}.lbr{flex-direction:row;justify-content:space-between;align-items:center}}
+@media(prefers-reduced-motion:reduce){.lb,.lbx{transition:none}}
 </style>
 </head>
 <body>
@@ -506,6 +523,7 @@ body.shop-closed .cacts .send{opacity:.45;pointer-events:none}
 <div class="hact"><div class="lang" role="group" aria-label="Gjuha / Language"><button data-l="sq" aria-pressed="true">SQ</button><button data-l="en" aria-pressed="false">EN</button></div><button type="button" class="btn btn-primary cartb" data-cart><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 8h14l-1 12H6zM9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="lbl"><span class="l-sq">Shporta</span><span class="l-en" lang="en">Cart</span></span><span class="cnt num">0</span></button>
 <button type="button" class="burger" aria-label="Menyja / Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div></div></header>
 <div class="closedbar" id="closedbar" role="status" hidden><div class="wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12h8"/></svg><span><b class="l-sq">Jemi mbyllur për porosi online.</b><b class="l-en" lang="en">Online orders are closed right now.</b> <span class="cbmsg"></span></span></div></div>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-labelledby="lbn" hidden><div class="lbx"><button type="button" class="lbc" aria-label="Mbyll / Close"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></button><div class="lbi"><img alt=""></div><div class="lbt"><div><b id="lbn"></b><p></p></div><div class="lbr"></div></div></div></div>
 <div class="mnav" aria-hidden="true"><div><button type="button" class="x" aria-label="Mbyll / Close"><svg class="xi" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></button><nav><a href="#menyja"><span class="l-sq">Menyja</span><span class="l-en" lang="en">Menu</span></a><a href="#ofertat"><span class="l-sq">Ofertat</span><span class="l-en" lang="en">Offers</span></a><a href="#historia"><span class="l-sq">Historia</span><span class="l-en" lang="en">Our story</span></a><a href="#galeria"><span class="l-sq">Galeria</span><span class="l-en" lang="en">Gallery</span></a><a href="#kontakti"><span class="l-sq">Kontakti</span><span class="l-en" lang="en">Contact</span></a></nav></div></div>
 <main>
 <section class="hero" id="top"><div class="wrap hg"><div>
@@ -719,6 +737,19 @@ D.addEventListener('click',function(e){var a=e.target.closest('[data-go]');if(!a
 // qty buttons anywhere
 D.addEventListener('click',function(e){var b=e.target.closest('.qty button');if(b){var w=b.closest('.qty'),id=w.dataset.id;setQ(id,(cart[id]||0)+(b.classList.contains('p')?1:-1));if(b.classList.contains('p'))bump();return}
  var a=e.target.closest('.add[data-id]');if(a){var id2=a.dataset.id;setQ(id2,(cart[id2]||0)+1);bump();a.classList.add('ok');clearTimeout(a._t);a._t=setTimeout(function(){a.classList.remove('ok')},900)}});
+// ---- photo viewer: click a dish photo to see it large ----
+(function(){var lb=D.getElementById('lb');if(!lb)return;var im=lb.querySelector('.lbi img'),last=null,timer;
+ function big(u){u=String(u||'');return /^img\/menu\/s\//.test(u)?u.replace('img/menu/s/','img/menu/'):pic(u,1200)}
+ function open(m,trigger){if(!m||!m.img)return;last=trigger||D.activeElement;
+  im.src=big(m.img);im.alt=m.name;lb.querySelector('#lbn').textContent=m.name+(m.pcs?' · '+m.pcs+' '+T('copë','pcs'):'');
+  lb.querySelector('.lbt p').textContent=en()?m.en:m.sq;lb.querySelector('.lbr').innerHTML=priceH(m)+qtyH(m.id);
+  clearTimeout(timer);lb.hidden=false;D.documentElement.style.overflow='hidden';requestAnimationFrame(function(){lb.classList.add('on')});lb.querySelector('.lbc').focus()}
+ function close(){if(lb.hidden)return;lb.classList.remove('on');D.documentElement.style.overflow='';timer=setTimeout(function(){lb.hidden=true;im.removeAttribute('src')},RM?0:200);if(last&&last.focus)try{last.focus({preventScroll:true})}catch(e){}}
+ function itemOf(img){var c=img.closest('.mi,.fc,.oc');if(!c)return null;var id=c.id&&c.id.indexOf('i-')===0?c.id.slice(2):((c.querySelector('[data-id]')||{}).dataset||{}).id;return BY[id]}
+ D.addEventListener('click',function(e){var img=e.target.closest('.mi .th img,.fc .im img,.oc.big img');if(img){e.preventDefault();open(itemOf(img),img)}});
+ lb.addEventListener('click',function(e){if(e.target.closest('.lbc')||!e.target.closest('.lbx'))close()});
+ D.addEventListener('keydown',function(e){if(e.key==='Escape'&&!lb.hidden)close()});
+ W.__wasabiPhoto=open})();
 // featured rail arrows
 var rail=D.querySelector('.rail');D.querySelectorAll('.railnav button').forEach(function(b){b.addEventListener('click',function(){rail.scrollBy({left:(+b.dataset.d)*320,behavior:RM?'auto':'smooth'})})});
 // ---- cart drawer ----
