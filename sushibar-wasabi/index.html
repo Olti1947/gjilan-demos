@@ -554,6 +554,14 @@ html.wd-seen #wd-load{display:none}
 .talk .wdr{animation:wdhop .5s cubic-bezier(.3,1.6,.5,1)}
 @keyframes wdhop{40%{transform:translateY(-6px) rotate(-2deg)}}
 .wd-hang{--sx:16%}.wd-fly{--sx:84%}.wd-peek{--sx:14%}
+.wd-modal{position:fixed;width:150px;z-index:301}.wd-modal{--sx:70%}
+.wd-hang.wd-modal .wd-say{bottom:auto;top:56%;transform:translate(-22%,-6px) scale(.85);transform-origin:22% 0}.wd-hang.wd-modal.talk .wd-say{transform:translate(-22%,0) scale(1)}
+.wd-hang.wd-modal .wd-say:after{left:22%;top:auto;bottom:100%;border-top-color:transparent;border-bottom-color:#17300A}.wd-hang.wd-modal .wd-say:before{left:22%;top:auto;bottom:100%;margin-top:0;margin-bottom:-1px;border-top-color:transparent;border-bottom-color:#fff}
+.wd-modal.cheer .wdr{animation:wdcheer .7s cubic-bezier(.3,1.6,.5,1)}
+@keyframes wdcheer{25%{transform:translateY(-14px) rotate(4deg) scale(1.06)}55%{transform:translateY(-4px) rotate(-3deg)}}
+.wd-cf{position:absolute;left:68%;top:38%;width:7px;height:7px;border-radius:2px;pointer-events:none;animation:wdcf .85s ease-out forwards}
+@keyframes wdcf{0%{transform:rotate(var(--a)) translateY(0) scale(.6);opacity:1}100%{transform:rotate(var(--a)) translateY(calc(-1 * var(--d))) scale(1) rotate(180deg);opacity:0}}
+@media (max-width:600px){.wd-modal{width:120px}}
 .wd-fly .wd-say{bottom:auto;top:66%;transform-origin:50% 0}.wd-fly .wd-say:after{top:auto;bottom:100%;border-top-color:transparent;border-bottom-color:#17300A}.wd-fly .wd-say:before{top:auto;bottom:100%;margin-top:0;margin-bottom:-1px;border-top-color:transparent;border-bottom-color:#fff}
 .wd-hang .wd-say,.wd-peek .wd-say{transform:translate(-80%,6px) scale(.85);transform-origin:80% 100%}.wd-hang.talk .wd-say{transform:translate(-80%,0) scale(1)}.wd-hang .wd-say:after,.wd-hang .wd-say:before{left:80%}
 .wd-peek .wd-say{transform:translate(-88%,6px) scale(.85);transform-origin:88% 100%}.wd-peek.talk .wd-say{transform:translate(-88%,0) scale(1)}.wd-peek .wd-say:after{left:88%}.wd-peek .wd-say:before{left:88%}
@@ -1095,8 +1103,10 @@ function talk(box,svg,lines){
  var i=Math.floor(Math.random()*lines.length),tm=0;
  function show(){var l=lines[i++%lines.length];say.innerHTML=bi(l[0],l[1]);box.classList.remove('talk');void box.offsetWidth;box.classList.add('talk');clearTimeout(tm);tm=setTimeout(hide,2800)}
  function hide(){box.classList.remove('talk')}
+ function sayLine(l){say.innerHTML=bi(l[0],l[1]);box.classList.remove('talk');void box.offsetWidth;box.classList.add('talk');clearTimeout(tm);tm=setTimeout(hide,2800)}
  svg.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse'&&!box.classList.contains('talk'))show()});
  svg.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();if(e.pointerType==='mouse'&&box.classList.contains('talk'))return;show()});
+ return {say:sayLine};
 }
 
 /* 1. Hanging on the corner of a category tile */
@@ -1145,6 +1155,26 @@ function talk(box,svg,lines){
  if('IntersectionObserver' in W&&!RM)new IntersectionObserver(function(es){es.forEach(function(e){box.classList.toggle('in',e.isIntersecting)})},{threshold:.6}).observe(hd);
  else box.classList.add('in');
 })();
+/* 4. Hangs on the top-left corner of the dish photo window, and cheers when you add the dish */
+(function(){
+ var lb=D.getElementById('lb');if(!lb)return;var card=lb.querySelector('.lbx');
+ var box=D.createElement('div');box.className='wd-hang wd-modal';lb.appendChild(box);
+ var L1=92,R0=11,L2=Math.PI/2*R0,L3=72,T=L1+L2+L3,CX=172-R0,TOP=55;
+ var dm=Dragon(box,{vb:[200,150],flip:true,legs:[.1,.62],pose:function(u,t){var s=u*T,br=Math.sin(t*.0025)*1.4;
+  if(s<L1)return[CX-L1+s,TOP+br*(1-s/L1)+Math.sin(s*.12-t*.003)*.8];
+  if(s<L1+L2){var a=-Math.PI/2+(s-L1)/R0;return[CX+R0*Math.cos(a),TOP+R0+R0*Math.sin(a)]}
+  var d=s-L1-L2,k=d/L3;return[CX+R0+Math.sin(d*.09-t*.004)*4*k*k,TOP+R0+d]}});
+ var tk=talk(box,dm.svg,[['Mmm, kjo më pëlqen!','Mmm, I like this one!'],['Merre, s’do pendohesh!','Get it, you won’t regret it!'],['Duket shumë e freskët!','Looks super fresh!']]);
+ var cheers=[['Yaaay! Zgjedhje e mirë!','Yaaay! Great choice!'],['Bravo! Shija e garantuar!','Nice! Flavour guaranteed!'],['Edhe një? Unë s’them jo!','Another one? I won’t say no!']],ci=0;
+ function place(){if(lb.hidden)return;var r=card.getBoundingClientRect(),sc=box.offsetWidth/200;box.style.left=(r.left-28*sc)+'px';box.style.top=(r.top-62*sc)+'px'}
+ var was=false;
+ new MutationObserver(function(){var open=!lb.hidden;if(open&&!was){box.classList.remove('in','talk');requestAnimationFrame(function(){place();setTimeout(function(){box.classList.add('in')},180)})}was=open}).observe(lb,{attributes:true,attributeFilter:['hidden','class']});
+ addEventListener('resize',place);
+ lb.addEventListener('click',function(e){if(!e.target.closest('.qty .p,.add'))return;
+  setTimeout(function(){tk.say(cheers[ci++%cheers.length]);box.classList.remove('cheer');void box.offsetWidth;box.classList.add('cheer');
+   if(RM)return;for(var i=0;i<10;i++){var c=D.createElement('i');c.className='wd-cf';c.style.setProperty('--a',(i*36+Math.random()*20)+'deg');c.style.setProperty('--d',(38+Math.random()*30)+'px');c.style.background=['#D91B24','#F4CC55','#6FB52C','#fff'][i%4];box.appendChild(c);setTimeout(function(c){return function(){c.remove()}}(c),900)}},60)});
+})();
+
 /* ---- transitions ---- */
 function wave(u,t){return[64+u*114,74+11*Math.sin(u*6.6-t*.007)*(.25+.75*u)]}
 // a dragon that flies once across a box (left<-right by default) and removes itself
